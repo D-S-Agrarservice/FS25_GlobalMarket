@@ -250,6 +250,7 @@ function GlobalMarketOsvCapacity.sendDialogRequest(dialog)
     GlobalMarketOsvCapacity.nextToken = GlobalMarketOsvCapacity.nextToken + 1
     local token = GlobalMarketOsvCapacity.nextToken
     dialog.osvRequestToken = token
+    dialog.osvRequestSentMs = g_time or 0
 
     if g_currentMission:getIsServer() then
         -- Singleplayer and MP host ask OSV directly (the answer may come right away)
@@ -283,6 +284,8 @@ end
 GlobalMarketOsvCapacity.RETRY_STATUS = { pending = true, busy = true, stale = true, notReady = true }
 GlobalMarketOsvCapacity.MAX_RETRIES = 4
 GlobalMarketOsvCapacity.RETRY_DELAY_MS = 750
+-- No answer from the server within this time (e.g. it failed): the dialog shows the failure
+GlobalMarketOsvCapacity.ANSWER_TIMEOUT_MS = 8000
 
 ---Applies a capacity answer to the open buy dialog if it belongs to the latest request
 ---@param token number
@@ -322,7 +325,16 @@ end
 ---Sends planned retries. Call every frame (client and server).
 function GlobalMarketOsvCapacity.update()
     local dialog = GlobalMarketOsvCapacity.activeDialog
-    if dialog == nil or dialog.osvRetryAtMs == nil or (g_time or 0) < dialog.osvRetryAtMs then
+    if dialog == nil then
+        return
+    end
+    -- A request without answer ends as failure instead of "checking" forever
+    if dialog.osvRequestToken ~= nil and dialog.osvRequestSentMs ~= nil
+        and (g_time or 0) - dialog.osvRequestSentMs > GlobalMarketOsvCapacity.ANSWER_TIMEOUT_MS then
+        GlobalMarketOsvCapacity.onDialogResult(dialog.osvRequestToken, "error", 0, "NO_ANSWER_FROM_SERVER")
+        return
+    end
+    if dialog.osvRetryAtMs == nil or (g_time or 0) < dialog.osvRetryAtMs then
         return
     end
     dialog.osvRetryAtMs = nil
