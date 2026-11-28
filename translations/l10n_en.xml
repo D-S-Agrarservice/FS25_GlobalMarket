@@ -113,6 +113,8 @@
         <e k="ui_gm_receipt_totalSell"                             v="TOTAL PROCEEDS" />
         <e k="ui_gm_receipt_unitPrice"                             v="Unit Price" />
         <e k="ui_gm_format_info"                                   v="Format: %s | Max: %d Pcs | 1 Pc = %d L" />
+        <e k="ui_gm_osv_calculating"                               v="Checking free space ..." />
+        <e k="ui_gm_osv_failed"                                    v="Free space could not be checked. Please try again." />
         <e k="ui_gm_format_pallet"                                 v="Pallet" />
         <e k="ui_gm_format_roundbale"                              v="Round Bale" />
         <e k="ui_gm_format_squarebale"                             v="Square Bale" />

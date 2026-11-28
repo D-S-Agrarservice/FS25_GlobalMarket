@@ -361,7 +361,10 @@ function GlobalMarket:getAvailableStorages(fillTypeName, farmId, isSelling)
                     displayTitle = displayTitle .. (g_i18n:getText("ui_gm_terminal_hint") or " (GM Terminal)")
                 end
 
-                if (isSelling and totalFillLevel > 0.1) or (not isSelling and approximatedFreeCapacity > 0.1 and isValidForBuying) then
+                -- OSV storages decide their free space themselves; the dialog asks OSV (#53)
+                local hasRoom = approximatedFreeCapacity > 0.1
+                    or (GlobalMarketOsvCapacity ~= nil and GlobalMarketOsvCapacity.getIsOsvStorage(placeable))
+                if (isSelling and totalFillLevel > 0.1) or (not isSelling and hasRoom and isValidForBuying) then
                     table.insert(availableStorages, {
                         storage = placeable,
                         id = placeable,
@@ -941,8 +944,27 @@ function GlobalMarket:onSellBuyObjects(mode, filltypeName, requestedLiters, targ
             end
 
             local numObjectsToBuy = math.floor(availableLitersToBuy / actualCapacity)
-            local freeSlots = math.max(0, spec.capacity - spec.numStoredObjects)
-            numObjectsToBuy = math.min(numObjectsToBuy, freeSlots)
+
+            -- OSV storages: fresh check right before charging; otherwise the XML capacity (#53)
+            local osvAllowed = nil
+            if GlobalMarketOsvCapacity ~= nil and numObjectsToBuy > 0 then
+                local fillTypeDesc = g_fillTypeManager:getFillTypeByName(filltypeName)
+                if fillTypeDesc ~= nil then
+                    local osvFormat = GlobalMarketOsvCapacity.buildFormat(isTargetBale, xmlFilename,
+                        fillTypeDesc.index, actualCapacity, targetFarmId)
+                    local osvStatus
+                    osvAllowed, osvStatus = GlobalMarketOsvCapacity.validatePurchase(targetPlaceable, osvFormat, numObjectsToBuy)
+                    if osvAllowed ~= nil and self.debugManager ~= nil then
+                        self.debugManager:info("OSV capacity check: status %s, %d of %d objects fit.", tostring(osvStatus), osvAllowed, numObjectsToBuy)
+                    end
+                end
+            end
+            if osvAllowed ~= nil then
+                numObjectsToBuy = osvAllowed
+            else
+                local freeSlots = math.max(0, spec.capacity - spec.numStoredObjects)
+                numObjectsToBuy = math.min(numObjectsToBuy, freeSlots)
+            end
 
             if numObjectsToBuy <= 0 then
                 if self.debugManager ~= nil then self.debugManager:warning("Buying aborted: Not enough free slots or requested amount too small for a full object.") end

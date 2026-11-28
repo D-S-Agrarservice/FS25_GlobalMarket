@@ -113,6 +113,8 @@
         <e k="ui_gm_receipt_totalSell"                             v="REVENU TOTAL" />
         <e k="ui_gm_receipt_unitPrice"                             v="Prix unitaire" />
         <e k="ui_gm_format_info"                                   v="Format : %s | Max : %d Pièces | 1 Pièce = %d L" />
+        <e k="ui_gm_osv_calculating"                               v="Calcul de l'espace libre ..." />
+        <e k="ui_gm_osv_failed"                                    v="L'espace libre n'a pas pu être vérifié. Veuillez réessayer." />
         <e k="ui_gm_format_pallet"                                 v="Palette" />
         <e k="ui_gm_format_roundbale"                              v="Balle ronde" />
         <e k="ui_gm_format_squarebale"                             v="Balle carrée" />

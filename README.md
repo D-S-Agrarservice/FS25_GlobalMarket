@@ -263,7 +263,7 @@ Placeable modders can turn custom silos or object storages into official **Globa
 FS25_GlobalMarket/
 ├── GlobalMarket.lua          # Lean lifecycle orchestrator, InGameMenu injection & input bindings
 ├── modDesc.xml               # FS25 mod descriptor (descVersion 116)
-├── events/                   # 20 dedicated multiplayer sync, transaction, contract, vehicle & animal market events
+├── events/                   # 24 dedicated multiplayer sync, transaction, contract, vehicle & animal market events
 ├── gui/                      # Market UI, Contracts & Marketplace sub-tabs, four dialogs (controllers, XML layouts & profiles)
 │   ├── GlobalMarketUI.lua / .xml             # Main InGameMenu frame: storage & market lists, search, categories
 │   ├── GlobalMarketCategories.lua            # Category view modes, fillType lookup tables & classification
@@ -307,6 +307,7 @@ FS25_GlobalMarket/
 │   ├── GlobalMarketOffers.lua                # ±10 % direct offers, NPC buying & contracts savegame persistence
 │   ├── GlobalMarketOffline.lua               # Map Spy pricing, local NPC simulation & Great Demands
 │   ├── GlobalMarketOnline.lua                # Online trend pricing, client version floor & offline state restore
+│   ├── GlobalMarketOsvCapacity.lua           # Free space of Object Storage Visuals storages (#53)
 │   ├── GlobalMarketPermissions.lua           # Basegame farm permissions for the markets & in-menu errors
 │   ├── GlobalMarketRedTapeCompat.lua         # Registers GM money types with Red Tape's tax system (#46)
 │   ├── GlobalMarketSavegame.lua              # Savegame persistence for market stock & GM Terminals

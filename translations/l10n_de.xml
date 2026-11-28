@@ -113,6 +113,8 @@
         <e k="ui_gm_receipt_totalSell"                             v="GESAMTERLÖS" />
         <e k="ui_gm_receipt_unitPrice"                             v="Einzelpreis" />
         <e k="ui_gm_format_info"                                   v="Format: %s | Max: %d Stück | 1 Stück = %d L" />
+        <e k="ui_gm_osv_calculating"                               v="Freier Platz wird berechnet ..." />
+        <e k="ui_gm_osv_failed"                                    v="Freier Platz konnte nicht geprüft werden. Bitte versuche es erneut." />
         <e k="ui_gm_format_pallet"                                 v="Palette" />
         <e k="ui_gm_format_roundbale"                              v="Rundballen" />
         <e k="ui_gm_format_squarebale"                             v="Quaderballen" />

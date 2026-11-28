@@ -113,6 +113,8 @@
         <e k="ui_gm_receipt_totalSell"                             v="INGRESOS TOTALES" />
         <e k="ui_gm_receipt_unitPrice"                             v="Precio unitario" />
         <e k="ui_gm_format_info"                                   v="Formato: %s | Máx: %d Uds | 1 Ud = %d L" />
+        <e k="ui_gm_osv_calculating"                               v="Calculando el espacio libre ..." />
+        <e k="ui_gm_osv_failed"                                    v="No se pudo comprobar el espacio libre. Inténtalo de nuevo." />
         <e k="ui_gm_format_pallet"                                 v="Palé" />
         <e k="ui_gm_format_roundbale"                              v="Paca redonda" />
         <e k="ui_gm_format_squarebale"                             v="Paca cuadrada" />

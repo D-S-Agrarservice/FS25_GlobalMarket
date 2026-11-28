@@ -125,6 +125,7 @@ end
 function GlobalMarketDialog:onClickStorage(state)
     self.selectedStorageIndex = state
     local selectedSilo = self.storageLocations[state]
+    self.osvRequestToken = nil
     self:updateDocumentPlace()
 
     -- Hide the format selection by default and reset variables
@@ -355,6 +356,8 @@ end
 -- Triggered when the user changes the object format dropdown (Bales/Pallets)
 function GlobalMarketDialog:onClickFormat(state)
     local selectedFormat = self.availableFormats[state]
+    -- An OSV answer for a previous storage or format no longer applies (#53)
+    self.osvRequestToken = nil
     if selectedFormat ~= nil then
         self.currentFormatXml = selectedFormat.xml
         self.currentCountFactor = selectedFormat.capacity or 1000
@@ -362,6 +365,7 @@ function GlobalMarketDialog:onClickFormat(state)
 
         local selectedSilo = self.storageLocations[self.selectedStorageIndex]
         local maxPieces = 0
+        local osvMarketMaxPieces = nil
 
         if selectedSilo ~= nil and selectedSilo.isObjectStorage then
             if self.actionType == "SELL" then
@@ -389,6 +393,7 @@ function GlobalMarketDialog:onClickFormat(state)
 
                 local maxPiecesFromMarket = math.floor(marketStock / self.currentCountFactor)
                 maxPieces = math.min(freeSlots, maxPiecesFromMarket)
+                osvMarketMaxPieces = math.min(maxPiecesFromMarket, GlobalMarketDialog.MAX_OBJECTS_PER_TX)
             end
         end
 
@@ -414,6 +419,11 @@ function GlobalMarketDialog:onClickFormat(state)
             self.amountInput:setText("0")
         end
         self:onAmountChanged()
+
+        -- OSV storages with dynamic capacity: free space comes from OSV (#53)
+        if osvMarketMaxPieces ~= nil and GlobalMarketOsvCapacity ~= nil then
+            GlobalMarketOsvCapacity.requestForDialog(self, selectedSilo.storage, selectedFormat, maxPieces, osvMarketMaxPieces)
+        end
     end
 end
 

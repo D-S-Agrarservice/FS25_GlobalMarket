@@ -263,7 +263,7 @@ Placeable-Modder können eigene Silos oder Objektlager zu offiziellen **GlobalMa
 FS25_GlobalMarket/
 ├── GlobalMarket.lua          # Schlanker Lebenszyklus-Orchestrator, InGameMenu-Einbindung & Tastenbelegung
 ├── modDesc.xml               # LS25-Mod-Beschreibung (descVersion 116)
-├── events/                   # 20 eigene Multiplayer-Events für Sync, Transaktionen, Verträge, Fahrzeug- & Tiermarkt
+├── events/                   # 24 eigene Multiplayer-Events für Sync, Transaktionen, Verträge, Fahrzeug- & Tiermarkt
 ├── gui/                      # Markt-UI, Unterreiter Verträge & Marktplatz, vier Dialoge (Controller, XML-Layouts & Profile)
 │   ├── GlobalMarketUI.lua / .xml             # InGameMenu-Hauptseite: Lager- & Marktlisten, Suche, Kategorien
 │   ├── GlobalMarketCategories.lua            # Kategorie-Ansichten, FillType-Lookup-Tabellen & Einordnung

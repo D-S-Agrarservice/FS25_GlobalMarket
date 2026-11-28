@@ -125,6 +125,7 @@ source(GlobalMarket.dir .. "modules/GlobalMarketStorageAge.lua")
 -- Storage & Access Modules
 source(GlobalMarket.dir .. "modules/GlobalMarketStorage.lua")
 source(GlobalMarket.dir .. "modules/GlobalMarketStorageRules.lua")
+source(GlobalMarket.dir .. "modules/GlobalMarketOsvCapacity.lua")
 
 -- Load Access Module to inject terminal permissions
 source(GlobalMarket.dir .. "modules/GlobalMarketAccess.lua")
@@ -197,6 +198,7 @@ source(GlobalMarket.dir .. "events/ContractActionEvent.lua")
 source(GlobalMarket.dir .. "events/ContractOnlineBridgeEvent.lua")
 source(GlobalMarket.dir .. "events/OnlineNoticeEvent.lua")
 source(GlobalMarket.dir .. "events/ServerNoticeEvent.lua")
+source(GlobalMarket.dir .. "events/OsvCapacityEvent.lua")
 source(GlobalMarket.dir .. "events/VehicleMarketActionEvent.lua")
 source(GlobalMarket.dir .. "events/SyncVehicleMarketEvent.lua")
 source(GlobalMarket.dir .. "events/VehicleOnlineBridgeEvent.lua")

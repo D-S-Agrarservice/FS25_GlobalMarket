@@ -113,6 +113,8 @@
         <e k="ui_gm_receipt_totalSell"                             v="CAŁKOWITY PRZYCHÓD" />
         <e k="ui_gm_receipt_unitPrice"                             v="Cena jednostkowa" />
         <e k="ui_gm_format_info"                                   v="Format: %s | Maks: %d Szt. | 1 Szt. = %d L" />
+        <e k="ui_gm_osv_calculating"                               v="Sprawdzanie wolnego miejsca ..." />
+        <e k="ui_gm_osv_failed"                                    v="Nie udało się sprawdzić wolnego miejsca. Spróbuj ponownie." />
         <e k="ui_gm_format_pallet"                                 v="Paleta" />
         <e k="ui_gm_format_roundbale"                              v="Bela okrągła" />
         <e k="ui_gm_format_squarebale"                             v="Bela kostka" />
