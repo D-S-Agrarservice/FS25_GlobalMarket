@@ -76,6 +76,22 @@ function OsvCapacityEvent:readStream(streamId, connection)
     self:run(connection)
 end
 
+---Farm of the user behind a client connection (same lookup as the other GM server events)
+---@param connection table
+---@return number|nil farmId
+function OsvCapacityEvent.getFarmIdOfConnection(connection)
+    local userManager = g_currentMission ~= nil and g_currentMission.userManager or nil
+    if userManager == nil or g_farmManager == nil or g_farmManager.getFarmByUserId == nil then
+        return nil
+    end
+    local user = userManager:getUserByConnection(connection)
+    if user == nil then
+        return nil
+    end
+    local farm = g_farmManager:getFarmByUserId(user:getId())
+    return farm ~= nil and farm.farmId or nil
+end
+
 function OsvCapacityEvent:run(connection)
     if GlobalMarketOsvCapacity == nil then
         return
@@ -104,7 +120,7 @@ function OsvCapacityEvent:run(connection)
     end
 
     local placeable = self.placeable
-    local farmId = g_currentMission:getFarmIdByConnection(connection)
+    local farmId = OsvCapacityEvent.getFarmIdOfConnection(connection)
     if placeable == nil or placeable.spec_objectStorage == nil or farmId == nil
         or (placeable:getOwnerFarmId() ~= farmId and not placeable.isGmMarket) then
         respond("invalid", 0, "STORAGE_NOT_ACCESSIBLE")
