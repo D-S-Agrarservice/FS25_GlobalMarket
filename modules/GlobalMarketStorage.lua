@@ -292,7 +292,9 @@ function GlobalMarket:getAvailableStorages(fillTypeName, farmId, isSelling)
             local supportsPallets = spec.supportsPallets or false
             local supportsBales = spec.supportsBales or false
 
-            if placeable:getObjectStorageSupportsFillType(fillTypeIndex) then
+            -- Selling counts what is physically stored: bales can change their fill type inside the
+            -- storage (fermentation), so the storage's fill type list only applies when buying into it
+            if isSelling or placeable:getObjectStorageSupportsFillType(fillTypeIndex) then
                 local totalFillLevel = 0
 
                 for _, objectInfo in ipairs(spec.objectInfos) do
