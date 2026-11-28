@@ -153,6 +153,7 @@ source(GlobalMarket.dir .. "events/SyncGlobalMarketCompatibilityEvent.lua")
 
 -- Store Cache Module
 source(GlobalMarket.dir .. "modules/GlobalMarketStoreCache.lua")
+source(GlobalMarket.dir .. "modules/GlobalMarketBaleTypes.lua")
 
 -- External Branding & Sync Modules
 source(GlobalMarket.dir .. "modules/GlobalMarketBranding.lua")
@@ -229,6 +230,9 @@ function GlobalMarket:loadMap(name)
 
     -- Animal subtype indices are per mission
     GlobalMarketAnimalListings.resetCaches()
+
+    -- Bale fill types are read per bale XML and cached per mission (#50)
+    GlobalMarketBaleTypes.resetCache()
 
     -- 1. MANDATORY: Initialize FileSystem Infrastructure first
     -- This ensures all path variables (read/write/whitelist) are defined before logic modules access them.

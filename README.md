@@ -291,6 +291,7 @@ FS25_GlobalMarket/
 │   ├── GlobalMarketAnimalNpc.lua             # NPC animal dealers buying and listing animals
 │   ├── GlobalMarketAnimalTrade.lua           # Animal purchases, trailer loading, dealer detection, sync & notices
 │   ├── GlobalMarketAuction.lua               # Generic auction engine: escrow, minimum increment, extension, savegame
+│   ├── GlobalMarketBaleTypes.lua             # Bale formats incl. fill types added by mods (#50)
 │   ├── GlobalMarketBranding.lua              # 3-tier online market branding (synced name & local logo)
 │   ├── GlobalMarketCompatibilityManager.lua  # Dynamic mod conflict firewall & mitigation rules
 │   ├── GlobalMarketContracts.lua             # Supply contracts, stock-driven NPC board, escrow & penalties

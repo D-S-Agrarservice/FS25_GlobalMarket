@@ -173,7 +173,7 @@ function GlobalMarketDialog:onClickStorage(state)
 
                         for _, bale in ipairs(g_baleManager.bales) do
                             if bale.isAvailable and bale.fillTypes ~= nil then
-                                for _, ftData in ipairs(bale.fillTypes) do
+                                for _, ftData in ipairs(GlobalMarketBaleTypes.getFillTypes(bale)) do
                                     if ftData.fillTypeIndex == fillType.index then
                                         local isRound, width, height, length, diameter = g_baleManager:getBaleInfoByXMLFilename(bale.xmlFilename)
                                         local sizeKey = isRound
