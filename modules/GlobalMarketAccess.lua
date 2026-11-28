@@ -295,24 +295,9 @@ function GlobalMarketAccess.init()
                     )
                 end
 
-                -- Broadcast with Network Debounce (Prevents Dedi Spam during tipping)
-                if g_server ~= nil and SyncGmSiloEvent ~= nil then
-                    self.gmSyncTimer = self.gmSyncTimer or 0
-                    self.gmSyncAccumulator = (self.gmSyncAccumulator or 0) + math.abs(delta)
-
-                    -- Use g_time (engine uptime in ms) for reliable network debouncing
-                    local currentTime = g_time
-                    if self.gmSyncAccumulator >= 100 or currentTime > (self.gmSyncTimer + 1000) then
-                        g_server:broadcastEvent(SyncGmSiloEvent.new(self, self.gmTempFarmId, fillType, self.gmFarmFillLevels[self.gmTempFarmId][fillType]))
-                        self.gmSyncTimer = currentTime
-                        self.gmSyncAccumulator = 0
-
-                        -- Local Multiplayer Host UI Update
-                        -- The host broadcasts to clients but doesn't receive the event back. Update local UI directly.
-                        if not g_dedicatedServer and GlobalMarket.updateUi ~= nil then
-                            GlobalMarket.updateUi()
-                        end
-                    end
+                -- Broadcast rate-limited per storage, the last level is always sent (#51)
+                if g_server ~= nil and GlobalMarketSiloSync ~= nil then
+                    GlobalMarketSiloSync.markDirty(self, self.gmTempFarmId, fillType)
                 end
             end
         end

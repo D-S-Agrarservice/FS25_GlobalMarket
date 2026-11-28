@@ -128,6 +128,7 @@ source(GlobalMarket.dir .. "modules/GlobalMarketStorageRules.lua")
 
 -- Load Access Module to inject terminal permissions
 source(GlobalMarket.dir .. "modules/GlobalMarketAccess.lua")
+source(GlobalMarket.dir .. "modules/GlobalMarketSiloSync.lua")
 
 -- Compatibility Management
 source(GlobalMarket.dir .. "modules/GlobalMarketCompatibilityManager.lua")
@@ -233,6 +234,9 @@ function GlobalMarket:loadMap(name)
 
     -- Bale fill types are read per bale XML and cached per mission (#50)
     GlobalMarketBaleTypes.resetCache()
+
+    -- Unsent GM terminal level changes belong to the previous mission (#51)
+    GlobalMarketSiloSync.reset()
 
     -- 1. MANDATORY: Initialize FileSystem Infrastructure first
     -- This ensures all path variables (read/write/whitelist) are defined before logic modules access them.
@@ -545,6 +549,11 @@ function GlobalMarket:update(dt)
 
     if self.runSyncUpdateLogic ~= nil then
         self:runSyncUpdateLogic(dt)
+    end
+
+    -- Remaining GM terminal level changes, rate-limited per storage (#51)
+    if g_server ~= nil and GlobalMarketSiloSync ~= nil then
+        GlobalMarketSiloSync.update()
     end
 
     if g_currentMission ~= nil and g_currentMission:getIsServer() and self.updateOfflineGreatDemands ~= nil then

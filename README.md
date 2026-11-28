@@ -311,6 +311,7 @@ FS25_GlobalMarket/
 │   ├── GlobalMarketRedTapeCompat.lua         # Registers GM money types with Red Tape's tax system (#46)
 │   ├── GlobalMarketSavegame.lua              # Savegame persistence for market stock & GM Terminals
 │   ├── GlobalMarketSettings.lua              # Environment-aware (sp/mp/dedi) settings injection
+│   ├── GlobalMarketSiloSync.lua              # Rate-limited GM terminal level sync (#51)
 │   ├── GlobalMarketStorage.lua               # Silo/ObjectStorage discovery & market transfers
 │   ├── GlobalMarketStorageRules.lua          # Trade rules for productions & delivery-only storages (#49)
 │   ├── GlobalMarketStorageAge.lua            # Remaining GM storage time: client sync & UI display
