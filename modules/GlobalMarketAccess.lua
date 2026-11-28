@@ -153,6 +153,13 @@ function GlobalMarketAccess.init()
     -- =========================================================================
 
     local function objectStorageActivatableRunHook(self, superFunc)
+        -- Only GM terminals hold several farms' objects; normal storages show everything they
+        -- contain, as in the base game (e.g. bales with another farm id after loading an MP
+        -- savegame in singleplayer, or from contract work for another farm)
+        if self.objectStorage == nil or not self.objectStorage.isGmMarket then
+            return superFunc(self)
+        end
+
         self.objectStorage:updateDirtyObjectStorageObjectInfos()
         local allObjectInfos = self.objectStorage:getObjectStorageObjectInfos()
 
