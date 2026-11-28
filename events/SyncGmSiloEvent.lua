@@ -149,9 +149,9 @@ function SyncGmSiloEvent:run(connection)
                 GlobalMarket.debugManager:trace("Network (Client): Received live silo sync for Farm %d. New Level: %.2f", self.farmId, self.newFillLevel)
             end
 
-            -- Force UI update immediately if open
-            if g_currentMission.globalMarket ~= nil and g_currentMission.globalMarket.ui ~= nil and g_currentMission.globalMarket.ui:getIsVisible() then
-                g_currentMission.globalMarket.ui:updateContent()
+            -- Refresh the open menu, coalesced with other storage updates (#51)
+            if GlobalMarket.updateUi ~= nil then
+                GlobalMarket.updateUi()
             end
         end
 

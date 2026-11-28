@@ -1080,10 +1080,18 @@ end
 -- Engine Hooks & XML Registration
 -- =========================================================================
 
--- Trigger UI content update when storage levels physically change
-function GlobalMarket.updateUi(streamId, timestamp, connection)
-    if g_currentMission.globalMarketUi ~= nil then
-        g_currentMission.globalMarketUi:updateContent()
+-- Storage updates arrive per storage, on MP clients often several times per second (#51).
+-- Only the open menu is marked for one delayed refresh; a closed menu refreshes when it opens.
+GlobalMarket.STORAGE_UI_REFRESH_DELAY_MS = 500
+
+function GlobalMarket.updateUi()
+    local ui = g_currentMission ~= nil and g_currentMission.globalMarketUi or nil
+    if ui == nil or ui.getIsVisible == nil or not ui:getIsVisible() then
+        return
+    end
+    -- Keep a pending (possibly longer) countdown, e.g. the delay after an own transaction
+    if (ui.refreshCountdown or 0) <= 0 then
+        ui.refreshCountdown = GlobalMarket.STORAGE_UI_REFRESH_DELAY_MS
     end
 end
 

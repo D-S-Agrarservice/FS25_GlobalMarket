@@ -309,8 +309,8 @@ function GlobalMarketAccess.init()
 
                         -- Local Multiplayer Host UI Update
                         -- The host broadcasts to clients but doesn't receive the event back. Update local UI directly.
-                        if not g_dedicatedServer and g_currentMission.globalMarket ~= nil and g_currentMission.globalMarket.ui ~= nil then
-                            g_currentMission.globalMarket.ui:updateContent()
+                        if not g_dedicatedServer and GlobalMarket.updateUi ~= nil then
+                            GlobalMarket.updateUi()
                         end
                     end
                 end
@@ -328,7 +328,25 @@ function GlobalMarketAccess.init()
     -- loading menu [R], despite the silo physically containing everything.
     -- =========================================================================
 
+    -- Other mods call these getters often (e.g. info displays); stations without a GM terminal
+    -- go straight to the original (#51)
+    local function hasGmSourceStorage(station)
+        if station.sourceStorages == nil then
+            return false
+        end
+        for _, sourceStorage in pairs(station.sourceStorages) do
+            if sourceStorage.isGmMarket then
+                return true
+            end
+        end
+        return false
+    end
+
     local function loadingStationGetFillLevelHook(self, superFunc, fillType, farmId)
+        if not hasGmSourceStorage(self) then
+            return superFunc(self, fillType, farmId)
+        end
+
         local fillLevel = 0
         local isAnyGmMarket = false
 
@@ -350,6 +368,10 @@ function GlobalMarketAccess.init()
     end
 
     local function loadingStationGetAllFillLevelsHook(self, superFunc, farmId)
+        if not hasGmSourceStorage(self) then
+            return superFunc(self, farmId)
+        end
+
         local fillLevels = {}
         local isAnyGmMarket = false
 
