@@ -67,6 +67,24 @@ end
 -- SERVER
 -- =========================================================================
 
+-- The two OSV calls run once per player action (dialog, purchase), not per frame. They are
+-- protected so an error inside OSV can't break the dialog or the purchase; the message is logged
+-- and the call counts as status "error" (0 pieces, nothing bought).
+
+---Logs an error thrown by the OSV API and returns the reason code
+---@param functionName string
+---@param message any
+---@return string reason
+function GlobalMarketOsvCapacity.logApiError(functionName, message)
+    local text = tostring(message)
+    if GlobalMarket ~= nil and GlobalMarket.debugManager ~= nil then
+        GlobalMarket.debugManager:warning("OSV capacity API %s failed: %s", functionName, text)
+    else
+        Logging.warning("[FS25_GlobalMarket] OSV capacity API %s failed: %s", functionName, text)
+    end
+    return "API_ERROR: " .. text
+end
+
 ---Fresh check right before a purchase. Returns the number of objects that may be created,
 ---or nil if OSV doesn't handle this storage (then the caller keeps its own capacity logic).
 ---@param placeable table
@@ -81,7 +99,10 @@ function GlobalMarketOsvCapacity.validatePurchase(placeable, format, requestedCo
         return nil, "notHandled", "NO_OSV_STORAGE"
     end
     local count = math.max(0, math.min(math.floor(requestedCount or 0), 10000))
-    local result = api:validateCapacity(placeable, format, count)
+    local ok, result = pcall(api.validateCapacity, api, placeable, format, count)
+    if not ok then
+        return 0, "error", GlobalMarketOsvCapacity.logApiError("validateCapacity", result)
+    end
     local reason = result ~= nil and tostring(result.reason or "") or ""
     if result == nil or result.status == "notHandled" then
         return nil, "notHandled", reason
@@ -117,7 +138,11 @@ function GlobalMarketOsvCapacity.requestOnServer(placeable, format, maxPieces, o
     end
 
     local limit = math.max(0, math.min(math.floor(maxPieces or 0), 10000))
-    local result = api:requestCapacity(placeable, format, answer, limit)
+    local ok, result = pcall(api.requestCapacity, api, placeable, format, answer, limit)
+    if not ok then
+        answer({ status = "error", reason = GlobalMarketOsvCapacity.logApiError("requestCapacity", result) })
+        return
+    end
     -- Queue limits answer without calling back; a pending job calls back later
     if result ~= nil and result.status ~= "pending" then
         answer(result)
