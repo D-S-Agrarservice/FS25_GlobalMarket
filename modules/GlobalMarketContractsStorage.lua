@@ -405,9 +405,25 @@ function GlobalMarket:depositGoodsToFarmStorage(
     end
 
     local numObjects = math.floor((requestedLiters + 0.01) / actualCapacity)
-    local freeSlots = math.max(0, (spec.capacity or 250) - (spec.numStoredObjects or 0))
     local maxPerTx = (GlobalMarketDialog ~= nil and GlobalMarketDialog.MAX_OBJECTS_PER_TX) or 50
-    numObjects = math.min(numObjects, freeSlots, maxPerTx)
+    numObjects = math.min(numObjects, maxPerTx)
+
+    -- OSV storages: fresh check right before storing; otherwise the XML capacity (#53)
+    local osvAllowed = nil
+    if GlobalMarketOsvCapacity ~= nil and numObjects > 0 then
+        local osvFormat = GlobalMarketOsvCapacity.buildFormat(isTargetBale, xmlFilename, fillTypeIndex, actualCapacity, farmId)
+        local osvStatus
+        osvAllowed, osvStatus = GlobalMarketOsvCapacity.validatePurchase(targetStorage, osvFormat, numObjects)
+        if osvAllowed ~= nil and self.debugManager ~= nil then
+            self.debugManager:info("OSV capacity check (contract): status %s, %d of %d objects fit.", tostring(osvStatus), osvAllowed, numObjects)
+        end
+    end
+    if osvAllowed ~= nil then
+        numObjects = osvAllowed
+    else
+        local freeSlots = math.max(0, (spec.capacity or 250) - (spec.numStoredObjects or 0))
+        numObjects = math.min(numObjects, freeSlots)
+    end
     if numObjects <= 0 then
         return false, 0, 0, false, false
     end

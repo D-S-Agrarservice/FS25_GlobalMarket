@@ -12,8 +12,10 @@
 GlobalMarketOsvCapacity = {}
 GlobalMarketOsvCapacity.API_VERSION = 1
 
--- Client side: token of the latest dialog request; older answers are dropped
+-- Client side: token of the latest dialog request; older answers are dropped.
+-- activeDialog is the dialog that sent it (market buy dialog or contract dialog).
 GlobalMarketOsvCapacity.nextToken = 0
+GlobalMarketOsvCapacity.activeDialog = nil
 
 ---Returns the OSV capacity API (version 1) or nil
 ---@return table|nil
@@ -123,11 +125,16 @@ end
 -- DIALOG (client side)
 -- =========================================================================
 
----Rebuilds the format info text of the buy dialog with the given piece limit and an optional hint
----@param dialog table GlobalMarketDialog
+---Applies a piece limit and an optional hint to the dialog. Dialogs with their own info text
+---handling implement dialog:applyOsvMaxPieces(maxPieces, hintKey); the default fits GlobalMarketDialog.
+---@param dialog table GlobalMarketDialog or GlobalMarketContractDialog
 ---@param maxPieces number
 ---@param hintKey string|nil l10n key appended to the info text
 function GlobalMarketOsvCapacity.applyToDialog(dialog, maxPieces, hintKey)
+    if dialog.applyOsvMaxPieces ~= nil then
+        dialog:applyOsvMaxPieces(math.max(0, math.floor(maxPieces or 0)), hintKey)
+        return
+    end
     dialog.currentMaxPieces = math.max(0, math.floor(maxPieces or 0))
     local infoText = string.format(g_i18n:getText("ui_gm_format_info"),
         dialog.osvFormatTitle or "", dialog.currentMaxPieces, dialog.currentCountFactor or 0)
@@ -169,6 +176,7 @@ function GlobalMarketOsvCapacity.requestForDialog(dialog, placeable, selectedFor
 
     GlobalMarketOsvCapacity.nextToken = GlobalMarketOsvCapacity.nextToken + 1
     local token = GlobalMarketOsvCapacity.nextToken
+    GlobalMarketOsvCapacity.activeDialog = dialog
     dialog.osvRequestToken = token
     dialog.osvFallbackMaxPieces = fallbackMaxPieces
     dialog.osvMarketMaxPieces = marketMaxPieces
@@ -202,8 +210,7 @@ end
 ---@param status string
 ---@param count number
 function GlobalMarketOsvCapacity.onDialogResult(token, status, count)
-    local gm = g_currentMission ~= nil and g_currentMission.globalMarket or nil
-    local dialog = gm ~= nil and gm.dialog or nil
+    local dialog = GlobalMarketOsvCapacity.activeDialog
     if dialog == nil or dialog.osvRequestToken ~= token then
         return
     end

@@ -412,6 +412,7 @@ function GlobalMarketContractDialog:onClickPrimary(state)
 end
 
 function GlobalMarketContractDialog:onClickStorage(state)
+    self.osvRequestToken = nil
     if self.mode == GlobalMarketContractDialog.MODE_CREATE_CONTRACT then
         local opt = self.primaryOptions[self.selectorPrimary:getState()]
         local bOpt = self.storageOptions[state]
@@ -506,8 +507,11 @@ function GlobalMarketContractDialog:onClickFormat(state)
 
     local f = self.formatOptions[state]
     local selectedSilo = self.storageOptions[self.selectorStorage:getState()]
+    -- An OSV answer for a previous storage or format no longer applies (#53)
+    self.osvRequestToken = nil
     if f == nil or selectedSilo == nil then return end
 
+    local osvMarketMaxPieces = nil
     self.currentFormatXml = f.xml
     self.currentCountFactor = f.capacity or 1000
     self.currentUnitKey = f.unitKey or "ui_gm_unit_piece"
@@ -524,10 +528,32 @@ function GlobalMarketContractDialog:onClickFormat(state)
             and (self.context.offer.remainingLiters or 0) or (self.context.inboxItem.liters or 0)
         local maxFromLot = math.floor((maxLiters + 0.01) / self.currentCountFactor)
         self.currentMaxPieces = math.min(freeSlots, maxFromLot)
+        osvMarketMaxPieces = math.min(maxFromLot, GlobalMarketContractDialog.MAX_OBJECTS_PER_TX)
     end
 
     self:updateInfoBanner(string.format(g_i18n:getText("ui_gm_format_info"),
         f.title, self.currentMaxPieces, self.currentCountFactor))
+    self:updateStepButtonLabels()
+    self:setAmountInputSilent("0")
+    self:onAmountChanged()
+
+    -- OSV storages with dynamic capacity: free space comes from OSV (#53)
+    if osvMarketMaxPieces ~= nil and GlobalMarketOsvCapacity ~= nil then
+        GlobalMarketOsvCapacity.requestForDialog(self, selectedSilo.storage, f, self.currentMaxPieces, osvMarketMaxPieces)
+    end
+end
+
+---Applies the OSV free space answer (called by GlobalMarketOsvCapacity, #53)
+---@param maxPieces number
+---@param hintKey string|nil l10n key appended to the info banner
+function GlobalMarketContractDialog:applyOsvMaxPieces(maxPieces, hintKey)
+    self.currentMaxPieces = maxPieces
+    local text = string.format(g_i18n:getText("ui_gm_format_info"),
+        self.osvFormatTitle or "", self.currentMaxPieces, self.currentCountFactor or 0)
+    if hintKey ~= nil then
+        text = text .. " | " .. g_i18n:getText(hintKey)
+    end
+    self:updateInfoBanner(text)
     self:updateStepButtonLabels()
     self:setAmountInputSilent("0")
     self:onAmountChanged()
