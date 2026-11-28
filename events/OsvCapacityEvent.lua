@@ -31,12 +31,13 @@ function OsvCapacityEvent.newRequest(token, placeable, isBale, xmlFilename, fill
 end
 
 ---Answer from the server
-function OsvCapacityEvent.newResponse(token, status, count)
+function OsvCapacityEvent.newResponse(token, status, count, reason)
     local self = OsvCapacityEvent.emptyNew()
     self.isResponse = true
     self.token = token
     self.status = status or "error"
     self.count = math.max(0, math.floor(count or 0))
+    self.reason = reason or ""
     return self
 end
 
@@ -46,6 +47,7 @@ function OsvCapacityEvent:writeStream(streamId, connection)
     if self.isResponse then
         streamWriteString(streamId, self.status or "error")
         streamWriteInt32(streamId, self.count or 0)
+        streamWriteString(streamId, self.reason or "")
     else
         NetworkUtil.writeNodeObject(streamId, self.placeable)
         streamWriteBool(streamId, self.isBale)
@@ -62,6 +64,7 @@ function OsvCapacityEvent:readStream(streamId, connection)
     if self.isResponse then
         self.status = streamReadString(streamId)
         self.count = streamReadInt32(streamId)
+        self.reason = streamReadString(streamId)
     else
         self.placeable = NetworkUtil.readNodeObject(streamId)
         self.isBale = streamReadBool(streamId)
@@ -81,7 +84,7 @@ function OsvCapacityEvent:run(connection)
     if self.isResponse then
         -- Answers only come from the server
         if connection:getIsServer() then
-            GlobalMarketOsvCapacity.onDialogResult(self.token, self.status, self.count)
+            GlobalMarketOsvCapacity.onDialogResult(self.token, self.status, self.count, self.reason)
         end
         return
     end
@@ -92,11 +95,11 @@ function OsvCapacityEvent:run(connection)
     end
 
     local token = self.token
-    local function respond(status, count)
+    local function respond(status, count, reason)
         -- The answer may come frames later; the client could have left meanwhile
         if connection.isConnected and g_server ~= nil and g_server.clientConnections ~= nil
             and g_server.clientConnections[connection.streamId] == connection then
-            connection:sendEvent(OsvCapacityEvent.newResponse(token, status, count))
+            connection:sendEvent(OsvCapacityEvent.newResponse(token, status, count, reason))
         end
     end
 
@@ -104,7 +107,7 @@ function OsvCapacityEvent:run(connection)
     local farmId = g_currentMission:getFarmIdByConnection(connection)
     if placeable == nil or placeable.spec_objectStorage == nil or farmId == nil
         or (placeable:getOwnerFarmId() ~= farmId and not placeable.isGmMarket) then
-        respond("invalid", 0)
+        respond("invalid", 0, "STORAGE_NOT_ACCESSIBLE")
         return
     end
 

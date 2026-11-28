@@ -412,7 +412,7 @@ function GlobalMarketContractDialog:onClickPrimary(state)
 end
 
 function GlobalMarketContractDialog:onClickStorage(state)
-    self.osvRequestToken = nil
+    if GlobalMarketOsvCapacity ~= nil then GlobalMarketOsvCapacity.cancelForDialog(self) end
     if self.mode == GlobalMarketContractDialog.MODE_CREATE_CONTRACT then
         local opt = self.primaryOptions[self.selectorPrimary:getState()]
         local bOpt = self.storageOptions[state]
@@ -508,7 +508,7 @@ function GlobalMarketContractDialog:onClickFormat(state)
     local f = self.formatOptions[state]
     local selectedSilo = self.storageOptions[self.selectorStorage:getState()]
     -- An OSV answer for a previous storage or format no longer applies (#53)
-    self.osvRequestToken = nil
+    if GlobalMarketOsvCapacity ~= nil then GlobalMarketOsvCapacity.cancelForDialog(self) end
     if f == nil or selectedSilo == nil then return end
 
     local osvMarketMaxPieces = nil

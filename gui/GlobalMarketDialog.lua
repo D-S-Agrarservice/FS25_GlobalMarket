@@ -125,7 +125,7 @@ end
 function GlobalMarketDialog:onClickStorage(state)
     self.selectedStorageIndex = state
     local selectedSilo = self.storageLocations[state]
-    self.osvRequestToken = nil
+    if GlobalMarketOsvCapacity ~= nil then GlobalMarketOsvCapacity.cancelForDialog(self) end
     self:updateDocumentPlace()
 
     -- Hide the format selection by default and reset variables
@@ -357,7 +357,7 @@ end
 function GlobalMarketDialog:onClickFormat(state)
     local selectedFormat = self.availableFormats[state]
     -- An OSV answer for a previous storage or format no longer applies (#53)
-    self.osvRequestToken = nil
+    if GlobalMarketOsvCapacity ~= nil then GlobalMarketOsvCapacity.cancelForDialog(self) end
     if selectedFormat ~= nil then
         self.currentFormatXml = selectedFormat.xml
         self.currentCountFactor = selectedFormat.capacity or 1000

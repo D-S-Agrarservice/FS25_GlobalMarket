@@ -74,20 +74,22 @@ end
 ---@param requestedCount number
 ---@return number|nil allowedCount
 ---@return string status
+---@return string reason OSV reason code
 function GlobalMarketOsvCapacity.validatePurchase(placeable, format, requestedCount)
     local api = GlobalMarketOsvCapacity.getApi()
     if api == nil or placeable == nil or placeable.spec_wfObjectStorageVisuals == nil then
-        return nil, "notHandled"
+        return nil, "notHandled", "NO_OSV_STORAGE"
     end
     local count = math.max(0, math.min(math.floor(requestedCount or 0), 10000))
     local result = api:validateCapacity(placeable, format, count)
+    local reason = result ~= nil and tostring(result.reason or "") or ""
     if result == nil or result.status == "notHandled" then
-        return nil, "notHandled"
+        return nil, "notHandled", reason
     end
     if result.status ~= "ready" then
-        return 0, tostring(result.status)
+        return 0, tostring(result.status), reason
     end
-    return math.max(0, math.min(count, math.floor(result.additionalCount or 0))), "ready"
+    return math.max(0, math.min(count, math.floor(result.additionalCount or 0))), "ready", reason
 end
 
 ---Runs an async capacity request on the server and calls onDone(status, count) exactly once
@@ -98,7 +100,7 @@ end
 function GlobalMarketOsvCapacity.requestOnServer(placeable, format, maxPieces, onDone)
     local api = GlobalMarketOsvCapacity.getApi()
     if api == nil or placeable == nil or placeable.spec_wfObjectStorageVisuals == nil then
-        onDone("notHandled", 0)
+        onDone("notHandled", 0, "NO_OSV_STORAGE")
         return
     end
 
@@ -110,7 +112,8 @@ function GlobalMarketOsvCapacity.requestOnServer(placeable, format, maxPieces, o
         answered = true
         local status = result ~= nil and result.status or "error"
         local count = (status == "ready" and result.additionalCount ~= nil) and math.floor(result.additionalCount) or 0
-        onDone(status, count)
+        local reason = result ~= nil and result.reason ~= nil and tostring(result.reason) or ""
+        onDone(status, count, reason)
     end
 
     local limit = math.max(0, math.min(math.floor(maxPieces or 0), 10000))
@@ -174,54 +177,115 @@ function GlobalMarketOsvCapacity.requestForDialog(dialog, placeable, selectedFor
         return false
     end
 
-    GlobalMarketOsvCapacity.nextToken = GlobalMarketOsvCapacity.nextToken + 1
-    local token = GlobalMarketOsvCapacity.nextToken
     GlobalMarketOsvCapacity.activeDialog = dialog
-    dialog.osvRequestToken = token
     dialog.osvFallbackMaxPieces = fallbackMaxPieces
     dialog.osvMarketMaxPieces = marketMaxPieces
     dialog.osvFormatTitle = selectedFormat.title
-
-    local isBale = selectedFormat.unitKey == "ui_gm_unit_bale"
-    local farmId = g_currentMission:getFarmId()
+    dialog.osvRequest = {
+        placeable = placeable,
+        isBale = selectedFormat.unitKey == "ui_gm_unit_bale",
+        xmlFilename = selectedFormat.xml,
+        fillTypeIndex = fillType.index,
+        litersPerObject = selectedFormat.capacity or 0,
+        retries = 0
+    }
+    dialog.osvRetryAtMs = nil
 
     -- Nothing can be bought until OSV answered
     GlobalMarketOsvCapacity.applyToDialog(dialog, 0, "ui_gm_osv_calculating")
+    GlobalMarketOsvCapacity.sendDialogRequest(dialog)
+    return true
+end
+
+---Sends (or resends) the stored request of a dialog with a new token
+---@param dialog table
+function GlobalMarketOsvCapacity.sendDialogRequest(dialog)
+    local request = dialog.osvRequest
+    if request == nil then
+        return
+    end
+    GlobalMarketOsvCapacity.nextToken = GlobalMarketOsvCapacity.nextToken + 1
+    local token = GlobalMarketOsvCapacity.nextToken
+    dialog.osvRequestToken = token
 
     if g_currentMission:getIsServer() then
         -- Singleplayer and MP host ask OSV directly (the answer may come right away)
-        local format = GlobalMarketOsvCapacity.buildFormat(isBale, selectedFormat.xml, fillType.index,
-            selectedFormat.capacity or 0, farmId)
-        GlobalMarketOsvCapacity.requestOnServer(placeable, format, marketMaxPieces, function(status, count)
-            GlobalMarketOsvCapacity.onDialogResult(token, status, count)
-        end)
+        local format = GlobalMarketOsvCapacity.buildFormat(request.isBale, request.xmlFilename,
+            request.fillTypeIndex, request.litersPerObject, g_currentMission:getFarmId())
+        GlobalMarketOsvCapacity.requestOnServer(request.placeable, format, dialog.osvMarketMaxPieces,
+            function(status, count, reason)
+                GlobalMarketOsvCapacity.onDialogResult(token, status, count, reason)
+            end)
     elseif OsvCapacityEvent ~= nil and g_client ~= nil then
-        g_client:getServerConnection():sendEvent(OsvCapacityEvent.newRequest(token, placeable, isBale,
-            selectedFormat.xml, fillType.index, selectedFormat.capacity or 0, marketMaxPieces))
+        g_client:getServerConnection():sendEvent(OsvCapacityEvent.newRequest(token, request.placeable, request.isBale,
+            request.xmlFilename, request.fillTypeIndex, request.litersPerObject, dialog.osvMarketMaxPieces))
     else
-        dialog.osvRequestToken = nil
-        GlobalMarketOsvCapacity.applyToDialog(dialog, fallbackMaxPieces, nil)
+        GlobalMarketOsvCapacity.cancelForDialog(dialog)
+        GlobalMarketOsvCapacity.applyToDialog(dialog, dialog.osvFallbackMaxPieces or 0, nil)
     end
-    return true
 end
+
+---Drops a running request and a planned retry (storage or format changed)
+---@param dialog table
+function GlobalMarketOsvCapacity.cancelForDialog(dialog)
+    if dialog == nil then
+        return
+    end
+    dialog.osvRequestToken = nil
+    dialog.osvRetryAtMs = nil
+    dialog.osvRequest = nil
+end
+
+-- Answers OSV asks to repeat later; retried a few times before the dialog shows the failure
+GlobalMarketOsvCapacity.RETRY_STATUS = { pending = true, busy = true, stale = true, notReady = true }
+GlobalMarketOsvCapacity.MAX_RETRIES = 4
+GlobalMarketOsvCapacity.RETRY_DELAY_MS = 750
 
 ---Applies a capacity answer to the open buy dialog if it belongs to the latest request
 ---@param token number
 ---@param status string
 ---@param count number
-function GlobalMarketOsvCapacity.onDialogResult(token, status, count)
+---@param reason string|nil OSV reason code
+function GlobalMarketOsvCapacity.onDialogResult(token, status, count, reason)
     local dialog = GlobalMarketOsvCapacity.activeDialog
     if dialog == nil or dialog.osvRequestToken ~= token then
         return
     end
     dialog.osvRequestToken = nil
 
+    local request = dialog.osvRequest
+    if GlobalMarket.debugManager ~= nil then
+        GlobalMarket.debugManager:debug("OSV capacity (dialog): status %s, reason %s, %d fit, storage '%s', format '%s', retry %d",
+            tostring(status), tostring(reason or ""), count or 0,
+            (request ~= nil and request.placeable ~= nil and request.placeable.getName ~= nil) and request.placeable:getName() or "?",
+            tostring(request ~= nil and request.xmlFilename or "?"), request ~= nil and request.retries or 0)
+    end
+
     if status == "ready" then
         GlobalMarketOsvCapacity.applyToDialog(dialog, math.min(count or 0, dialog.osvMarketMaxPieces or 0), nil)
     elseif status == "notHandled" then
         GlobalMarketOsvCapacity.applyToDialog(dialog, dialog.osvFallbackMaxPieces or 0, nil)
+    elseif GlobalMarketOsvCapacity.RETRY_STATUS[status] and request ~= nil
+        and request.retries < GlobalMarketOsvCapacity.MAX_RETRIES then
+        -- Storage still changing (e.g. right after a purchase): ask again shortly, keep "checking"
+        request.retries = request.retries + 1
+        dialog.osvRetryAtMs = (g_time or 0) + GlobalMarketOsvCapacity.RETRY_DELAY_MS
     else
-        -- pending, busy, stale, error ...: never release a guessed amount
+        -- error, invalid, retries used up ...: never release a guessed amount
         GlobalMarketOsvCapacity.applyToDialog(dialog, 0, "ui_gm_osv_failed")
     end
+end
+
+---Sends planned retries. Call every frame (client and server).
+function GlobalMarketOsvCapacity.update()
+    local dialog = GlobalMarketOsvCapacity.activeDialog
+    if dialog == nil or dialog.osvRetryAtMs == nil or (g_time or 0) < dialog.osvRetryAtMs then
+        return
+    end
+    dialog.osvRetryAtMs = nil
+    if dialog.isOpen == false then
+        GlobalMarketOsvCapacity.cancelForDialog(dialog)
+        return
+    end
+    GlobalMarketOsvCapacity.sendDialogRequest(dialog)
 end

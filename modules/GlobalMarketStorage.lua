@@ -952,10 +952,10 @@ function GlobalMarket:onSellBuyObjects(mode, filltypeName, requestedLiters, targ
                 if fillTypeDesc ~= nil then
                     local osvFormat = GlobalMarketOsvCapacity.buildFormat(isTargetBale, xmlFilename,
                         fillTypeDesc.index, actualCapacity, targetFarmId)
-                    local osvStatus
-                    osvAllowed, osvStatus = GlobalMarketOsvCapacity.validatePurchase(targetPlaceable, osvFormat, numObjectsToBuy)
+                    local osvStatus, osvReason
+                    osvAllowed, osvStatus, osvReason = GlobalMarketOsvCapacity.validatePurchase(targetPlaceable, osvFormat, numObjectsToBuy)
                     if osvAllowed ~= nil and self.debugManager ~= nil then
-                        self.debugManager:info("OSV capacity check: status %s, %d of %d objects fit.", tostring(osvStatus), osvAllowed, numObjectsToBuy)
+                        self.debugManager:info("OSV capacity check: status %s, reason %s, %d of %d objects fit.", tostring(osvStatus), tostring(osvReason), osvAllowed, numObjectsToBuy)
                     end
                 end
             end

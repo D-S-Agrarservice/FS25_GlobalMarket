@@ -412,10 +412,10 @@ function GlobalMarket:depositGoodsToFarmStorage(
     local osvAllowed = nil
     if GlobalMarketOsvCapacity ~= nil and numObjects > 0 then
         local osvFormat = GlobalMarketOsvCapacity.buildFormat(isTargetBale, xmlFilename, fillTypeIndex, actualCapacity, farmId)
-        local osvStatus
-        osvAllowed, osvStatus = GlobalMarketOsvCapacity.validatePurchase(targetStorage, osvFormat, numObjects)
+        local osvStatus, osvReason
+        osvAllowed, osvStatus, osvReason = GlobalMarketOsvCapacity.validatePurchase(targetStorage, osvFormat, numObjects)
         if osvAllowed ~= nil and self.debugManager ~= nil then
-            self.debugManager:info("OSV capacity check (contract): status %s, %d of %d objects fit.", tostring(osvStatus), osvAllowed, numObjects)
+            self.debugManager:info("OSV capacity check (contract): status %s, reason %s, %d of %d objects fit.", tostring(osvStatus), tostring(osvReason), osvAllowed, numObjects)
         end
     end
     if osvAllowed ~= nil then

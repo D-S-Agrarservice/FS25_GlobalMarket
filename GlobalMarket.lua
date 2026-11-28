@@ -558,6 +558,11 @@ function GlobalMarket:update(dt)
         GlobalMarketSiloSync.update()
     end
 
+    -- Planned retries of OSV free space requests in the buy dialogs (#53)
+    if GlobalMarketOsvCapacity ~= nil then
+        GlobalMarketOsvCapacity.update()
+    end
+
     if g_currentMission ~= nil and g_currentMission:getIsServer() and self.updateOfflineGreatDemands ~= nil then
         self:updateOfflineGreatDemands(dt)
     end
