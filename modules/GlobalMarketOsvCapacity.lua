@@ -27,12 +27,30 @@ function GlobalMarketOsvCapacity.getApi()
     return api
 end
 
----True if OSV is active and handles visuals for this object storage (it may still answer notHandled)
+---True if OSV decides the free space of this object storage. OSV adds its spec to every object
+---storage, so the spec alone isn't enough: like OSV's API, only pure bale storages with dynamic
+---capacity or bale area groups and pure pallet storages with dynamic capacity count. All others keep
+---the normal capacity (the API would answer notHandled for them).
 ---@param placeable table|nil
 ---@return boolean
 function GlobalMarketOsvCapacity.getIsOsvStorage(placeable)
-    return placeable ~= nil and placeable.spec_wfObjectStorageVisuals ~= nil
-        and GlobalMarketOsvCapacity.getApi() ~= nil
+    if placeable == nil or GlobalMarketOsvCapacity.getApi() == nil then
+        return false
+    end
+    local wf = placeable.spec_wfObjectStorageVisuals
+    local spec = placeable.spec_objectStorage
+    if wf == nil or spec == nil then
+        return false
+    end
+    local pureBales = spec.supportsBales == true and spec.supportsPallets == false
+    local purePallets = spec.supportsPallets == true and spec.supportsBales == false
+    if pureBales then
+        return wf.dynamicCapacity == true or wf.baleAreaGroupsEnabled == true
+    end
+    if purePallets then
+        return wf.palletDynamicCapacity == true
+    end
+    return false
 end
 
 ---Builds the OSV format description exactly like the objects GM creates when buying
