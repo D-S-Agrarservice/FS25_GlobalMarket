@@ -124,6 +124,7 @@ source(GlobalMarket.dir .. "modules/GlobalMarketStorageAge.lua")
 
 -- Storage & Access Modules
 source(GlobalMarket.dir .. "modules/GlobalMarketStorage.lua")
+source(GlobalMarket.dir .. "modules/GlobalMarketStorageRules.lua")
 
 -- Load Access Module to inject terminal permissions
 source(GlobalMarket.dir .. "modules/GlobalMarketAccess.lua")

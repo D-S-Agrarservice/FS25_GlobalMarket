@@ -65,11 +65,10 @@ function GlobalMarket:resolveBulkStorageOwner(storage)
                 return placeable, placeable:getName(), "manureHeap", 1
             end
 
-            -- 5. Production Point (PlaceableProductionPoint)
-            if placeable.spec_productionPoint ~= nil and placeable.spec_productionPoint.productionPoint ~= nil then
-                if placeable.spec_productionPoint.productionPoint.storage == storage then
-                    return placeable, placeable:getName(), "productionPoint", 1
-                end
+            -- 5. Production Point (PlaceableProductionPoint, also Pumps N' Hoses sandbox productions)
+            local productionPoint = GlobalMarket.getPlaceableProductionPoint(placeable)
+            if productionPoint ~= nil and productionPoint.storage == storage then
+                return placeable, placeable:getName(), "productionPoint", 1
             end
         end
     end
@@ -120,6 +119,8 @@ end
 -- Enforces Barn (Husbandry) & ManureHeap restrictions:
 -- 1. ManureHeaps are completely excluded (no manure buying/selling).
 -- 2. Barns (and extensions attached to Barns) never allow buying into the barn, and only allow selling Milk.
+-- 3. Productions only sell outputs and only buy inputs (GlobalMarketStorageRules.lua).
+-- 4. Storages of other placeables need a loading station to sell and an unloading station to buy.
 function GlobalMarket:getIsBulkFillTypeAllowedForStorage(entry, fillTypeIndex, isSelling)
     if entry == nil or fillTypeIndex == nil then
         return false
@@ -150,6 +151,18 @@ function GlobalMarket:getIsBulkFillTypeAllowedForStorage(entry, fillTypeIndex, i
         end
 
         return false
+    end
+
+    if not entry.isGmMarket then
+        -- 3. Productions: only outputs can be sold and only inputs bought (#49)
+        if entry.specType == "productionPoint" then
+            return self:getIsProductionFillTypeAllowed(entry, fillTypeIndex, isSelling)
+        end
+
+        -- 4. Storages of other placeables follow their own loading/unloading stations (#49)
+        if entry.specType == "station" or entry.specType == "unknown" then
+            return self:getIsStationFillTypeAllowed(entry.storage, fillTypeIndex, isSelling)
+        end
     end
 
     return true

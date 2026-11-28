@@ -311,6 +311,7 @@ FS25_GlobalMarket/
 │   ├── GlobalMarketSavegame.lua              # Savegame persistence for market stock & GM Terminals
 │   ├── GlobalMarketSettings.lua              # Environment-aware (sp/mp/dedi) settings injection
 │   ├── GlobalMarketStorage.lua               # Silo/ObjectStorage discovery & market transfers
+│   ├── GlobalMarketStorageRules.lua          # Trade rules for productions & delivery-only storages (#49)
 │   ├── GlobalMarketStorageAge.lua            # Remaining GM storage time: client sync & UI display
 │   ├── GlobalMarketStoreCache.lua            # 2-phase deep XML scanner for pallets, BigBags & IBCs
 │   ├── GlobalMarketSync.lua                  # GlobalMarketClient XML bridge, token failover & HUD icon
