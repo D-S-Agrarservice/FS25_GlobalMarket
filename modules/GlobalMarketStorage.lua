@@ -334,7 +334,8 @@ function GlobalMarket:getAvailableStorages(fillTypeName, farmId, isSelling)
                             for _, bale in ipairs(g_baleManager.bales) do
                                 if bale.isAvailable and bale.fillTypes ~= nil then
                                     for _, ftData in ipairs(GlobalMarketBaleTypes.getFillTypes(bale)) do
-                                        if ftData.fillTypeIndex == fillTypeIndex then
+                                        if ftData.fillTypeIndex == fillTypeIndex
+                                            and GlobalMarket.getIsObjectFormatFittingStorage(placeable, bale.xmlFilename, true) then
                                             canBeBale = true
                                             break
                                         end
@@ -346,8 +347,13 @@ function GlobalMarket:getAvailableStorages(fillTypeName, farmId, isSelling)
 
                         local canBePallet = false
                         if GlobalMarketStoreCache ~= nil then
-                            local cachedFormats = GlobalMarketStoreCache.getFormatsForFillType(fillType.name)
-                            canBePallet = (cachedFormats ~= nil and #cachedFormats > 0)
+                            -- At least one pallet format that fits the storage's size limits
+                            for _, formatData in ipairs(GlobalMarketStoreCache.getFormatsForFillType(fillType.name) or {}) do
+                                if GlobalMarket.getIsObjectFormatFittingStorage(placeable, formatData.xml, false) then
+                                    canBePallet = true
+                                    break
+                                end
+                            end
                         end
 
                         if not ((supportsBales and canBeBale) or (supportsPallets and canBePallet)) then
@@ -940,6 +946,12 @@ function GlobalMarket:onSellBuyObjects(mode, filltypeName, requestedLiters, targ
 
             if xmlFilename == nil then
                 if self.debugManager ~= nil then self.debugManager:error("Buying aborted: No valid Pallet or Bale XML provided for FillType %s", filltypeName) end
+                return
+            end
+
+            -- The format must fit the storage's size limits, as when storing by hand
+            if not GlobalMarket.getIsObjectFormatFittingStorage(targetPlaceable, xmlFilename, isTargetBale) then
+                if self.debugManager ~= nil then self.debugManager:warning("Buying aborted: format '%s' exceeds the size limits of the target storage.", tostring(xmlFilename)) end
                 return
             end
 

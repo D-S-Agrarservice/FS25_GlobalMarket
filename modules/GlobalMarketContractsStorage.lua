@@ -404,6 +404,14 @@ function GlobalMarket:depositGoodsToFarmStorage(
         return false, 0, 0, false, false
     end
 
+    -- The format must fit the storage's size limits, as when storing by hand
+    if not GlobalMarket.getIsObjectFormatFittingStorage(targetStorage, xmlFilename, isTargetBale) then
+        if self.debugManager ~= nil then
+            self.debugManager:warning("Contract deposit aborted: format '%s' exceeds the size limits of the target storage.", tostring(xmlFilename))
+        end
+        return false, 0, 0, false, false
+    end
+
     local numObjects = math.floor((requestedLiters + 0.01) / actualCapacity)
     local maxPerTx = (GlobalMarketDialog ~= nil and GlobalMarketDialog.MAX_OBJECTS_PER_TX) or 50
     numObjects = math.min(numObjects, maxPerTx)
@@ -652,7 +660,9 @@ function GlobalMarketContractsStorage.collectBuyableFormats(fillTypeName, select
         for _, bale in ipairs(g_baleManager.bales) do
             if bale.isAvailable and bale.fillTypes ~= nil then
                 for _, ftData in ipairs(GlobalMarketBaleTypes.getFillTypes(bale)) do
-                    if ftData.fillTypeIndex == fillType.index then
+                    -- Only formats that fit the storage's size limits (as when storing by hand)
+                    if ftData.fillTypeIndex == fillType.index
+                        and GlobalMarket.getIsObjectFormatFittingStorage(selectedSilo.storage, bale.xmlFilename, true) then
                         local isRound, width, _, length, diameter = g_baleManager:getBaleInfoByXMLFilename(bale.xmlFilename)
                         local sizeKey = isRound
                             and string.format("ROUND_%.2f_%.2f", diameter or 0, width or 0)
@@ -701,7 +711,9 @@ function GlobalMarketContractsStorage.collectBuyableFormats(fillTypeName, select
 
     if selectedSilo.supportsPallets and GlobalMarketStoreCache ~= nil then
         for _, f in ipairs(GlobalMarketStoreCache.getFormatsForFillType(fillTypeName) or {}) do
-            table.insert(formats, f)
+            if GlobalMarket.getIsObjectFormatFittingStorage(selectedSilo.storage, f.xml, false) then
+                table.insert(formats, f)
+            end
         end
     end
 

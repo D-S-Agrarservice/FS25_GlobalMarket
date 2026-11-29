@@ -175,7 +175,9 @@ function GlobalMarketDialog:onClickStorage(state)
                         for _, bale in ipairs(g_baleManager.bales) do
                             if bale.isAvailable and bale.fillTypes ~= nil then
                                 for _, ftData in ipairs(GlobalMarketBaleTypes.getFillTypes(bale)) do
-                                    if ftData.fillTypeIndex == fillType.index then
+                                    -- Only formats that fit the storage's size limits (as when storing by hand)
+                                    if ftData.fillTypeIndex == fillType.index
+                                        and GlobalMarket.getIsObjectFormatFittingStorage(selectedSilo.storage, bale.xmlFilename, true) then
                                         local isRound, width, height, length, diameter = g_baleManager:getBaleInfoByXMLFilename(bale.xmlFilename)
                                         local sizeKey = isRound
                                             and string.format("ROUND_%.2f_%.2f", diameter or 0, width or 0)
@@ -238,7 +240,9 @@ function GlobalMarketDialog:onClickStorage(state)
                         if GlobalMarketStoreCache ~= nil then
                             local cachedFormats = GlobalMarketStoreCache.getFormatsForFillType(self.fillTypeName)
                             for _, formatData in ipairs(cachedFormats) do
-                                table.insert(self.availableFormats, formatData)
+                                if GlobalMarket.getIsObjectFormatFittingStorage(selectedSilo.storage, formatData.xml, false) then
+                                    table.insert(self.availableFormats, formatData)
+                                end
                             end
                         end
                     end

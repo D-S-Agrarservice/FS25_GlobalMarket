@@ -65,3 +65,50 @@ function GlobalMarket:getIsStationFillTypeAllowed(storage, fillTypeIndex, isSell
     end
     return false
 end
+
+---True if a bale or pallet format fits the size limits of an object storage
+---(objectStorage#maxLength / #maxWidth / #maxHeight, the same check the game does when storing).
+---Unknown sizes or storages without limits count as fitting.
+---@param placeable table object storage placeable
+---@param xmlFilename string bale or pallet XML
+---@param isBale boolean
+---@return boolean fits
+function GlobalMarket.getIsObjectFormatFittingStorage(placeable, xmlFilename, isBale)
+    local spec = placeable ~= nil and placeable.spec_objectStorage or nil
+    if spec == nil or xmlFilename == nil then
+        return true
+    end
+    local maxLength = spec.maxLength or math.huge
+    local maxWidth = spec.maxWidth or math.huge
+    local maxHeight = spec.maxHeight or math.huge
+    if maxLength == math.huge and maxWidth == math.huge and maxHeight == math.huge then
+        return true
+    end
+
+    local width, height, length
+    if isBale then
+        if g_baleManager == nil then
+            return true
+        end
+        local isRound, bWidth, bHeight, bLength, bDiameter = g_baleManager:getBaleInfoByXMLFilename(xmlFilename)
+        width = bWidth
+        if isRound then
+            height, length = bDiameter, bDiameter
+        else
+            height, length = bHeight, bLength
+        end
+    else
+        local palletClass = PlaceableObjectStorage ~= nil and PlaceableObjectStorage.ABSTRACT_OBJECTS_BY_CLASS_NAME ~= nil
+            and PlaceableObjectStorage.ABSTRACT_OBJECTS_BY_CLASS_NAME["Vehicle"] or nil
+        local size = (palletClass ~= nil and palletClass.getSize ~= nil) and palletClass.getSize(xmlFilename) or nil
+        if size == nil then
+            return true
+        end
+        width, height, length = size.width, size.height, size.length
+    end
+
+    if width == nil or height == nil or length == nil or (width <= 0 and height <= 0 and length <= 0) then
+        return true
+    end
+    return length <= maxLength and width <= maxWidth and height <= maxHeight
+end
