@@ -19,26 +19,26 @@ Offline or online:
 - With the optional GlobalMarketClient, you trade on a shared online market where every player's purchases and sales drive stock levels and price trends.
 
 Trading:
-- Prices react to supply and demand, season and economic difficulty. Great Demands are announced via HUD notifications.
-- Trade loose goods, liquids, round and square bales, pallets, BigBags and IBC tanks directly from and into your storages.
+- Prices react to supply and demand, season and the economy difficulty setting. Great Demands are announced via HUD notifications.
+- Trade loose goods, liquids, round and square bales, pallets, BigBags and IBC tanks directly between the market and your storages.
 - Live search, three category views and price trend arrows keep things clear.
 
 Supply contracts & direct offers:
 - Deliver on contracts from NPC buyers or other farms, or post your own purchase contracts.
-- List lots as direct offers at up to ±10 % of the market price.
+- Offer goods as direct offers, up to 10 % above or below the market price.
 - Incoming and returned goods wait in your farm's pickup inbox.
 - With the GlobalMarketClient, contracts and direct offers can also be published to and accepted from other servers.
 
 Used vehicle market:
-- Offer your own vehicles and implements, mod vehicles included, at 70 to 130 % of the dealer value. They leave the world with configuration, paint, operating hours, damage and wear.
+- Offer your own vehicles and implements, mod vehicles included, at 70 to 130 % of the dealer value. Configuration, paint, operating hours, damage and wear are kept.
 - Buy offers from other farms and NPC dealers, preview them in the shop with their exact configuration and pick them up at the dealer.
 - With the GlobalMarketClient, vehicles can also be offered and bought across servers.
 
 Livestock market:
 - Offer animals with age, health and pregnancy at a fixed price or as an auction with an optional buy-now price.
-- Buy from other farms and NPC livestock dealers, delivered to your barn or collected with your own livestock trailer without a transport fee.
-- NPC dealers buy your offers, sell their own animals and regularly look for animals ready for slaughter at a premium.
-- With the GlobalMarketClient, animals can also be traded across servers, at a fixed price or as an auction, as far as the online market offers it.
+- Buy animals from other farms and NPC livestock dealers: delivered to your barn, or collected with your own livestock trailer without a transport fee.
+- NPC dealers buy your offers and sell their own animals. They also regularly look for animals ready for slaughter and pay a premium for them.
+- With the GlobalMarketClient, animals can also be traded across servers, at a fixed price or as an auction, if the online market supports it.
 
 Global Market storages:
 - Supports GM storage buildings from other mods: no delivery fees, separate stock per farm in multiplayer, monthly storage fees and a configurable maximum storage time.
@@ -46,58 +46,58 @@ Global Market storages:
 Settings & extensibility:
 - Delivery fees, dealer markup, market capacity, storage time, Great Demands, NPC activity and contract limits are configurable, separately for singleplayer, multiplayer and dedicated servers.
 - Optional detailed breakdown in the finance overview.
-- Goods from mod maps and productions are detected automatically; modders can extend it via XML.
+- Goods from mod maps and productions are detected automatically; modders can extend the market via XML.
 - Help pages in the ESC help menu.
 
 Notes:
 - Optional online client & further information: https://github.com/D-S-Agrarservice/GlobalMarketClient
 - Mods that replace the animal system (e.g. RealisticLivestock) disable the livestock market.
-- Supports the dynamic storage space of Object Storage Visuals when buying into bale and pallet storages.
+- Compatible with Object Storage Visuals: when buying into bale and pallet storages, its dynamic storage space is used.
 - Silage bales that are still fermenting can only be traded once fermentation has finished.]]></en>
         <de><![CDATA[Kaufe und verkaufe Erntegüter, Flüssigkeiten, Ballen, Paletten, Gebrauchtfahrzeuge und Tiere auf einem dynamischen Globalen Markt – im Einzelspieler, im Multiplayer und auf Dedicated Servern.
 
-Der Globale Markt erscheint als eigene Seite im ESC-Menü (Standard: Links Alt + M) und arbeitet direkt mit deinen Silos, Produktionslagern sowie Ballen- und Palettenlagern zusammen.
+Der Globale Markt erscheint als eigene Seite im ESC-Menü (Standard: linke Alt-Taste + M) und arbeitet direkt mit deinen Silos, Produktionslagern sowie Ballen- und Palettenlagern zusammen.
 
 Offline oder online:
 - Ohne Zusatzprogramm läuft ein simulierter Markt, dessen Preise sich an den Verkaufsstellen deiner Karte orientieren.
 - Mit dem optionalen GlobalMarketClient handelst du auf einem gemeinsamen Online-Markt, auf dem die Käufe und Verkäufe aller Spieler Bestände und Preistrends bestimmen.
 
 Handel:
-- Preise reagieren auf Angebot und Nachfrage, Jahreszeit und Wirtschaftsschwierigkeit. Große Nachfragen werden per HUD-Meldung angekündigt.
-- Handle lose Ware, Flüssigkeiten, Rund- und Quaderballen, Paletten, BigBags und IBC-Tanks direkt aus deinen und in deine Lager.
+- Preise reagieren auf Angebot und Nachfrage, Jahreszeit und Schwierigkeitsgrad der Wirtschaft. Große Nachfragen werden per HUD-Meldung angekündigt.
+- Handle lose Ware, Flüssigkeiten, Rund- und Quaderballen, Paletten, BigBags und IBC-Tanks direkt zwischen dem Markt und deinen Lagern.
 - Live-Suche, drei Kategorie-Ansichten und Preistrend-Pfeile sorgen für Übersicht.
 
 Lieferverträge & Direktangebote:
 - Beliefere Verträge von NPC-Abnehmern oder anderen Höfen oder schreibe eigene Kaufverträge aus.
-- Biete Partien als Direktangebot zu bis zu ±10 % des Marktpreises an.
+- Biete Ware als Direktangebot an, bis zu 10 % über oder unter dem Marktpreis.
 - Eingehende und zurückgegebene Ware wartet im Abholfach deines Hofs.
 - Mit dem GlobalMarketClient lassen sich Verträge und Direktangebote auch serverübergreifend ausschreiben und annehmen.
 
 Gebrauchtfahrzeugmarkt:
-- Biete eigene Fahrzeuge und Geräte, auch Mod-Fahrzeuge, zu 70 bis 130 % des Händlerwerts an. Sie verlassen die Welt mit Konfiguration, Lackfarbe, Betriebsstunden, Schaden und Verschleiß.
+- Biete eigene Fahrzeuge und Geräte, auch Mod-Fahrzeuge, zu 70 bis 130 % des Händlerwerts an. Konfiguration, Lackierung, Betriebsstunden, Schaden und Verschleiß bleiben dabei erhalten.
 - Kaufe Angebote anderer Höfe und NPC-Händler, sieh sie dir mit exakter Konfiguration im Shop an und hol sie beim Händler ab.
 - Mit dem GlobalMarketClient lassen sich Fahrzeuge auch serverübergreifend anbieten und kaufen.
 
 Tiermarkt:
 - Biete Tiere mit Alter, Gesundheit und Trächtigkeit zum Festpreis oder als Auktion mit optionalem Sofortkauf an.
-- Kaufe bei anderen Höfen und NPC-Viehhändlern, mit Lieferung in deinen Stall oder ohne Transportgebühr zur Abholung mit deinem Viehanhänger.
-- NPC-Händler kaufen deine Angebote, bieten eigene Tiere an und suchen regelmäßig schlachtreife Masttiere zu Sonderpreisen.
-- Mit dem GlobalMarketClient lassen sich Tiere auch serverübergreifend handeln, zum Festpreis oder als Auktion, soweit der Online-Markt das anbietet.
+- Kaufe Tiere von anderen Höfen und NPC-Viehhändlern: geliefert in deinen Stall oder ohne Transportgebühr selbst abgeholt mit deinem Viehanhänger.
+- NPC-Händler kaufen deine Angebote und bieten eigene Tiere an. Außerdem suchen sie regelmäßig schlachtreife Masttiere und zahlen dafür einen Aufschlag.
+- Mit dem GlobalMarketClient lassen sich Tiere auch serverübergreifend handeln, zum Festpreis oder als Auktion, sofern der Online-Markt das unterstützt.
 
 Global-Market-Lager:
 - Unterstützt GM-Lagergebäude aus anderen Mods: keine Lieferkosten, getrennte Bestände je Hof im Multiplayer, monatliche Lagergebühren und eine einstellbare maximale Lagerdauer.
 
 Einstellungen & Erweiterbarkeit:
 - Lieferkosten, Händleraufschlag, Marktkapazität, Lagerdauer, Große Nachfragen, NPC-Aktivität und Vertragslimits sind einstellbar, getrennt für Einzelspieler, Multiplayer und Dedicated Server.
-- Optional detaillierte Aufschlüsselung in der Finanzübersicht.
-- Güter von Mod-Karten und Produktionen werden automatisch erkannt; Modder können per XML erweitern.
+- Wahlweise detaillierte Aufschlüsselung in der Finanzübersicht.
+- Güter von Mod-Karten und Produktionen werden automatisch erkannt; Modder können den Markt per XML erweitern.
 - Hilfeseiten im ESC-Hilfemenü.
 
 Hinweise:
 - Optionaler Online-Client & weitere Infos: https://github.com/D-S-Agrarservice/GlobalMarketClient
 - Mods, die das Tiersystem ersetzen (z. B. RealisticLivestock), deaktivieren den Tiermarkt.
-- Unterstützt den dynamischen Lagerplatz von Object Storage Visuals beim Einkauf in Ballen- und Palettenlager.
-- Silageballen im Gärprozess können erst nach abgeschlossener Silierung gehandelt werden.]]></de>
+- Kompatibel mit Object Storage Visuals: Beim Einkauf in Ballen- und Palettenlager zählt dessen dynamischer Lagerplatz.
+- Silageballen, die noch gären, lassen sich erst danach handeln.]]></de>
         <es><![CDATA[Compra y vende cosechas, líquidos, pacas, palés, vehículos usados y animales en un Mercado Global dinámico, en un jugador, en multijugador y en servidores dedicados.
 
 Mercado Global añade su propia página al menú ESC (predeterminado: Alt Izq + M) y trabaja directamente con tus silos, almacenes de producción y almacenes de pacas y palés.
@@ -107,26 +107,26 @@ Sin conexión o en línea:
 - Con el cliente opcional GlobalMarketClient comercias en un mercado en línea compartido, donde las compras y ventas de todos los jugadores determinan las existencias y las tendencias de precios.
 
 Comercio:
-- Los precios reaccionan a la oferta y la demanda, a la estación y a la dificultad económica. Las Grandes Demandas se anuncian mediante notificaciones en el HUD.
-- Comercia con mercancía a granel, líquidos, pacas redondas y cuadradas, palés, BigBags y depósitos IBC directamente desde y hacia tus almacenes.
+- Los precios reaccionan a la oferta y la demanda, a la estación y al nivel de dificultad de la economía. Las Grandes Demandas se anuncian mediante notificaciones en el HUD.
+- Comercia con mercancía a granel, líquidos, pacas redondas y cuadradas, palés, BigBags y depósitos IBC directamente entre el mercado y tus almacenes.
 - Búsqueda en vivo, tres vistas de categorías y flechas de tendencia de precios para una visión clara.
 
 Contratos de suministro y ofertas directas:
 - Cumple contratos de compradores NPC o de otras granjas, o publica tus propios contratos de compra.
-- Ofrece lotes como ofertas directas hasta un ±10 % del precio de mercado.
+- Ofrece mercancía como oferta directa, hasta un 10 % por encima o por debajo del precio de mercado.
 - La mercancía entrante y devuelta espera en el buzón de recogida de tu granja.
 - Con el GlobalMarketClient, los contratos y ofertas directas también se pueden publicar y aceptar entre servidores.
 
 Mercado de vehículos usados:
-- Ofrece tus propios vehículos y aperos, incluidos los de mods, entre el 70 y el 130 % del valor del concesionario. Salen del mundo con su configuración, pintura, horas de uso, daños y desgaste.
+- Ofrece tus propios vehículos y aperos, incluidos los de mods, entre el 70 y el 130 % del valor del concesionario. Se conservan su configuración, pintura, horas de uso, daños y desgaste.
 - Compra ofertas de otras granjas y de concesionarios NPC, revísalas en la tienda con su configuración exacta y recógelas en el concesionario.
 - Con el GlobalMarketClient, los vehículos también se pueden ofrecer y comprar entre servidores.
 
 Mercado de animales:
 - Ofrece animales con su edad, salud y preñez a precio fijo o en subasta con precio de compra inmediata opcional.
-- Compra a otras granjas y a tratantes de ganado NPC, con entrega en tu establo o recogida con tu propio remolque para ganado sin tasa de transporte.
-- Los tratantes NPC compran tus ofertas, venden sus propios animales y buscan regularmente animales listos para el sacrificio a precios especiales.
-- Con el GlobalMarketClient, los animales también se pueden comerciar entre servidores, a precio fijo o en subasta, en la medida en que el mercado online lo ofrezca.
+- Compra animales a otras granjas y a tratantes de ganado NPC: entregados en tu establo o recogidos con tu propio remolque para ganado sin tasa de transporte.
+- Los tratantes NPC compran tus ofertas y venden sus propios animales. Además, buscan regularmente animales listos para el sacrificio y pagan un recargo por ellos.
+- Con el GlobalMarketClient, los animales también se pueden comerciar entre servidores, a precio fijo o en subasta, si el mercado en línea lo admite.
 
 Almacenes del Mercado Global:
 - Compatible con edificios de almacén GM de otros mods: sin gastos de envío, existencias separadas por granja en multijugador, tasas de almacenamiento mensuales y un tiempo máximo de almacenamiento configurable.
@@ -134,13 +134,13 @@ Almacenes del Mercado Global:
 Ajustes y ampliaciones:
 - Gastos de envío, margen comercial, capacidad del mercado, tiempo de almacenamiento, Grandes Demandas, actividad de NPC y límites de contratos son configurables, por separado para un jugador, multijugador y servidores dedicados.
 - Desglose detallado opcional en el resumen financiero.
-- Los productos de mapas y producciones de mods se detectan automáticamente; los modders pueden ampliarlo mediante XML.
+- Los productos de mapas y producciones de mods se detectan automáticamente; los modders pueden ampliar el mercado mediante XML.
 - Páginas de ayuda en el menú de ayuda ESC.
 
 Notas:
 - Cliente en línea opcional y más información: https://github.com/D-S-Agrarservice/GlobalMarketClient
 - Los mods que sustituyen el sistema de animales (p. ej. RealisticLivestock) desactivan el mercado de animales.
-- Compatible con el espacio dinámico de Object Storage Visuals al comprar en almacenes de pacas y palés.
+- Compatible con Object Storage Visuals: al comprar para almacenes de pacas y palés se tiene en cuenta su espacio de almacenamiento dinámico.
 - Las pacas de ensilado que aún están fermentando solo se pueden comerciar cuando termina la fermentación.]]></es>
         <fr><![CDATA[Achetez et vendez récoltes, liquides, balles, palettes, véhicules d'occasion et animaux sur un Marché Global dynamique, en solo, en multijoueur et sur serveurs dédiés.
 
@@ -151,26 +151,26 @@ Hors ligne ou en ligne :
 - Avec le client optionnel GlobalMarketClient, vous commercez sur un marché en ligne partagé où les achats et ventes de tous les joueurs déterminent les stocks et les tendances de prix.
 
 Commerce :
-- Les prix réagissent à l'offre et à la demande, à la saison et à la difficulté économique. Les fortes demandes sont annoncées par des notifications HUD.
-- Échangez marchandises en vrac, liquides, balles rondes et carrées, palettes, BigBags et cuves IBC directement depuis et vers vos stockages.
+- Les prix réagissent à l'offre et à la demande, à la saison et au niveau de difficulté de l'économie. Les fortes demandes sont annoncées par des notifications HUD.
+- Échangez marchandises en vrac, liquides, balles rondes et carrées, palettes, BigBags et cuves IBC directement entre le marché et vos stockages.
 - Recherche en direct, trois vues par catégories et flèches de tendance des prix pour une vue d'ensemble claire.
 
 Contrats de livraison et offres directes :
 - Honorez les contrats d'acheteurs PNJ ou d'autres fermes, ou publiez vos propres contrats d'achat.
-- Proposez des lots en offre directe jusqu'à ±10 % du prix du marché.
+- Proposez des marchandises en offre directe, jusqu'à 10 % au-dessus ou en dessous du prix du marché.
 - Les marchandises entrantes et retournées attendent dans la boîte de retrait de votre ferme.
 - Avec le GlobalMarketClient, les contrats et offres directes peuvent aussi être publiés et acceptés entre serveurs.
 
 Marché des véhicules d'occasion :
-- Proposez vos propres véhicules et outils, y compris ceux des mods, entre 70 et 130 % de la valeur concessionnaire. Ils quittent le monde avec leur configuration, leur peinture, leurs heures d'utilisation, leurs dégâts et leur usure.
+- Proposez vos propres véhicules et outils, y compris ceux des mods, entre 70 et 130 % de la valeur concessionnaire. Leur configuration, leur peinture, leurs heures d'utilisation, leurs dégâts et leur usure sont conservés.
 - Achetez les offres d'autres fermes et de concessionnaires PNJ, examinez-les dans la boutique avec leur configuration exacte et récupérez-les chez le concessionnaire.
 - Avec le GlobalMarketClient, les véhicules peuvent aussi être proposés et achetés entre serveurs.
 
 Marché aux animaux :
 - Proposez des animaux avec leur âge, leur santé et leur gestation à prix fixe ou aux enchères avec un prix d'achat immédiat optionnel.
-- Achetez auprès d'autres fermes et de marchands de bétail PNJ, avec livraison dans votre étable ou retrait avec votre propre bétaillère sans frais de transport.
-- Les marchands PNJ achètent vos offres, vendent leurs propres animaux et recherchent régulièrement des animaux prêts pour l'abattage à des prix avantageux.
-- Avec le GlobalMarketClient, les animaux peuvent aussi être échangés entre serveurs, à prix fixe ou aux enchères, dans la mesure où le marché en ligne le propose.
+- Achetez des animaux auprès d'autres fermes et de marchands de bétail PNJ : livrés dans votre étable ou récupérés avec votre propre bétaillère sans frais de transport.
+- Les marchands PNJ achètent vos offres et vendent leurs propres animaux. Ils recherchent aussi régulièrement des animaux prêts pour l'abattage, en payant un supplément.
+- Avec le GlobalMarketClient, les animaux peuvent aussi être échangés entre serveurs, à prix fixe ou aux enchères, si le marché en ligne le prend en charge.
 
 Stockages du Marché Global :
 - Prend en charge les bâtiments de stockage GM d'autres mods : aucun frais de livraison, stocks séparés par ferme en multijoueur, frais de stockage mensuels et durée de stockage maximale configurable.
@@ -178,13 +178,13 @@ Stockages du Marché Global :
 Paramètres et extensibilité :
 - Frais de livraison, marge commerciale, capacité du marché, durée de stockage, fortes demandes, activité des PNJ et limites de contrats sont configurables, séparément pour le solo, le multijoueur et les serveurs dédiés.
 - Ventilation détaillée optionnelle dans l'aperçu financier.
-- Les produits des cartes et productions moddées sont détectés automatiquement ; les moddeurs peuvent l'étendre via XML.
+- Les produits des cartes et productions moddées sont détectés automatiquement ; les moddeurs peuvent étendre le marché via XML.
 - Pages d'aide dans le menu d'aide ESC.
 
 Remarques :
 - Client en ligne optionnel et informations complémentaires : https://github.com/D-S-Agrarservice/GlobalMarketClient
 - Les mods qui remplacent le système d'animaux (p. ex. RealisticLivestock) désactivent le marché aux animaux.
-- Prend en charge l'espace de stockage dynamique d'Object Storage Visuals lors des achats vers les entrepôts de balles et de palettes.
+- Compatible avec Object Storage Visuals : lors des achats vers les entrepôts de balles et de palettes, son espace de stockage dynamique est pris en compte.
 - Les balles d'ensilage encore en fermentation ne peuvent être échangées qu'une fois la fermentation terminée.]]></fr>
         <pl><![CDATA[Kupuj i sprzedawaj plony, ciecze, bele, palety, używane pojazdy i zwierzęta na dynamicznym Rynku Globalnym – w trybie jednoosobowym, wieloosobowym i na serwerach dedykowanych.
 
@@ -195,26 +195,26 @@ Offline lub online:
 - Z opcjonalnym klientem GlobalMarketClient handlujesz na wspólnym rynku online, na którym zakupy i sprzedaż wszystkich graczy kształtują zapasy i trendy cenowe.
 
 Handel:
-- Ceny reagują na podaż i popyt, porę roku oraz poziom trudności ekonomicznej. Duży popyt jest ogłaszany powiadomieniami w HUD.
-- Handluj towarami luzem, cieczami, belami okrągłymi i kostkami, paletami, BigBagami i zbiornikami IBC bezpośrednio ze swoich magazynów i do nich.
+- Ceny reagują na podaż i popyt, porę roku oraz poziom trudności gospodarki. Duży popyt jest ogłaszany powiadomieniami w HUD.
+- Handluj towarami luzem, cieczami, belami okrągłymi i kostkami, paletami, BigBagami i zbiornikami IBC bezpośrednio między rynkiem a swoimi magazynami.
 - Wyszukiwanie na żywo, trzy widoki kategorii i strzałki trendów cenowych zapewniają przejrzystość.
 
 Kontrakty dostaw i oferty bezpośrednie:
 - Realizuj kontrakty od kupców NPC lub innych gospodarstw albo wystawiaj własne kontrakty zakupu.
-- Wystawiaj partie towaru jako oferty bezpośrednie w cenie do ±10 % ceny rynkowej.
+- Wystawiaj towar jako ofertę bezpośrednią, do 10 % powyżej lub poniżej ceny rynkowej.
 - Towary przychodzące i zwrócone czekają w skrytce odbiorczej twojego gospodarstwa.
 - Dzięki GlobalMarketClient kontrakty i oferty bezpośrednie można też publikować i przyjmować między serwerami.
 
 Rynek używanych pojazdów:
-- Wystawiaj własne pojazdy i maszyny, również z modów, za 70 do 130 % wartości u dealera. Opuszczają świat z konfiguracją, lakierem, motogodzinami, uszkodzeniami i zużyciem.
+- Wystawiaj własne pojazdy i maszyny, również z modów, za 70 do 130 % wartości u dealera. Konfiguracja, lakier, motogodziny, uszkodzenia i zużycie zostają zachowane.
 - Kupuj oferty innych gospodarstw i dealerów NPC, oglądaj je w sklepie z dokładną konfiguracją i odbieraj u dealera.
 - Dzięki GlobalMarketClient pojazdy można też wystawiać i kupować między serwerami.
 
 Rynek zwierząt:
 - Wystawiaj zwierzęta z ich wiekiem, zdrowiem i ciążą po stałej cenie lub na aukcji z opcjonalną ceną „kup teraz”.
-- Kupuj od innych gospodarstw i handlarzy bydłem NPC, z dostawą do obory lub z odbiorem własną przyczepą do przewozu zwierząt bez opłaty transportowej.
-- Handlarze NPC kupują twoje oferty, sprzedają własne zwierzęta i regularnie szukają zwierząt gotowych do uboju po specjalnych cenach.
-- Dzięki GlobalMarketClient zwierzętami można też handlować między serwerami, po stałej cenie lub na aukcji, o ile rynek online to oferuje.
+- Kupuj zwierzęta od innych gospodarstw i handlarzy bydłem NPC: z dostawą do obory lub z odbiorem własną przyczepą do przewozu zwierząt bez opłaty transportowej.
+- Handlarze NPC kupują twoje oferty i sprzedają własne zwierzęta. Regularnie szukają też zwierząt gotowych do uboju i płacą za nie dopłatę.
+- Dzięki GlobalMarketClient zwierzętami można też handlować między serwerami, po stałej cenie lub na aukcji, o ile rynek online to obsługuje.
 
 Magazyny Rynku Globalnego:
 - Obsługuje budynki magazynowe GM z innych modów: brak kosztów dostawy, oddzielne zapasy dla każdego gospodarstwa w trybie wieloosobowym, miesięczne opłaty magazynowe i konfigurowalny maksymalny czas składowania.
@@ -222,13 +222,13 @@ Magazyny Rynku Globalnego:
 Ustawienia i rozszerzalność:
 - Koszty dostawy, marża handlowa, pojemność rynku, czas składowania, duży popyt, aktywność NPC i limity kontraktów można ustawić osobno dla trybu jednoosobowego, wieloosobowego i serwerów dedykowanych.
 - Opcjonalne szczegółowe zestawienie w przeglądzie finansów.
-- Towary z modowanych map i produkcji są wykrywane automatycznie; modderzy mogą rozszerzać mod przez XML.
+- Towary z modowanych map i produkcji są wykrywane automatycznie; modderzy mogą rozszerzać rynek przez XML.
 - Strony pomocy w menu pomocy ESC.
 
 Uwagi:
 - Opcjonalny klient online i więcej informacji: https://github.com/D-S-Agrarservice/GlobalMarketClient
 - Mody zastępujące system zwierząt (np. RealisticLivestock) wyłączają rynek zwierząt.
-- Obsługuje dynamiczną przestrzeń magazynową Object Storage Visuals przy zakupie do magazynów bel i palet.
+- Zgodność z Object Storage Visuals: przy zakupie do magazynów bel i palet uwzględniana jest jego dynamiczna przestrzeń magazynowa.
 - Bele kiszonki, które jeszcze fermentują, można sprzedawać i kupować dopiero po zakończeniu fermentacji.]]></pl>
     </description>
     <iconFilename>icon_GM.dds</iconFilename>
