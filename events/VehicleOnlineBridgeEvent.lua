@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - VehicleOnlineBridgeEvent.lua
--- Cross-server vehicle market (#36): relay between the authoritative server and a remote
+-- Cross-server vehicle market: relay between the authoritative server and a remote
 -- Data-Host. Server -> Data-Host: vehicleAction payloads to write for the companion client.
 -- Data-Host -> server: parsed vehicleData packets (listings, action results, settlements).
 -- Author: D-S-Agrarservice
@@ -163,7 +163,7 @@ function VehicleOnlineBridgeEvent:writeStream(streamId, connection)
     streamWriteString(streamId, p.remoteId or "")
     streamWriteString(streamId, p.createActionId or "")
     streamWriteString(streamId, p.settlementIds or "")
-    -- Savegame credential (#42): this event only goes to the active Data-Host
+    -- Savegame credential: this event only goes to the active Data-Host
     streamWriteString(streamId, p.serverSecret or "")
     streamWriteBool(streamId, p.snapshot ~= nil)
     if p.snapshot ~= nil then

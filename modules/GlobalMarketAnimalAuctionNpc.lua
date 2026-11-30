@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketAnimalAuctionNpc.lua
--- Livestock market (#15), Stage 2 NPC bidders: every auction gets 0-3 hidden NPC bidders
+-- Livestock market, NPC bidders: every auction gets 0-3 hidden NPC bidders
 -- with a secret limit (higher for pregnant and very healthy animals). They bid spread over
 -- the duration and more often near the end, answer an outbid after 1-3 hours, mostly with
 -- the minimum bid, and may take a buy-now price inside their limit. Server only; the

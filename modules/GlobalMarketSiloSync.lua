@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketSiloSync.lua
--- Rate-limited sync of the per-farm GM terminal levels (#51).
+-- Rate-limited sync of the per-farm GM terminal levels.
 -- While tipping, setFillLevel runs nearly every frame. Changes are collected per storage,
 -- farm and fill type and sent at most every MIN_INTERVAL_MS; the last level is always sent.
 -- Server only.

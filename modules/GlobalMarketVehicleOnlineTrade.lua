@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketVehicleOnlineTrade.lua
--- Cross-server vehicle market (#36, spec section 3.6): buying online listings and the
+-- Cross-server vehicle market (spec section 3.6): buying online listings and the
 -- settlements LISTING_SOLD / LISTING_EXPIRED / LISTING_BOUGHT. A purchase is booked only
 -- through the redelivered LISTING_BOUGHT settlement; vehicles without a free store place
 -- are delivered later (persisted).
@@ -239,7 +239,7 @@ function GlobalMarket:applyVehicleBoughtSettlement(settlement)
         end
     end
     if self.isOrphanedOnlineRemoteId ~= nil and self:isOrphanedOnlineRemoteId(settlement.buyActionId) then
-        -- Bought by a deleted farm (#30): acknowledged, never booked onto a farm with the same ID
+        -- Bought by a deleted farm: acknowledged, never booked onto a farm with the same ID
         if self.debugManager ~= nil then
             self.debugManager:info("VehicleOnline: LISTING_BOUGHT %s belongs to a deleted farm, dropped.", settlement.settlementId)
         end
@@ -268,7 +268,7 @@ function GlobalMarket:applyVehicleBoughtSettlement(settlement)
     self:processVehicleDeliveries()
 end
 
----Applies settlements once (shared deduplication log with Stage 2). They are acknowledged after the next
+---Applies settlements once (deduplication log shared with the online contracts). They are acknowledged after the next
 ---save (GlobalMarketSettlementAck), so a crash redelivers what the savegame does not contain.
 ---@param settlements table
 ---@return boolean changed
@@ -363,7 +363,7 @@ function GlobalMarket:onVehicleDeliveryLoaded(vehicles, loadingState, args)
     self:broadcastVehicleMarketState()
 end
 
----Drops purchases and deliveries of a deleted farm, so a new farm with the reused ID inherits nothing (#30)
+---Drops purchases and deliveries of a deleted farm, so a new farm with the reused ID inherits nothing
 ---@param farmId number
 ---@return boolean changed
 function GlobalMarket:cleanupVehicleBuysForDeletedFarm(farmId)

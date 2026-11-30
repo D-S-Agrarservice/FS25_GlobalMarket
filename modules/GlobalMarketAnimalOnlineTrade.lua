@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketAnimalOnlineTrade.lua
--- Cross-server animal market (#37, spec section 3.7): buying online listings and the
+-- Cross-server animal market (spec section 3.7): buying online listings and the
 -- settlements LISTING_SOLD / LISTING_EXPIRED / LISTING_BOUGHT. A purchase is booked only
 -- through the redelivered LISTING_BOUGHT settlement; the buyer's delivery choice (barn or
 -- pickup at the animal dealer) stays local and is kept with the request (persisted).
@@ -300,7 +300,7 @@ function GlobalMarket:applyAnimalBoughtSettlement(settlement)
         end
     end
     if self.isOrphanedOnlineRemoteId ~= nil and self:isOrphanedOnlineRemoteId(settlement.buyActionId) then
-        -- Bought by a deleted farm (#30): acknowledged, never booked onto a farm with the same ID
+        -- Bought by a deleted farm: acknowledged, never booked onto a farm with the same ID
         if self.debugManager ~= nil then
             self.debugManager:info("AnimalOnline: LISTING_BOUGHT %s belongs to a deleted farm, dropped.", settlement.settlementId)
         end
@@ -403,7 +403,7 @@ end
 -- DELETED FARMS & SAVEGAME (Server)
 -- =========================================================================
 
----Drops the purchase requests of a deleted farm, so a new farm with the reused ID inherits nothing (#30)
+---Drops the purchase requests of a deleted farm, so a new farm with the reused ID inherits nothing
 ---@param farmId number
 ---@return boolean changed
 function GlobalMarket:cleanupAnimalBuysForDeletedFarm(farmId)

@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketAuction.lua
--- Generic auction engine (#15 Stage 2), independent of the listing type: start and buy-now
+-- Generic auction engine, independent of the listing type: start and buy-now
 -- price, bids with escrow (only the highest bid holds money, a bidder raising their own bid
 -- reserves the difference), minimum increment, anti-sniping extension, countdown and
 -- savegame persistence. Prices are factors relative to a base value the caller provides

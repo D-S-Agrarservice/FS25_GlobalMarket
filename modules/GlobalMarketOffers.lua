@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketOffers.lua
--- +/-10% direct offers (Tensuko), NPC buying simulation & savegame XML persistence.
+-- +/-10% direct offers, NPC buying simulation & savegame XML persistence.
 -- Author: D-S-Agrarservice
 -- =========================================================================================
 
@@ -188,7 +188,7 @@ function GlobalMarket:replenishNpcOffers(candidates)
 
     local changed = false
     while openNpcOffers < GlobalMarketContracts.TARGET_NPC_OFFERS do
-        -- Goods in surplus are offered more often and with a deeper discount (#29)
+        -- Goods in surplus are offered more often and with a deeper discount
         local pick = GlobalMarketContracts.pickWeighted(candidates, GlobalMarketContracts.getNpcOfferWeight)
         local liters = math.random(2, 10) * 5000
         local deltaPct = -GlobalMarketContracts.scaleByRatio(GlobalMarketContracts.NPC_OFFER_DELTA_MIN,
@@ -281,7 +281,7 @@ function GlobalMarket:saveContractsSystemToXml(xmlFile)
     if xmlFile == nil then
         return
     end
-    -- Settle pending map station unloads (#27) so no liters are lost across save/load
+    -- Settle pending map station unloads so no liters are lost across save/load
     if self.stationCreditsDirty and self.flushStationContractCredits ~= nil then
         self:flushStationContractCredits()
     end
@@ -289,7 +289,7 @@ function GlobalMarket:saveContractsSystemToXml(xmlFile)
     local rootKey = "globalMarket.contractsSystem"
     local serverId = (self.ensureServerInstanceId ~= nil) and self:ensureServerInstanceId() or (self.serverInstanceId or "")
     xmlFile:setString(rootKey .. "#serverInstanceId", serverId)
-    -- Online credential issued by the backend for this savegame (#42)
+    -- Online credential issued by the backend for this savegame
     if self.getServerSecret ~= nil and self:getServerSecret() ~= "" then
         xmlFile:setString(rootKey .. "#serverSecret", self:getServerSecret())
     end
@@ -523,7 +523,7 @@ function GlobalMarket:loadContractsSystemFromXml(xmlFile)
     self.nextOfferId = math.max(xmlFile:getInt(rootKey .. "#nextOfferId") or 1, maxOId + 1)
     self.nextInboxId = math.max(xmlFile:getInt(rootKey .. "#nextInboxId") or 1, maxIId + 1)
 
-    -- Resolve map station targets (#27) now that all placeables exist
+    -- Resolve map station targets now that all placeables exist
     if self.rebuildContractStationIndex ~= nil then
         self:rebuildContractStationIndex()
     end

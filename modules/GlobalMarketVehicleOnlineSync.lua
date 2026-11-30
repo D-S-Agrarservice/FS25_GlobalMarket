@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketVehicleOnlineSync.lua
--- Cross-server vehicle market (#36, spec section 3.6): incoming read/gmVehicleSync_*.xml
+-- Cross-server vehicle market (spec section 3.6): incoming read/gmVehicleSync_*.xml
 -- (action="vehicleData"). The Data-Host parses the file and hands the packet to the server,
 -- which applies action results, reconciles escrowed own listings with the listing snapshot
 -- and keeps the foreign listings that exist on this server for display.
@@ -127,7 +127,7 @@ function GlobalMarket:applyVehicleSyncPacket(packet)
     if g_server == nil or packet == nil then
         return
     end
-    -- The secret is sent only once (#42): store it before anything else
+    -- The secret is sent only once: store it before anything else
     self:applyServerIdentity(packet.serverIdentity)
     local changed = false
     for _, result in ipairs(packet.actionResults or {}) do
@@ -176,7 +176,7 @@ function GlobalMarketVehicleOnline.getRejectCode(reason)
     return "onlineRejected"
 end
 
----Handles a rejected savegame credential (#43): the backend did not look at the request, so nothing
+---Handles a rejected savegame credential: the backend did not look at the request, so nothing
 ---changes. The escrow and the purchase stay as they are until a real answer arrives.
 ---@param result table
 ---@return boolean handled

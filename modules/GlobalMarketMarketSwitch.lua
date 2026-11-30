@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketMarketSwitch.lua
--- In-game market switch (#38): the active Data-Host (in-game admin) selects one of the market
+-- In-game market switch: the active Data-Host (in-game admin) selects one of the market
 -- profiles saved in the local GlobalMarketClient. The mod only writes a request file; the
 -- client switches and the existing heartbeat path updates header, whitelist and prices.
 -- Author: D-S-Agrarservice

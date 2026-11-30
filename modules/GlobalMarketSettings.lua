@@ -1,7 +1,7 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketSettings.lua
 -- Multi-profile modSettings persistence (SP/MP/Dedi), option callbacks and network sync.
--- The options page itself is GlobalMarketSettingsDialog (#40).
+-- The options page itself is GlobalMarketSettingsDialog.
 -- Author: D-S-Agrarservice
 -- =========================================================================================
 
@@ -10,7 +10,6 @@ GlobalMarketSettings.MOD_NAME = g_currentModName
 GlobalMarketSettings.isMenuInjected = false
 GlobalMarketSettings.CONTROLS = {}
 
--- Define the available steps for the multi-options
 GlobalMarketSettings.OPTIONS = {
     DELIVERY_BASE = {0, 10, 25, 50, 75, 100, 150, 200},
     DELIVERY_LITER = {0.0, 0.01, 0.02, 0.05, 0.10, 0.20},
@@ -25,17 +24,17 @@ GlobalMarketSettings.OPTIONS = {
     NPC_ACTIVITY_MODE = {1, 2, 3},
     -- 1=All Online+Local, 2=Contracts Online, 3=Offers Online, 4=Local Only
     ONLINE_CONTRACTS_MODE = {1, 2, 3, 4},
-    -- Contract board limits (#26): active contracts per farm, NPC board target counts (0 = Off)
+    -- Contract board limits: active contracts per farm, NPC board target counts (0 = Off)
     MAX_FARM_CONTRACTS = {1, 2, 3, 5, 8},
     NPC_CONTRACTS_TARGET = {0, 3, 5, 8, 12, 16},
     NPC_OFFERS_TARGET = {0, 2, 3, 5, 8, 12},
-    -- Used vehicle market (#16): NPC vehicle trading 0=Off, 1=Low, 2=Normal
+    -- Used vehicle market: NPC vehicle trading 0=Off, 1=Low, 2=Normal
     VEHICLE_NPC_MODE = {0, 1, 2},
-    -- Cross-server vehicle market (#36): 1=Off, 2=On
+    -- Cross-server vehicle market: 1=Off, 2=On
     VEHICLE_ONLINE_MODE = {false, true},
-    -- Cross-server animal market (#37): 1=Off, 2=On
+    -- Cross-server animal market: 1=Off, 2=On
     ANIMAL_ONLINE_MODE = {false, true},
-    -- Livestock market (#15): NPC animal trading 0=Off, 1=Low, 2=Normal
+    -- Livestock market: NPC animal trading 0=Off, 1=Low, 2=Normal
     ANIMAL_NPC_MODE = {0, 1, 2},
     -- Log severity levels ordered from Info to Trace
     DEBUG_LEVEL = {"Info", "Warning", "Error", "Debug", "Trace"},
@@ -44,7 +43,6 @@ GlobalMarketSettings.OPTIONS = {
     COMPAT_MODE = {"1: Ignore", "2: Warn Only", "3: Smart (Default*)", "4: Paranoia*"}
 }
 
--- Default values
 GlobalMarketSettings.current = {
     deliveryBaseIndex = 4,   -- Default: 50
     deliveryLiterIndex = 4,  -- Default: 0.05
@@ -98,7 +96,6 @@ function GlobalMarketSettings:applyDebugSettings()
     -- Only proceed if the debug manager has been initialized by the core script
     if GlobalMarket.debugManager == nil then return end
 
-    -- Toggle master switch
     GlobalMarket.debugManager.isActive = self.current.isDebugActive
 
     -- Keep developer console commands synchronized with the active GM Debug Mode
@@ -122,7 +119,7 @@ function GlobalMarketSettings:applyDebugSettings()
 end
 
 -- ============================================================================
--- Contract Board Limits (#26)
+-- Contract Board Limits
 -- ============================================================================
 
 -- Pushes the selected contract board limits into the live GlobalMarketContracts values
@@ -514,7 +511,7 @@ function GlobalMarketSettings:onDebugDurationChanged(state)
     self:broadcastChanges()
 end
 
--- Used vehicle market (#16): admin NPC trading level (synced)
+-- Used vehicle market: admin NPC trading level (synced)
 function GlobalMarketSettings:onVehicleNpcModeChanged(state)
     self.current.vehicleNpcModeIndex = state
     GlobalMarket.VEHICLE_NPC_LEVEL = self.OPTIONS.VEHICLE_NPC_MODE[state] or 2
@@ -524,7 +521,7 @@ function GlobalMarketSettings:onVehicleNpcModeChanged(state)
     self:broadcastChanges()
 end
 
--- Cross-server vehicle market (#36): admin switch (synced)
+-- Cross-server vehicle market: admin switch (synced)
 function GlobalMarketSettings:onVehicleOnlineModeChanged(state)
     self.current.vehicleOnlineModeIndex = state
     GlobalMarket.VEHICLE_ONLINE_ENABLED = self.OPTIONS.VEHICLE_ONLINE_MODE[state] ~= false
@@ -534,7 +531,7 @@ function GlobalMarketSettings:onVehicleOnlineModeChanged(state)
     self:broadcastChanges()
 end
 
--- Cross-server animal market (#37): admin switch (synced)
+-- Cross-server animal market: admin switch (synced)
 function GlobalMarketSettings:onAnimalOnlineModeChanged(state)
     self.current.animalOnlineModeIndex = state
     GlobalMarket.ANIMAL_ONLINE_ENABLED = self.OPTIONS.ANIMAL_ONLINE_MODE[state] ~= false
@@ -544,7 +541,7 @@ function GlobalMarketSettings:onAnimalOnlineModeChanged(state)
     self:broadcastChanges()
 end
 
--- Livestock market (#15): admin NPC animal trading level (synced)
+-- Livestock market: admin NPC animal trading level (synced)
 function GlobalMarketSettings:onAnimalNpcModeChanged(state)
     self.current.animalNpcModeIndex = state
     GlobalMarket.ANIMAL_NPC_LEVEL = self.OPTIONS.ANIMAL_NPC_MODE[state] or 2
@@ -554,7 +551,7 @@ function GlobalMarketSettings:onAnimalNpcModeChanged(state)
     self:broadcastChanges()
 end
 
--- Used vehicle market (#16): personal HUD notice for new listings (not synced)
+-- Used vehicle market: personal HUD notice for new listings (not synced)
 function GlobalMarketSettings:onVehicleNoticesChanged(state)
     self.current.showVehicleNotices = (state == 2)
     self.isLocalChange = true

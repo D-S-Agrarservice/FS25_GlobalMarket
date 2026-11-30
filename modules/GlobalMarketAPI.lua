@@ -11,7 +11,6 @@ GlobalMarketAPI.marketBlacklist = {}
 GlobalMarketAPI.containerRestrictions = {}
 GlobalMarketAPI.uiCategoryOverrides = {}
 
--- Main initialization function
 function GlobalMarketAPI.init()
     -- Clear memory tables to prevent residual data from previous savegames
     -- when a player leaves a server or switches maps without restarting the game.
@@ -235,7 +234,6 @@ function GlobalMarketAPI.registerContainerRestriction(fillTypeName, unitKey, isP
         return
     end
 
-    -- Initialize table for this fillType if it doesn't exist
     if GlobalMarketAPI.containerRestrictions[upperName] == nil then
         GlobalMarketAPI.containerRestrictions[upperName] = {}
     end

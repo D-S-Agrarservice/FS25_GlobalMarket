@@ -110,7 +110,6 @@ local function setupFinanceSystemEarly()
     end
 end
 
--- Execute the setup instantly upon parsing the file
 setupFinanceSystemEarly()
 
 
@@ -153,7 +152,6 @@ if InGameMenuStatisticsFrame ~= nil and not GlobalMarketFinance.uiHooked then
     -- 1. Hook the row count for the finances list
     InGameMenuStatisticsFrame.getNumberOfItemsInSection = Utils.overwrittenFunction(InGameMenuStatisticsFrame.getNumberOfItemsInSection, function(self, superFunc, list, section)
         if list == self.financesList then
-            -- Return the dynamically filtered amount of rows
             return #GlobalMarketFinance.getVisibleFinanceStats()
         end
         return superFunc(self, list, section)
@@ -230,7 +228,6 @@ if InGameMenuStatisticsFrame ~= nil and not GlobalMarketFinance.uiHooked then
                     element:setText(valueStr)
                 end
 
-                -- Populate the cells for the current and past days
                 applyFinanceValue(cell:getAttribute("todayMinusFour"), pastFinances, 4)
                 applyFinanceValue(cell:getAttribute("todayMinusThree"), pastFinances, 3)
                 applyFinanceValue(cell:getAttribute("todayMinusTwo"), pastFinances, 2)
@@ -823,7 +820,7 @@ function GlobalMarket:updateGmStorageFeesAndDecay(customMonthDelta)
         end
     end
 
-    -- Push the new storage ages to all clients (remaining storage time display, #20)
+    -- Push the new storage ages to all clients (remaining storage time display)
     if self.refreshGmStorageAges ~= nil then
         self:refreshGmStorageAges()
     end

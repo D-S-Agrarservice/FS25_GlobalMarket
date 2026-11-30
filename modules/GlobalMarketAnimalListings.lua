@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketAnimalListings.lua
--- Livestock market (#15): listing sources (barns, livestock trailers at the animal dealer),
+-- Livestock market: listing sources (barns, livestock trailers at the animal dealer),
 -- eligibility checks, escrow snapshots of animal clusters (full state via the cluster's own
 -- clone/save/stream functions), dealer values and placement into barns or trailers.
 -- Author: D-S-Agrarservice

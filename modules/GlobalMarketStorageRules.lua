@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketStorageRules.lua
--- Trade rules for production storages and storages of other placeables (#49).
+-- Trade rules for production storages and storages of other placeables.
 -- They follow what the game allows at the stations: goods can be loaded out only where a
 -- loading station offers them, and delivered only where an unloading station accepts them.
 -- Author: D-S-Agrarservice

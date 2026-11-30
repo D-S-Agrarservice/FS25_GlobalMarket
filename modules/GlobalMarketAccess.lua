@@ -206,7 +206,6 @@ function GlobalMarketAccess.init()
             end
         end
 
-        -- Show standard warning if storage is empty for this specific farm
         g_currentMission:showBlinkingWarning(string.format(self.warningText, self.objectStorage:getName()), 2000)
     end
 
@@ -232,7 +231,6 @@ function GlobalMarketAccess.init()
 
         local movedFillLevel = superFunc(self, farmId, deltaFillLevel, fillType, fillInfo, toolType, extraAttributes)
 
-        -- Clean up immediately
         if self.targetStorages ~= nil then
             for _, storage in pairs(self.targetStorages) do
                 storage.gmTempFarmId = nil
@@ -254,7 +252,6 @@ function GlobalMarketAccess.init()
 
         local remainingDelta = superFunc(self, fillTypeIndex, fillDelta, farmId)
 
-        -- Clean up immediately
         if self.sourceStorages ~= nil then
             for _, storage in pairs(self.sourceStorages) do
                 storage.gmTempFarmId = nil
@@ -280,7 +277,6 @@ function GlobalMarketAccess.init()
         local isGmMarket = self.isGmMarket
         local oldFillLevel = self.fillLevels[fillType] or 0
 
-        -- Run native function to physically add/remove goods
         superFunc(self, fillLevel, fillType, fillInfo)
 
         -- If the transaction was initiated by our Hook 5 (or later GM UI)
@@ -302,7 +298,7 @@ function GlobalMarketAccess.init()
                     )
                 end
 
-                -- Broadcast rate-limited per storage, the last level is always sent (#51)
+                -- Broadcast rate-limited per storage, the last level is always sent
                 if g_server ~= nil and GlobalMarketSiloSync ~= nil then
                     GlobalMarketSiloSync.markDirty(self, self.gmTempFarmId, fillType)
                 end
@@ -321,7 +317,7 @@ function GlobalMarketAccess.init()
     -- =========================================================================
 
     -- Other mods call these getters often (e.g. info displays); stations without a GM terminal
-    -- go straight to the original (#51)
+    -- go straight to the original
     local function hasGmSourceStorage(station)
         if station.sourceStorages == nil then
             return false
@@ -406,12 +402,10 @@ function GlobalMarketAccess.init()
             end
         end
 
-        -- If not a GM Terminal, let base game handle it normally
         if not isGmMarket then
             return superFunc(self, fillableObject, fillUnitIndex, fillTypeIndex, fillDelta, fillInfo, toolType)
         end
 
-        -- Determine which farm is trying to load
         local farmId = fillableObject:getOwnerFarmId()
         if fillableObject.getActiveFarm ~= nil then
             farmId = fillableObject:getActiveFarm() or farmId
@@ -431,10 +425,8 @@ function GlobalMarketAccess.init()
             GlobalMarket.debugManager:trace("Extraction Auth: Vehicle FarmID: %s | Requested: %.2f | Owned in ShadowArray: %.2f", tostring(farmId), fillDelta, maxAvailableForFarm)
         end
 
-        -- Cap the requested amount to the farm's actual ownership
         fillDelta = math.min(fillDelta, maxAvailableForFarm)
 
-        -- If the farm owns nothing, abort the physical load process completely
         if fillDelta <= 0 then
             if GlobalMarket.debugManager ~= nil then
                 GlobalMarket.debugManager:trace("Extraction aborted: Farm owns 0 or requested amount capped to 0.")
@@ -481,7 +473,6 @@ function GlobalMarketAccess.init()
 
             if numFarms > 0 then
                 for farmId, fillLevels in pairs(self.gmFarmFillLevels) do
-                    -- Write FarmID
                     streamWriteUIntN(streamId, farmId, FarmManager.FARM_ID_SEND_NUM_BITS)
 
                     local numFillTypes = 0
@@ -489,10 +480,8 @@ function GlobalMarketAccess.init()
                         if level > 0.01 then numFillTypes = numFillTypes + 1 end
                     end
 
-                    -- Write amount of fillTypes this farm owns
                     streamWriteUIntN(streamId, numFillTypes, 8)
 
-                    -- Write actual FillType Indexes and their Levels
                     for fillTypeIndex, level in pairs(fillLevels) do
                         if level > 0.01 then
                             streamWriteUIntN(streamId, fillTypeIndex, 10) -- 10 bits allows up to 1024 fillTypes
@@ -508,7 +497,6 @@ function GlobalMarketAccess.init()
         -- First, let the base game read its physical fillLevels
         local state = superFunc(self, streamId, connection)
 
-        -- Read our GM flag
         local isGmMarket = streamReadBool(streamId)
         self.isGmMarket = isGmMarket
 
@@ -661,11 +649,9 @@ end
 
 -- Specialization superFunc hook for ObjectStorage InfoTrigger display
 local function updateInfoHook(self, superFunc, engineSuperFunc, infoTable)
-    -- Check if it's a GM Market
     local isGmMarket = self.isGmMarket or (self.owningPlaceable ~= nil and self.owningPlaceable.isGmMarket)
 
     if not isGmMarket then
-        -- Not a GM Terminal, run default behavior
         return superFunc(self, engineSuperFunc, infoTable)
     end
 
@@ -677,7 +663,6 @@ local function updateInfoHook(self, superFunc, engineSuperFunc, infoTable)
     local spec = self.spec_objectStorage
     local originalObjectInfos = spec.objectInfos
 
-    -- Split the data
     local playerFarmId = g_currentMission:getFarmId()
     local myInfos = {}
     local foreignCount = 0
@@ -746,7 +731,6 @@ local function siloUpdateInfoHook(self, superFunc, engineSuperFunc, infoTable)
         end
     end
 
-    -- If it's strictly not our market, run vanilla and exit
     if not isGmMarket then
         return superFunc(self, engineSuperFunc, infoTable)
     end
@@ -771,7 +755,6 @@ local function siloUpdateInfoHook(self, superFunc, engineSuperFunc, infoTable)
                 totalVolume = totalVolume + level
             end
 
-            -- Calculate foreign liters
             if storage.gmFarmFillLevels ~= nil then
                 for farmId, fillLevels in pairs(storage.gmFarmFillLevels) do
                     if farmId ~= playerFarmId and farmId ~= FarmManager.SPECTATOR_FARM_ID then

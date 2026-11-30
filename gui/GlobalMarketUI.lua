@@ -96,7 +96,7 @@ function GlobalMarketUI:onFrameOpen()
         callback = function() self:onClickToggleCategoryMode() end,
         disabled = false
     }
-    -- Own settings page (#40)
+    -- Own settings page
     self.gmSettingsButtonInfo = {
         inputAction = InputAction.MENU_EXTRA_2,
         text = self.i18n:getText("ui_gm_settingsDialog_button"),
@@ -320,12 +320,10 @@ end
 function GlobalMarketUI:updateContent()
     local gm = g_currentMission.globalMarket
 
-    -- Update balance
     if self.currentBalanceText ~= nil and g_currentMission ~= nil then
         local farm = g_farmManager:getFarmById(g_localPlayer.farmId)
         local moneyText = self.i18n:formatMoney(farm.money, 0, true, true)
 
-        -- Clean Giants profile application
         if farm.money <= -1 then
             self.currentBalanceText:applyProfile(ShopMenu.GUI_PROFILE.SHOP_MONEY_NEGATIVE, nil, true)
         else
@@ -341,7 +339,7 @@ function GlobalMarketUI:updateContent()
                 self.shopMoneyBoxBg:setSize(self.shopMoneyBox.flowSizes[1] + 60 * g_pixelSizeScaledX)
             end
         end
-        -- Settings gear (#40) sits left of the balance box, whose width follows the amount
+        -- Settings gear sits left of the balance box, whose width follows the amount
         if self.btnGmSettings ~= nil and self.shopMoneyBoxBg ~= nil then
             local bg = self.shopMoneyBoxBg
             local gear = self.btnGmSettings
@@ -357,7 +355,6 @@ function GlobalMarketUI:updateContent()
 
     local farmId = g_currentMission:getFarmId()
 
-    -- Load storage data
     self.rawStorageData = gm:getAggregatedStorageData(farmId) or {}
 
     -- Calculate total volume for footer display (across all owned storage items)
@@ -374,7 +371,6 @@ function GlobalMarketUI:updateContent()
         gm:refreshMarketPrices(true)
     end
 
-    -- Load raw market data
     local sourceMarketData = (gm:getIsMarketOnline() and gm.fillTypes ~= nil and #gm.fillTypes > 0) and gm.fillTypes or (gm.offlineMarketFillTypes or {})
     self.rawMarketData = {}
     for _, item in ipairs(sourceMarketData) do
@@ -510,7 +506,6 @@ function GlobalMarketUI:populateCellForItemInSection(list, section, index, cell)
         name:setText(displayTitle)
     end
 
-    -- Icon logic for both lists
     if icon and fillTypeDesc then
         icon:setImageFilename(fillTypeDesc.hudOverlayFilename)
     end
@@ -525,7 +520,6 @@ function GlobalMarketUI:populateCellForItemInSection(list, section, index, cell)
                 local gmText = self.i18n:formatVolume(data.levelGM, 0)
                 local privText = self.i18n:formatVolume(data.levelPrivate, 0)
 
-                -- L10N fetch with fallback
                 local splitFormat = self.i18n:getText("ui_gm_storage_split")
                 if splitFormat == nil or splitFormat == "ui_gm_storage_split" then
                     splitFormat = "(Farm: %s | GM: %s)"
@@ -549,7 +543,6 @@ function GlobalMarketUI:populateCellForItemInSection(list, section, index, cell)
         end
     end
 
-    -- Price and Trend logic
     if price then
         price:setText(self.i18n:formatMoney(data.price, 0, true, true))
     end
@@ -574,11 +567,9 @@ function GlobalMarketUI:populateCellForItemInSection(list, section, index, cell)
             elseif data.price < (normalPrice * 0.95) then
                 trend:applyProfile("globalMarketRowCellArrowFalling")
             else
-                -- Price is stable, hide arrow
                 trend:setVisible(false)
             end
         else
-            -- Hide trend arrow in storage list
             trend:setVisible(false)
         end
     end
@@ -682,7 +673,6 @@ function GlobalMarketUI:onButtonAction(list, section, index)
                 end
             end
 
-            -- Calls the popup dialog to select the specific storage and amount
             gm.dialog:show(self, self.onDialogResult, actionType, dialogTitle, data.fillType, data.price, silos)
         else
             if GlobalMarket.debugManager ~= nil then
@@ -701,7 +691,6 @@ function GlobalMarketUI:onDialogResult(amount, storageId, actionType, fillTypeNa
             GlobalMarket.debugManager:info("UI Dialog Result received: Mode %s, FillType %s, Amount %.2f, StorageID %s", tostring(actionType), tostring(fillTypeName), amount, tostring(storageId))
         end
 
-        -- Pass the transaction to the main market logic
         g_currentMission.globalMarket:onSellBuy(mode, fillTypeName, amount, storageId, 0, nil, nil, isObjectStorage, g_currentMission:getFarmId(), formatXml, capacityPerObject)
 
         -- Dynamic countdown based on storage type to sync with engine background updates before redrawing UI

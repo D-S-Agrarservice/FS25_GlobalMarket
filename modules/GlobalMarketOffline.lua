@@ -90,7 +90,6 @@ function GlobalMarket:initOfflineMarket()
     if g_fillTypeManager ~= nil and g_fillTypeManager.fillTypes ~= nil then
         for _, fillType in pairs(g_fillTypeManager.fillTypes) do
 
-            -- Ask the API if this fillType is allowed on the market
             if GlobalMarketAPI.getIsFillTypeAllowed(fillType) then
 
                 -- Dynamic starting stock based on the server's configured capacity limit
@@ -130,7 +129,6 @@ function GlobalMarket:initOfflineMarket()
 
     if self.debugManager ~= nil then
         self.debugManager:info("OfflineMarket: Initialized with %d dynamic fillTypes.", addedCount)
-        -- Deep trace to verify the starting stock of all generated items
         self.debugManager:traceTable("OfflineMarket: Initial state dumped.", self.offlineMarketFillTypes)
     end
 end
@@ -565,12 +563,12 @@ function GlobalMarket:runOfflineSimulation()
         self:updateContractsAndOffersHourly()
     end
 
-    -- Used vehicle market (#16): listing expiry and pending return retries
+    -- Used vehicle market: listing expiry and pending return retries
     if self.updateVehicleMarketHourly ~= nil then
         self:updateVehicleMarketHourly()
     end
 
-    -- Livestock market (#15): listing expiry and pending return retries
+    -- Livestock market: listing expiry and pending return retries
     if self.updateAnimalMarketHourly ~= nil then
         self:updateAnimalMarketHourly()
     end
@@ -579,7 +577,6 @@ function GlobalMarket:runOfflineSimulation()
         return
     end
 
-    -- Fetch current capacity to scale the NPC trade volume
     local currentLimit = GlobalMarket.MARKET_CAPACITY or 2000000
     local isOnline = self:getIsMarketOnline()
     local updatedAnyLocalItem = false

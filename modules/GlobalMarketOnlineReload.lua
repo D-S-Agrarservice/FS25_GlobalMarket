@@ -132,7 +132,7 @@ function GlobalMarket:withdrawUnbookedVehicleListings(ownByRemote)
     end
 end
 
----Withdraws own animal listings whose animals are not in escrow here (#37)
+---Withdraws own animal listings whose animals are not in escrow here
 ---@param ownByRemote table remoteId -> snapshot entry of this savegame
 function GlobalMarket:withdrawUnbookedAnimalListings(ownByRemote)
     local known = {}

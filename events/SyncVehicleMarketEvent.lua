@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - SyncVehicleMarketEvent.lua
--- Used vehicle market (#16): server-to-client snapshot of all listings (on change and on join).
+-- Used vehicle market: server-to-client snapshot of all listings (on change and on join).
 -- Carries the full vehicle snapshot so clients can show and preview listings.
 -- Author: D-S-Agrarservice
 -- =========================================================================================
@@ -19,10 +19,10 @@ end
 function SyncVehicleMarketEvent.new(listings)
     local self = SyncVehicleMarketEvent.emptyNew()
     self.listings = listings or {}
-    -- Online vehicle market availability (#36), evaluated on the server
+    -- Online vehicle market availability, evaluated on the server
     local gm = g_currentMission ~= nil and g_currentMission.globalMarket or nil
     self.onlineAvailable = gm ~= nil and gm.getAreOnlineVehiclesAvailable ~= nil and gm:getAreOnlineVehiclesAvailable()
-    -- Foreign online listings that exist on this server (#36), display only
+    -- Foreign online listings that exist on this server, display only
     self.remoteListings = (gm ~= nil and gm.onlineVehicleListings) or {}
     return self
 end

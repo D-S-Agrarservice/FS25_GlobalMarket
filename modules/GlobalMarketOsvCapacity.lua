@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketOsvCapacity.lua
--- Free space of object storages managed by Object Storage Visuals (OSV, #53).
+-- Free space of object storages managed by Object Storage Visuals (OSV).
 -- OSV storages with dynamic capacity decide by size, stacking and area whether another
 -- bale or pallet fits; the XML capacity is not the real limit. OSV offers a capacity API
 -- (g_currentMission.wfObjectStorageVisualsCapacityApi, version 1) that only runs on the

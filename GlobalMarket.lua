@@ -47,17 +47,14 @@ local originalResolveFilename = GuiOverlay.resolveFilename
 
 GuiOverlay.resolveFilename = function(filename)
     if filename ~= nil and type(filename) == "string" then
-        -- Check if the filename uses the standard Giants mod directory placeholder
         -- Format: "$moddir$MOD_NAME/path/to/image.dds"
         if string.startsWith(filename, "$moddir$") then
-            -- Find the first slash after $moddir$ to extract the mod name
             local modNameEndPos = string.find(filename, "/", 9) -- 9 is the length of "$moddir$" + 1
 
             if modNameEndPos ~= nil then
                 local extractedModName = string.sub(filename, 9, modNameEndPos - 1)
                 local remainingPath = string.sub(filename, modNameEndPos + 1)
 
-                -- Ask the mod manager for the physical directory of this specific mod
                 local modItem = g_modManager:getModByName(extractedModName)
 
                 if modItem ~= nil and modItem.modDir ~= nil then
@@ -75,7 +72,6 @@ GuiOverlay.resolveFilename = function(filename)
         end
     end
 
-    -- Pass the (potentially fixed) filename back to the original engine function
     return originalResolveFilename(filename)
 end
 
@@ -127,7 +123,6 @@ source(GlobalMarket.dir .. "modules/GlobalMarketStorage.lua")
 source(GlobalMarket.dir .. "modules/GlobalMarketStorageRules.lua")
 source(GlobalMarket.dir .. "modules/GlobalMarketOsvCapacity.lua")
 
--- Load Access Module to inject terminal permissions
 source(GlobalMarket.dir .. "modules/GlobalMarketAccess.lua")
 source(GlobalMarket.dir .. "modules/GlobalMarketSiloSync.lua")
 
@@ -226,23 +221,21 @@ function GlobalMarket:loadMap(name)
         self.debugManager:info("Map loading detected. Initializing GlobalMarket core systems...")
     end
 
-    -- Initial state setup
     self.fillTypes = {}
     self.offlineMarketFillTypes = {}
     self.isOnline = false
     self.debugCommandsRegistered = false
     self.syncModule = self
 
-    -- Register global reference
     g_currentMission.globalMarket = self
 
     -- Animal subtype indices are per mission
     GlobalMarketAnimalListings.resetCaches()
 
-    -- Bale fill types are read per bale XML and cached per mission (#50)
+    -- Bale fill types are read per bale XML and cached per mission
     GlobalMarketBaleTypes.resetCache()
 
-    -- Unsent GM terminal level changes belong to the previous mission (#51)
+    -- Unsent GM terminal level changes belong to the previous mission
     GlobalMarketSiloSync.reset()
 
     -- 1. MANDATORY: Initialize FileSystem Infrastructure first
@@ -265,7 +258,6 @@ function GlobalMarket:loadMap(name)
 
             local previousFocusGui = FocusManager.currentGui
 
-            -- 1. Load Transaction Dialogs
             local dialogController = GlobalMarketDialog.new()
             g_gui:loadGui(GlobalMarket.dir .. "gui/GlobalMarketDialog.xml", "GlobalMarketDialog", dialogController)
             self.dialog = dialogController
@@ -274,22 +266,21 @@ function GlobalMarket:loadMap(name)
             g_gui:loadGui(GlobalMarket.dir .. "gui/GlobalMarketContractDialog.xml", "GlobalMarketContractDialog", contractDialogController)
             self.contractDialog = contractDialogController
 
-            -- Used vehicle market dialog (#16); reuses profiles registered by the contract dialog
+            -- Used vehicle market dialog; reuses profiles registered by the contract dialog
             local vehicleDialogController = GlobalMarketVehicleDialog.new()
             g_gui:loadGui(GlobalMarket.dir .. "gui/GlobalMarketVehicleDialog.xml", "GlobalMarketVehicleDialog", vehicleDialogController)
             self.vehicleDialog = vehicleDialogController
 
-            -- Livestock market dialog (#15); reuses profiles registered by the contract dialog
+            -- Livestock market dialog; reuses profiles registered by the contract dialog
             local animalDialogController = GlobalMarketAnimalDialog.new()
             g_gui:loadGui(GlobalMarket.dir .. "gui/GlobalMarketAnimalDialog.xml", "GlobalMarketAnimalDialog", animalDialogController)
             self.animalDialog = animalDialogController
 
-            -- Own settings page (#40); option rows are built on first open
+            -- Own settings page; option rows are built on first open
             local settingsDialogController = GlobalMarketSettingsDialog.new()
             g_gui:loadGui(GlobalMarket.dir .. "gui/GlobalMarketSettingsDialog.xml", "GlobalMarketSettingsDialog", settingsDialogController)
             self.settingsDialog = settingsDialogController
 
-            -- 2. Load Main Market UI
             local uiController = GlobalMarketUI.new()
             local xmlFilename = GlobalMarket.dir .. "gui/GlobalMarketUI.xml"
 
@@ -297,7 +288,6 @@ function GlobalMarket:loadMap(name)
             self.ui = uiController
             g_currentMission.globalMarketUi = uiController
 
-            -- Inject Tab into InGameMenu
             self:fixInGameMenu(uiController, "GlobalMarketUI")
 
             -- Restore active FocusManager GUI context if one was set prior to loadGui
@@ -336,7 +326,7 @@ function GlobalMarket:loadMap(name)
         GlobalMarketFinance.init()
     end
 
-    -- Put the GM money types on Red Tape's tax statement (#46); no-op without Red Tape
+    -- Put the GM money types on Red Tape's tax statement; no-op without Red Tape
     if GlobalMarketRedTapeCompat ~= nil then
         GlobalMarketRedTapeCompat.init()
     end
@@ -354,31 +344,26 @@ function GlobalMarket:loadMap(name)
     if self.initOfflineMarket ~= nil then
         self:initOfflineMarket()
 
-        -- Initialize contracts, direct offers, and unified Pickup Inbox tables
         if self.initContractsSystem ~= nil then
             self:initContractsSystem()
         end
 
-        -- Initialize the used vehicle market (#16)
         if self.initVehicleMarket ~= nil then
             self:initVehicleMarket()
         end
 
-        -- Initialize the livestock market (#15)
         if self.initAnimalMarket ~= nil then
             self:initAnimalMarket()
         end
 
         -- Build the Server Whitelist based on the fully evaluated offline market
-        -- Requirement: getIsServer must be true to generate the external sync file
         if g_currentMission:getIsServer() and self.initServerWhitelist ~= nil then
             self:initServerWhitelist()
         end
 
-        -- Subscribe to hourly simulation
         g_messageCenter:subscribe(MessageType.HOUR_CHANGED, self.runOfflineSimulation, self)
 
-        -- Clean up farm-keyed GM data when a farm is deleted in MP (#30, farm IDs get reused)
+        -- Clean up farm-keyed GM data when a farm is deleted in MP (farm IDs get reused)
         g_messageCenter:subscribe(MessageType.FARM_DELETED, self.onFarmDeleted, self)
     end
 
@@ -386,12 +371,11 @@ function GlobalMarket:loadMap(name)
     -- ONLINE MARKET (External sync via .exe)
     -- =========================================================
 
-    -- Initialize the network and polling logic
     if self.initSync ~= nil then
         self:initSync()
     end
 
-    -- Report own version and file hash to the local companion client (#35)
+    -- Report own version and file hash to the local companion client
     if self.writeModInfo ~= nil then
         self:writeModInfo()
     end
@@ -533,7 +517,6 @@ function GlobalMarket:refreshMarketPrices(skipUiUpdate)
         end
     end
 
-    -- Check for newly started Great Demands and announce via HUD notification
     if self.checkAndAnnounceGreatDemands ~= nil then
         self:checkAndAnnounceGreatDemands(skipUiUpdate)
     end
@@ -549,7 +532,6 @@ end
 
 -- Global frame update loop (Be careful with heavy operations here)
 function GlobalMarket:update(dt)
-    -- Hook for internal debug timers
     if self.debugManager ~= nil then
         self.debugManager:update(dt)
     end
@@ -558,12 +540,12 @@ function GlobalMarket:update(dt)
         self:runSyncUpdateLogic(dt)
     end
 
-    -- Remaining GM terminal level changes, rate-limited per storage (#51)
+    -- Remaining GM terminal level changes, rate-limited per storage
     if g_server ~= nil and GlobalMarketSiloSync ~= nil then
         GlobalMarketSiloSync.update()
     end
 
-    -- Planned retries of OSV free space requests in the buy dialogs (#53)
+    -- Planned retries of OSV free space requests in the buy dialogs
     if GlobalMarketOsvCapacity ~= nil then
         GlobalMarketOsvCapacity.update()
     end
@@ -576,27 +558,27 @@ function GlobalMarket:update(dt)
         self:updateOnlineContractsTimers(dt)
     end
 
-    -- Cross-server vehicle market (#36): sync request on availability / Data-Host change
+    -- Cross-server vehicle market: sync request on availability / Data-Host change
     if self.updateVehicleOnline ~= nil then
         self:updateVehicleOnline(dt)
     end
 
-    -- Cross-server animal market (#37): sync request on availability / Data-Host change
+    -- Cross-server animal market: sync request on availability / Data-Host change
     if self.updateAnimalOnline ~= nil then
         self:updateAnimalOnline(dt)
     end
 
-    -- Timeout of an in-game market switch request (#38)
+    -- Timeout of an in-game market switch request
     if self.updateMarketSwitch ~= nil then
         self:updateMarketSwitch(dt)
     end
 
-    -- Maintenance notices of the backend (#41)
+    -- Maintenance notices of the backend
     if self.updateServerNotice ~= nil then
         self:updateServerNotice(dt)
     end
 
-    -- Settle liters unloaded at map stations for NPC contracts (#27), throttled to ~1s
+    -- Settle liters unloaded at map stations for NPC contracts, throttled to ~1s
     if self.stationCreditsDirty and self.updateStationContracts ~= nil then
         self:updateStationContracts(dt)
     end
@@ -939,5 +921,4 @@ if HelpLineManager ~= nil and HelpLineManager.loadMapData ~= nil then
     )
 end
 
--- Register the mod with the engine
 addModEventListener(GlobalMarket)

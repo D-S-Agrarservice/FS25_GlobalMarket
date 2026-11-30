@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketAnimalAuction.lua
--- Livestock market (#15), Stage 2: animal auctions on top of the generic auction engine
+-- Livestock market: animal auctions on top of the generic auction engine
 -- (GlobalMarketAuction.lua). Listings with saleMode "AUCTION" keep their animals in escrow
 -- like fixed-price listings; bids reserve money, the highest bid wins at the end, the
 -- animals go into the winner's barns (plus transport fee) or the pickup box.

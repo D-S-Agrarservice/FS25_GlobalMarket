@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketContractsOnline.lua
--- Stage 2: Cross-server online contracts/offers engine, Pending->Ack, and XML sync.
+-- Cross-server online contracts/offers engine (spec 3.5), Pending->Ack, and XML sync.
 -- Author: D-S-Agrarservice
 -- =========================================================================================
 
@@ -16,7 +16,7 @@ GlobalMarketContracts.MAX_PROCESSED_SETTLEMENTS = 256
 -- An unchanged contract state is resent to the clients at the latest after this time
 GlobalMarketContracts.CONTRACTS_RESEND_MS = 300000
 
----Initializes runtime state for Stage 2 online contracts & direct offers
+---Initializes runtime state for online contracts & direct offers
 function GlobalMarket:initOnlineContractsSystem()
     self.serverInstanceId = self.serverInstanceId or nil
     self.onlineActionCounter = self.onlineActionCounter or 0
@@ -27,7 +27,7 @@ function GlobalMarket:initOnlineContractsSystem()
     self.settlementAcks = {}
     self.settledCancelRemoteIds = {}
     self.completedContractorRemoteIds = {}
-    -- Deleted-farm guards (#30): orphaned online remoteIds (persisted) and in-flight actionIds (runtime)
+    -- Deleted-farm guards: orphaned online remoteIds (persisted) and in-flight actionIds (runtime)
     self.orphanedRemoteIds = {}
     self.orphanedRemoteLookup = {}
     self.orphanedActionIds = {}
@@ -93,7 +93,7 @@ function GlobalMarket:formatOnlineIssuerDisplayName(farmId)
     return string.sub(raw, 1, 48)
 end
 
----Returns true when the active online Data-Host supports Stage 2 contractData/contractAction
+---Returns true when the active online Data-Host supports contractData/contractAction
 ---@return boolean
 function GlobalMarket:getAreOnlineContractsSupported()
     return self:getIsMarketOnline()
@@ -190,7 +190,7 @@ function GlobalMarket:dispatchOnlineContractAction(payload)
     if not self:getAreOnlineContractsSupported() then
         return false
     end
-    -- Savegame credential (#42): only the server knows it, only the Data-Host receives it
+    -- Savegame credential: only the server knows it, only the Data-Host receives it
     payload.serverSecret = self:getServerSecret()
     if self.isDataHost then
         return self:exportContractAction(payload)
@@ -277,7 +277,7 @@ function GlobalMarket:requestOnlineContractsSync()
 end
 
 ---Server (1 s step): sends REQUEST_SYNC once per Data-Host and whenever online contracts become available.
----Runs on the server because a remote Data-Host (always on dedicated servers) has no server role (#42).
+---Runs on the server because a remote Data-Host (always on dedicated servers) has no server role.
 function GlobalMarket:updateOnlineContractsSync()
     if g_server == nil then
         return
@@ -316,7 +316,7 @@ function GlobalMarket:pruneForeignOnlineContracts(clearContracts, clearOffers)
     end
 end
 
----Handles going offline / Data-Host loss for Stage 2 contracts state
+---Handles going offline / Data-Host loss for the online contracts state
 function GlobalMarket:onOnlineContractsDisconnected()
     self.onlineContractsSupported = false
     self.contractsSyncedHost = nil

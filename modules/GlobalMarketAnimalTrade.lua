@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketAnimalTrade.lua
--- Livestock market (#15), Stage 1 trading: purchase with barn delivery or dealer pickup,
+-- Livestock market trading: purchase with barn delivery or dealer pickup,
 -- loading pickup box animals onto a livestock trailer at the animal dealer, HUD notices
 -- and the related debug console commands.
 -- Author: D-S-Agrarservice
@@ -163,7 +163,7 @@ function GlobalMarket:applyAnimalMarketState(listings, pickups, demand)
     self:onAnimalMarketChanged()
 end
 
----Refreshes the animal market UI if it is open (UI hook from step 5 on)
+---Refreshes the animal market UI if it is open
 function GlobalMarket:onAnimalMarketChanged()
     local ui = self.ui or (g_currentMission ~= nil and g_currentMission.globalMarketUi) or nil
     if ui ~= nil and ui.onAnimalMarketChanged ~= nil then
@@ -185,7 +185,7 @@ local REASON_ALIASES = {
 ---@return string
 function GlobalMarket.getAnimalMarketReasonText(code)
     local cfg = GlobalMarket.ANIMAL_MARKET
-    -- Online animal market (#37): savegame credential and backend reasons share the online texts
+    -- Online animal market: savegame credential and backend reasons share the online texts
     if code == "onlineIdentityRejected" and GlobalMarket.getOnlineReasonText ~= nil then
         return GlobalMarket.getOnlineReasonText("SERVER_SECRET_INVALID")
     end
@@ -427,7 +427,7 @@ function GlobalMarket:getAnimalPurchase(listingId, buyerFarmId, deliveryMode, ta
     if listing.saleMode == GlobalMarket.ANIMAL_SALE_MODE.AUCTION then
         return nil, "isAuction"
     end
-    -- Online listings are bought through the backend (BUY_LISTING, #37)
+    -- Online listings are bought through the backend (BUY_LISTING)
     if listing.isOnline then
         return nil, "listingBusy"
     end

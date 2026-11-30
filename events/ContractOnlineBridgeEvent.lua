@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - ContractOnlineBridgeEvent.lua
--- Bidirectional relay between authoritative Server and remote Data-Host for Stage 2 XMLs.
+-- Bidirectional relay between authoritative Server and remote Data-Host for the online contract XMLs (spec 3.5).
 -- Author: D-S-Agrarservice
 -- =========================================================================================
 
@@ -49,7 +49,7 @@ function ContractOnlineBridgeEvent:writeStream(streamId, connection)
         streamWriteBool(streamId, p.wasBale == true)
         streamWriteBool(streamId, p.wasPallet == true)
         streamWriteString(streamId, p.settlementIds or "")
-        -- Savegame credential (#42): this event only goes to the active Data-Host
+        -- Savegame credential: this event only goes to the active Data-Host
         streamWriteString(streamId, p.serverSecret or "")
         return
     end

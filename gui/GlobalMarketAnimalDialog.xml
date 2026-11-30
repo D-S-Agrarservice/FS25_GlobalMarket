@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <!-- ========================================================================================= -->
 <!-- FS25_GlobalMarket - GlobalMarketAnimalDialog.xml                                          -->
-<!-- Livestock market (#15): dialog to list own animals (fixed price or auction), to buy a     -->
+<!-- Livestock market: dialog to list own animals (fixed price or auction), to buy a           -->
 <!-- listing, to sell to a great demand or to bid on an auction. Up to six selectors; the      -->
 <!-- dialog height and the receipt position follow the number of visible selectors.           -->
 <!-- Reuses the receipt/dropdown profiles registered by GlobalMarketContractDialog.xml.        -->

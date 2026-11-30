@@ -94,7 +94,7 @@ function SyncContractsStateEvent:writeStream(streamId, connection)
         streamWriteFloat32(streamId, c.baseTrendFactor or 1.0)
         streamWriteInt32(streamId, math.floor((c.remainingSeconds or 0) + 0.5))
         streamWriteInt16(streamId, c.pendingAcceptFarmId or 0)
-        -- Map station delivery target (#27): uniqueId ("" = none) + hotspot world position
+        -- Map station delivery target: uniqueId ("" = none) + hotspot world position
         streamWriteString(streamId, c.stationPlaceableId or "")
         streamWriteFloat32(streamId, c.stationPosX or 0)
         streamWriteFloat32(streamId, c.stationPosZ or 0)

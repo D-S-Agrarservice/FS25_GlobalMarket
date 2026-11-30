@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - VehicleMarketActionEvent.lua
--- Used vehicle market (#16): client-to-server requests (list, withdraw, buy) and
+-- Used vehicle market: client-to-server requests (list, withdraw, buy) and
 -- server-to-client HUD notices (results, sold, bought, returned, expired).
 -- Author: D-S-Agrarservice
 -- =========================================================================================
@@ -12,7 +12,7 @@ InitEventClass(VehicleMarketActionEvent, "VehicleMarketActionEvent")
 VehicleMarketActionEvent.ACTION_CREATE = 1
 VehicleMarketActionEvent.ACTION_CANCEL = 2
 VehicleMarketActionEvent.ACTION_BUY = 3
-VehicleMarketActionEvent.ACTION_BUY_ONLINE = 4 -- Online listing by backend ID (#36)
+VehicleMarketActionEvent.ACTION_BUY_ONLINE = 4 -- Online listing by backend ID
 
 function VehicleMarketActionEvent.emptyNew()
     return Event.new(VehicleMarketActionEvent_mt)
@@ -26,8 +26,8 @@ end
 ---@param priceFactor number|nil
 ---@param durationMonths number|nil
 ---@param licensePlateData table|nil License plate chosen by the buyer (ACTION_BUY)
----@param isOnline boolean|nil ACTION_CREATE: online listing, durationMonths then holds real-time hours (#36)
----@param remoteId string|nil ACTION_BUY_ONLINE: backend ID of the online listing (#36)
+---@param isOnline boolean|nil ACTION_CREATE: online listing, durationMonths then holds real-time hours
+---@param remoteId string|nil ACTION_BUY_ONLINE: backend ID of the online listing
 function VehicleMarketActionEvent.new(action, farmId, vehicle, listingId, priceFactor, durationMonths, licensePlateData, isOnline, remoteId)
     local self = VehicleMarketActionEvent.emptyNew()
     self.isNotice = false

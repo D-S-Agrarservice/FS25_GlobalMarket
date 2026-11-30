@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketFarmCleanup.lua
--- Server-side cleanup of all farm-keyed GlobalMarket data on MessageType.FARM_DELETED (#30).
+-- Server-side cleanup of all farm-keyed GlobalMarket data on MessageType.FARM_DELETED.
 -- The base game reuses the lowest free farm ID, so orphaned data would otherwise be inherited
 -- by the next farm created with the same ID.
 -- Author: D-S-Agrarservice

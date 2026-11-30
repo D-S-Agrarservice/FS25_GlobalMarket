@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketContractsStations.lua
--- Map SellingStations & unowned ProductionPoints as physical delivery targets for NPC contracts (#27).
+-- Map SellingStations & unowned ProductionPoints as physical delivery targets for NPC contracts.
 -- Author: D-S-Agrarservice
 -- =========================================================================================
 

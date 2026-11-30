@@ -7,7 +7,6 @@
 GlobalMarketDebug = {}
 local GlobalMarketDebug_mt = Class(GlobalMarketDebug)
 
--- Constants
 GlobalMarketDebug.MAX_DUMP_DEPTH = 5
 GlobalMarketDebug.MAX_LOG_FILES = 3
 GlobalMarketDebug.DEEP_LOG_DURATION = 60 * 60 * 1000 -- 1 hour in milliseconds

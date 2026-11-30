@@ -235,7 +235,7 @@ function GlobalMarketStoreCache.init()
 
                             local baseName = item.name or ""
 
-                            -- ABSOLUTE LOGIC OVERRIDE: Any Wheat/Oat Bigbag IS Animal Food (ignores Giants L10n "Weizen-Bigbag")
+                            -- Wheat and oat bigbags are chicken and horse food, whatever the store item is called
                             if gmMarketKey == "WHEAT" and (unitKey == "ui_gm_unit_bigbag" or unitKey == "ui_gm_unit_bigbagpallet") then
                                 baseName = getLocalizedText("fillType_chickenFood", "Chicken Food")
                             elseif gmMarketKey == "OAT" and (unitKey == "ui_gm_unit_bigbag" or unitKey == "ui_gm_unit_bigbagpallet") then
@@ -354,7 +354,7 @@ function GlobalMarketStoreCache.init()
                             local storeItem = g_storeManager:getItemByXMLFilename(targetFormatXml)
                             local baseName = storeItem ~= nil and storeItem.name or ""
 
-                            -- ABSOLUTE LOGIC OVERRIDE for Phase 2
+                            -- Same bigbag naming as in phase 1
                             if gmMarketKey == "WHEAT" and (unitKey == "ui_gm_unit_bigbag" or unitKey == "ui_gm_unit_bigbagpallet") then
                                 baseName = getLocalizedText("fillType_chickenFood", "Chicken Food")
                             elseif gmMarketKey == "OAT" and (unitKey == "ui_gm_unit_bigbag" or unitKey == "ui_gm_unit_bigbagpallet") then

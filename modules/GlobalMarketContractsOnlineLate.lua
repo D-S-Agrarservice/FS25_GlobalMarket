@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketContractsOnlineLate.lua
--- Stage 2: late, lost and rejected backend answers. The companion client repeats an action until
+-- Online contracts: late, lost and rejected backend answers. The companion client repeats an action until
 -- the backend answered, so an answer can arrive long after the request (or after a restart):
 -- locally withdrawn listings are cancelled at the backend, purchases stay open until they are
 -- answered, rejected deliveries are reversed and unanswered cancels are repeated.

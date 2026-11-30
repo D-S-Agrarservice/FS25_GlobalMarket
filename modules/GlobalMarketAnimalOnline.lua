@@ -1,8 +1,8 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketAnimalOnline.lua
--- Cross-server animal market (#37, Stage 4, spec section 3.7): capability gate, admin switch,
+-- Cross-server animal market (spec sections 3.7 and 3.8): capability gate, admin switch,
 -- the <animals> snapshot format, the outgoing animalAction export and the own online
--- listings in escrow. Built like the online vehicle market (#36): listings stay local unless
+-- listings in escrow. Built like the online vehicle market: listings stay local unless
 -- the active Data-Host's client reports animalsSupported and the admin setting allows it.
 -- Author: D-S-Agrarservice
 -- =========================================================================================
@@ -182,7 +182,7 @@ function GlobalMarket:dispatchAnimalAction(payload)
     end
     payload.actionId = payload.actionId or self:nextOnlineContractActionId()
     payload.serverId = payload.serverId or self:ensureServerInstanceId()
-    -- Same savegame credential as contracts and vehicles (#42); only the Data-Host receives it
+    -- Same savegame credential as contracts and vehicles; only the Data-Host receives it
     payload.serverSecret = self:getServerSecret()
     if self.isDataHost then
         return self:exportAnimalAction(payload)

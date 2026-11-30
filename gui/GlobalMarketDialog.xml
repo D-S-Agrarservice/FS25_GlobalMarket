@@ -71,7 +71,7 @@
                 </Button>
             </GuiElement>
 
-            <!-- Zone C: Receipt as paper document (#39): invoice / credit note with letterhead, 5 rows,
+            <!-- Zone C: Receipt as paper document: invoice / credit note with letterhead, 5 rows,
                  balance hint below the paper -->
             <GuiElement profile="globalMarketReceiptBox" id="receiptBox">
                 <Bitmap profile="globalMarketPaperBg" />
@@ -334,7 +334,7 @@
             <textColor value="$preset_fs25_colorMainHighlight" />
         </Profile>
 
-        <!-- Paper document (#39): light paper, dark ink, dashed separators -->
+        <!-- Paper document: light paper, dark ink, dashed separators -->
         <Profile name="globalMarketPaperBg" extends="baseReference" with="anchorTopCenter">
             <size value="536px 292px" />
             <imageColor value="0.50 0.47 0.40 1" />

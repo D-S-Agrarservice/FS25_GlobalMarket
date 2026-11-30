@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketVehicleMarket.lua
--- Used vehicle market (#16), Stage 1 core: listing store, listing a vehicle, returning it
+-- Used vehicle market core: listing store, listing a vehicle, returning it
 -- to the seller (incl. retry queue), savegame persistence and debug console commands.
 -- Author: D-S-Agrarservice
 -- =========================================================================================
@@ -12,14 +12,14 @@ GlobalMarket.VEHICLE_MARKET = {
     DURATION_MAX = 12,
     MAX_PER_FARM = 10,
     MAX_TOTAL = 100,
-    NPC_COMMISSION = 0.05     -- Dealer commission when an NPC buys (Stage 1, step 5)
+    NPC_COMMISSION = 0.05     -- Dealer commission when an NPC buys
 }
 
 GlobalMarket.VEHICLE_LISTING_STATUS = {
     OPEN = "OPEN",
     BUYING = "BUYING",
     RETURN_PENDING = "RETURN_PENDING",
-    -- Online listings (#36): waiting for the backend after CREATE_LISTING / CANCEL_LISTING
+    -- Online listings: waiting for the backend after CREATE_LISTING / CANCEL_LISTING
     PENDING_CREATE = "PENDING_CREATE",
     PENDING_CANCEL = "PENDING_CANCEL"
 }
@@ -34,9 +34,9 @@ GlobalMarket.VEHICLE_NOTICE = {
     RETURNED = 6,
     RETURN_PENDING = 7,
     EXPIRED = 8,
-    ONLINE_SUBMITTED = 9,     -- Own vehicle was handed to the online market (#36)
-    ONLINE_BUY_SUBMITTED = 10, -- Purchase request for an online listing sent (#36)
-    DELIVERY_PENDING = 11      -- Bought online vehicle waits for a free store place (#36)
+    ONLINE_SUBMITTED = 9,     -- Own vehicle was handed to the online market
+    ONLINE_BUY_SUBMITTED = 10, -- Purchase request for an online listing sent
+    DELIVERY_PENDING = 11      -- Bought online vehicle waits for a free store place
 }
 
 -- =========================================================================
@@ -101,7 +101,7 @@ end
 ---@param priceFactor number Asking price relative to the dealer value
 ---@param durationMonths number Local listings: in-game months
 ---@param connection table|nil Requesting connection
----@param onlineHours number|nil Online listing (#36): real-time duration in hours, nil = local listing
+---@param onlineHours number|nil Online listing: real-time duration in hours, nil = local listing
 ---@return table|nil listing
 ---@return string|nil reason Error code if the listing was rejected
 function GlobalMarket:createVehicleListing(vehicle, farmId, priceFactor, durationMonths, connection, onlineHours)
@@ -223,7 +223,7 @@ function GlobalMarket:onVehicleListingReturned(vehicles, loadingState, args)
     end
     listing.isReturning = false
     if listing.isSellerDeleted then
-        -- The farm was deleted while its vehicle was loading (#30)
+        -- The farm was deleted while its vehicle was loading
         for _, vehicle in ipairs(vehicles or {}) do
             if not vehicle.isDeleted then
                 vehicle:delete()
@@ -274,7 +274,7 @@ function GlobalMarket:cancelVehicleListing(listingId, farmId)
     if listing.status ~= GlobalMarket.VEHICLE_LISTING_STATUS.OPEN then
         return false, "listingBusy"
     end
-    -- Online listings return only after the backend confirmed the cancellation (#36)
+    -- Online listings return only after the backend confirmed the cancellation
     if listing.isOnline then
         return self:requestCancelOnlineVehicleListing(listing)
     end
@@ -282,7 +282,7 @@ function GlobalMarket:cancelVehicleListing(listingId, farmId)
     return true, nil
 end
 
----Retries all pending returns (hourly from step 2 on, or via console)
+---Retries all pending returns (hourly, or via console)
 ---@return number count Number of retried listings
 function GlobalMarket:retryPendingVehicleReturns()
     local pending = {}

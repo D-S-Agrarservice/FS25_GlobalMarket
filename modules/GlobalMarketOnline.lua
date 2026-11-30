@@ -102,7 +102,7 @@ function GlobalMarket.getOwnModInfo()
     return mod.version or "", modHash
 end
 
----Returns id, mod name and file hash of the loaded map (#48). Mod name and hash stay empty for
+---Returns id, mod name and file hash of the loaded map. Mod name and hash stay empty for
 ---basegame and DLC maps; an unpacked map folder reports the hash "dev".
 ---@return string mapId
 ---@return string mapModName
@@ -132,7 +132,7 @@ function GlobalMarket.getLoadedMapInfo()
 end
 
 ---Writes modSettings/FS25_GlobalMarket/modInfo.xml with the own version and file hash and the
----loaded map for the local companion client (#35, #48). Rewritten on every map load on each player PC, never on a
+---loaded map for the local companion client. Rewritten on every map load on each player PC, never on a
 ---dedicated server. The client reports the hash to the backend; it is a hurdle, not proof.
 function GlobalMarket:writeModInfo()
     if g_dedicatedServer ~= nil or self.settingsFolder == nil then
@@ -147,7 +147,7 @@ function GlobalMarket:writeModInfo()
     xmlFile:setString("gmModInfo#modName", GlobalMarket.modName or "")
     xmlFile:setString("gmModInfo#modVersion", modVersion)
     xmlFile:setString("gmModInfo#modHash", modHash)
-    -- Loaded map for the backend's content check (#48, spec 3.1.1)
+    -- Loaded map for the backend's content check (spec 3.1.1)
     local mapId, mapModName, mapHash = GlobalMarket.getLoadedMapInfo()
     xmlFile:setString("gmModInfo#mapId", mapId)
     xmlFile:setString("gmModInfo#mapModName", mapModName)

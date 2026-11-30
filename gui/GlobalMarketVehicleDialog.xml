@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <!-- ========================================================================================= -->
 <!-- FS25_GlobalMarket - GlobalMarketVehicleDialog.xml                                         -->
-<!-- Used vehicle market (#16): dialog to list an own vehicle (mode, asking price, duration).  -->
+<!-- Used vehicle market: dialog to list an own vehicle (mode, asking price, duration).        -->
 <!-- Reuses the receipt/dropdown profiles registered by GlobalMarketContractDialog.xml.        -->
 <!-- Author: D-S-Agrarservice                                                                  -->
 <!-- ========================================================================================= -->
@@ -26,7 +26,7 @@
                 <Text profile="fs25_multiTextOptionText" name="text" absoluteSizeOffset="90px 0px" position="15px 0px" />
             </MultiTextOption>
 
-            <!-- Scope local / online (#36) above the duration; disabled while the online market is unavailable -->
+            <!-- Scope local / online above the duration; disabled while the online market is unavailable -->
             <MultiTextOption profile="globalMarketCDropdown2" id="selectorMode" onClick="onClickMode">
                 <Text profile="fs25_multiTextOptionText" name="text" absoluteSizeOffset="90px 0px" position="15px 0px" />
             </MultiTextOption>

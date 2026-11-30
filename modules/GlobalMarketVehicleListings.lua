@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketVehicleListings.lua
--- Used vehicle market (#16): listing groups, eligibility checks, portable vehicle snapshots
+-- Used vehicle market: listing groups, eligibility checks, portable vehicle snapshots
 -- (configurations incl. custom paint, condition), dealer value and respawn from a snapshot.
 -- Author: D-S-Agrarservice
 -- =========================================================================================

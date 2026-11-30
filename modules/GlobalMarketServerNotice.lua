@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketServerNotice.lua
--- Maintenance, restart and info notices of the backend (#41, spec section 3.1.3), read from the
+-- Maintenance, restart and info notices of the backend (spec section 3.1.3), read from the
 -- heartbeat of the companion client (0.9.16+). Shown once per notice plus a reminder 10 minutes
 -- before the start, and as "maintenance" instead of "offline" in the market menu. The active
 -- Data-Host shares the notice with the server, so players without a client see it too.
@@ -14,7 +14,7 @@ GlobalMarketServerNotice.TYPE_MAINTENANCE = "maintenance"
 GlobalMarketServerNotice.TYPE_RESTART = "restart"
 GlobalMarketServerNotice.TYPE_INFO = "info"
 GlobalMarketServerNotice.REASON_MAINTENANCE = "maintenance"
--- The backend refuses the loaded map (#48); the market runs offline as without a client
+-- The backend refuses the loaded map; the market runs offline as without a client
 GlobalMarketServerNotice.REASON_UNSUPPORTED_CONTENT = "unsupportedContent"
 
 GlobalMarketServerNotice.MAX_ID_LENGTH = 64
@@ -303,7 +303,7 @@ function GlobalMarket:getMaintenanceHeader()
     return g_i18n:getText("ui_gm_notice_headerTitle"), description
 end
 
----Returns true while the own client reports that the backend refuses the loaded map (#48)
+---Returns true while the own client reports that the backend refuses the loaded map
 ---@return boolean
 function GlobalMarket:getIsContentUnsupported()
     if self.debugUnsupportedContent then
@@ -384,7 +384,7 @@ function GlobalMarket:updateServerNotice(dt)
     if notice ~= nil then
         self:showServerNotice(notice)
     end
-    -- Map refused by the backend (#48): one HUD notice per session
+    -- Map refused by the backend: one HUD notice per session
     local isUnsupported = self:getIsContentUnsupported()
     if isUnsupported and not self.isUnsupportedNoticeShown then
         self.isUnsupportedNoticeShown = self:showUnsupportedContentNotice()

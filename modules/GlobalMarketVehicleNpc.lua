@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketVehicleNpc.lua
--- Used vehicle market (#16), Stage 1 NPC trading: NPC dealers buy player listings
+-- Used vehicle market, NPC trading: NPC dealers buy player listings
 -- (price-dependent, minus commission) and list generated used vehicles of their own.
 -- Controlled by the admin setting "NPC vehicle trading" (Off / Low / Normal).
 -- Author: D-S-Agrarservice

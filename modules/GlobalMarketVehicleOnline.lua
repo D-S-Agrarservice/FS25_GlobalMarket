@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketVehicleOnline.lua
--- Cross-server used vehicle market (#36, Stage 3, spec section 3.6): capability gate, admin
+-- Cross-server used vehicle market (spec section 3.6): capability gate, admin
 -- switch, spec XML conversion of vehicle snapshots and the outgoing vehicleAction export.
 -- Listings stay local unless the active Data-Host's client reports vehiclesSupported and
 -- the admin setting allows the online vehicle market.
@@ -163,7 +163,7 @@ function GlobalMarket:dispatchVehicleAction(payload)
     end
     payload.actionId = payload.actionId or self:nextOnlineContractActionId()
     payload.serverId = payload.serverId or self:ensureServerInstanceId()
-    -- Same savegame credential as the contracts (#42); only the Data-Host receives it
+    -- Same savegame credential as the contracts; only the Data-Host receives it
     payload.serverSecret = self:getServerSecret()
     -- Debug mock backend (gmTestOnlineVehicles) answers instead of the companion client
     if self.vehicleMock ~= nil then
@@ -376,7 +376,7 @@ end
 -- =========================================================================
 
 ---Requests a full listing snapshot whenever the online vehicle market becomes available or the
----Data-Host changes (the snapshot also reconciles escrowed listings from stage 3 on)
+---Data-Host changes (the snapshot also reconciles escrowed listings)
 ---@param dt number
 function GlobalMarket:updateVehicleOnline(dt)
     local isFullSecond = self:updateOnlineVehicleTimers(dt)

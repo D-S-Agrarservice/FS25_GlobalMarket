@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketContracts.lua
--- Supply contracts (#25 T4xs), +/-10% direct offers (Tensuko), NPC simulation & escrow.
+-- Supply contracts, +/-10% direct offers, NPC simulation & escrow.
 -- Author: D-S-Agrarservice
 -- =========================================================================================
 
@@ -27,7 +27,7 @@ GlobalMarketContracts.NPC_MODE_PLAYERS_ONLY = 3
 GlobalMarketContracts.TARGET_NPC_CONTRACTS = 5
 GlobalMarketContracts.TARGET_NPC_OFFERS = 3
 
--- Stock-driven NPC seeding (#29): minimum pick weight per good, extra contract weight during Great Demand
+-- Stock-driven NPC seeding: minimum pick weight per good, extra contract weight during Great Demand
 GlobalMarketContracts.NPC_WEIGHT_FLOOR = 0.05
 GlobalMarketContracts.NPC_GREAT_DEMAND_WEIGHT = 1.0
 GlobalMarketContracts.NPC_OFFER_DELTA_MIN = 1
@@ -64,7 +64,7 @@ end
 
 ---Broadcasts full contracts/offers/inbox snapshot to clients and refreshes local UI if visible
 function GlobalMarket:broadcastContractsState()
-    -- Refresh map station targets (#27) before the snapshot so vanished stations are synced as cleared
+    -- Refresh map station targets before the snapshot so vanished stations are synced as cleared
     if self.rebuildContractStationIndex ~= nil then
         self:rebuildContractStationIndex()
     end
@@ -88,7 +88,7 @@ end
 ---e.g. every 30 s while a settlement waits for the next save). A full one follows at the latest after
 ---CONTRACTS_RESEND_MS, so countdowns stay in step.
 function GlobalMarket:broadcastContractsStateIfChanged()
-    -- Vanished map stations (#27) are cleared before the comparison
+    -- Vanished map stations are cleared before the comparison
     if self.rebuildContractStationIndex ~= nil then
         self:rebuildContractStationIndex()
     end
@@ -335,7 +335,7 @@ function GlobalMarket:deliverToContract(
     if g_server == nil or farmId == nil or farmId <= 0 then
         return false, 0
     end
-    -- Settle pending map station unloads (#27) first so the open amount is up to date
+    -- Settle pending map station unloads first so the open amount is up to date
     if self.stationCreditsDirty and self.flushStationContractCredits ~= nil then
         self:flushStationContractCredits()
     end
@@ -394,7 +394,7 @@ function GlobalMarket:deliverToContract(
 end
 
 ---Pays the contract base price for credited liters, routes the goods and settles completion bonus.
----Shared by menu deliveries (deliverToContract) and physical map station unloads (#27).
+---Shared by menu deliveries (deliverToContract) and physical map station unloads.
 ---@param contract table Active local contract
 ---@param idx number|nil Index of the contract inside self.contracts (resolved if nil)
 ---@param farmId number Contractor farm receiving the payout
@@ -562,7 +562,7 @@ function GlobalMarket:replenishNpcContractsAndOffers()
         end
 
         while openNpcContracts < GlobalMarketContracts.TARGET_NPC_CONTRACTS do
-            -- Scarce goods are picked more often and pay a higher bonus for larger volumes (#29)
+            -- Scarce goods are picked more often and pay a higher bonus for larger volumes
             local pick = GlobalMarketContracts.pickWeighted(candidates, GlobalMarketContracts.getNpcContractWeight)
             local scarcity = 1 - GlobalMarketContracts.getStockRatio(pick)
             local liters = GlobalMarketContracts.scaleByRatio(2, 16, scarcity) * 10000
@@ -590,7 +590,7 @@ function GlobalMarket:replenishNpcContractsAndOffers()
                 monthsRemaining = months,
                 status = "OPEN"
             }
-            -- Prefer a real map selling station / unowned production as buyer (#27); keeps fictional name otherwise
+            -- Prefer a real map selling station / unowned production as buyer; keeps fictional name otherwise
             if self.assignContractStation ~= nil then
                 self:assignContractStation(npcContract)
             end
@@ -651,7 +651,7 @@ function GlobalMarket:onNpcActivityModeChanged(newMode)
     end
 end
 
----Reacts immediately when an Admin changes the contract board limits (#26).
+---Reacts immediately when an Admin changes the contract board limits.
 ---Trims surplus unaccepted OPEN NPC contracts and NPC offers (newest first) when lowered, replenishes when raised.
 ---Accepted (ACTIVE) contracts and player/online entries are never touched; the per-farm cap only blocks new accepts.
 function GlobalMarket:onContractLimitsChanged()
@@ -706,7 +706,7 @@ function GlobalMarket:updateContractsAndOffersHourly(customMonthDelta)
         return false
     end
 
-    -- Settle pending map station unloads (#27) before deadlines and penalties are evaluated
+    -- Settle pending map station unloads before deadlines and penalties are evaluated
     if self.stationCreditsDirty and self.flushStationContractCredits ~= nil then
         self:flushStationContractCredits()
     end

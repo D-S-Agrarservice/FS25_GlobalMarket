@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketStorageAge.lua
--- Remaining storage time of goods in GM Logistics Centers (#20):
+-- Remaining storage time of goods in GM Logistics Centers:
 -- server-side tracker snapshot, client cache (SyncGmStorageAgeEvent) and UI helpers.
 -- Author: D-S-Agrarservice
 -- =========================================================================================

@@ -416,7 +416,7 @@ function GlobalMarket:depositGoodsToFarmStorage(
     local maxPerTx = (GlobalMarketDialog ~= nil and GlobalMarketDialog.MAX_OBJECTS_PER_TX) or 50
     numObjects = math.min(numObjects, maxPerTx)
 
-    -- OSV storages: fresh check right before storing; otherwise the XML capacity (#53)
+    -- OSV storages: fresh check right before storing; otherwise the XML capacity
     local osvAllowed = nil
     if GlobalMarketOsvCapacity ~= nil and numObjects > 0 then
         local osvFormat = GlobalMarketOsvCapacity.buildFormat(isTargetBale, xmlFilename, fillTypeIndex, actualCapacity, farmId)

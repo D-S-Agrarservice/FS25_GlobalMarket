@@ -149,7 +149,7 @@ function SyncGmSiloEvent:run(connection)
                 GlobalMarket.debugManager:trace("Network (Client): Received live silo sync for Farm %d. New Level: %.2f", self.farmId, self.newFillLevel)
             end
 
-            -- Refresh the open menu, coalesced with other storage updates (#51)
+            -- Refresh the open menu, coalesced with other storage updates
             if GlobalMarket.updateUi ~= nil then
                 GlobalMarket.updateUi()
             end

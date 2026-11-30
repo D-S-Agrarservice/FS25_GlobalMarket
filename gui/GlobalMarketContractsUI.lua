@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketContractsUI.lua
--- Sub-tab controller for Supply Contracts (#25), +/-10% Direct Offers & Pickup Inbox.
+-- Sub-tab controller for Supply Contracts, +/-10% Direct Offers & Pickup Inbox.
 -- Author: D-S-Agrarservice
 -- =========================================================================================
 
@@ -70,7 +70,7 @@ function GlobalMarketUI:onContractsFrameOpen()
         callback = function() self:onClickCycleBoardFilter() end,
         disabled = false
     }
-    -- Tag/untag the target station on the map (#27), basegame prices menu pattern
+    -- Tag/untag the target station on the map, basegame prices menu pattern
     self.contractsMarkerButtonInfo = {
         inputAction = InputAction.MENU_EXTRA_2,
         text = g_i18n:getText("action_tag"),
@@ -546,7 +546,7 @@ function GlobalMarketUI:updateSelectionHint(row)
 end
 
 -- =========================================================================
--- SMOOTHLST DATASOURCE & DELEGATE (Sub-Tab 2)
+-- SMOOTHLIST DATASOURCE & DELEGATE (Sub-Tab 2)
 -- =========================================================================
 
 function GlobalMarketContractsUI:getNumberOfSections(list)

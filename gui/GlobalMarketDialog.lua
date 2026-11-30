@@ -1,7 +1,7 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketDialog.lua
 -- Interactive transaction dialog for storage selection, packaging formats, and fee preview.
--- The receipt is drawn as a paper document: invoice (buy) or credit note (sell), #39.
+-- The receipt is drawn as a paper document: invoice (buy) or credit note (sell).
 -- Author: D-S-Agrarservice
 -- =========================================================================================
 
@@ -23,7 +23,7 @@ local COLOR_AMBER = { 0.95, 0.68, 0.20, 1 }
 local COLOR_RED = { 0.92, 0.22, 0.22, 1 }
 local COLOR_BAL_OK = { 0.92, 0.94, 0.96, 1 }
 
--- Paper document (#39): dark ink variants of the colors above (linear color values)
+-- Paper document: dark ink variants of the colors above (linear color values)
 local PAPER_INK = { 0.012, 0.012, 0.015, 1 }
 local PAPER_LABEL = { 0.045, 0.045, 0.052, 1 }
 local PAPER_COLORS = {
@@ -74,7 +74,6 @@ end
 function GlobalMarketDialog:onOpen()
     GlobalMarketDialog:superClass().onOpen(self)
 
-    -- Variables for format logic
     self.currentCountFactor = 1
     self.currentFormatXml = nil
     self.availableFormats = {}
@@ -310,7 +309,6 @@ function GlobalMarketDialog:onClickStorage(state)
                             end
                         end
 
-                        -- Move tracker data to our standard availableFormats table
                         for _, formatData in pairs(formatTracker) do
                             table.insert(self.availableFormats, formatData)
                         end
@@ -329,7 +327,7 @@ function GlobalMarketDialog:onClickStorage(state)
             end
         end
 
-        -- 3. Update the info text below the title (+ remaining GM storage time when selling from a GM terminal, #20)
+        -- 3. Update the info text below the title (+ remaining GM storage time when selling from a GM terminal)
         self.storageAgeSuffix = (self.actionType == "SELL")
             and GlobalMarketStorageAge.getDialogSuffix(selectedSilo, self.fillTypeName) or ""
         local infoText = string.format("%s: %s | %s: %s / 1.000 L",
@@ -360,7 +358,7 @@ end
 -- Triggered when the user changes the object format dropdown (Bales/Pallets)
 function GlobalMarketDialog:onClickFormat(state)
     local selectedFormat = self.availableFormats[state]
-    -- An OSV answer for a previous storage or format no longer applies (#53)
+    -- An OSV answer for a previous storage or format no longer applies
     if GlobalMarketOsvCapacity ~= nil then GlobalMarketOsvCapacity.cancelForDialog(self) end
     if selectedFormat ~= nil then
         self.currentFormatXml = selectedFormat.xml
@@ -408,7 +406,6 @@ function GlobalMarketDialog:onClickFormat(state)
                 selectedFormat.title, self.currentCountFactor, self.currentMaxPieces)
         end
 
-        -- Update info text using strict translation system
         local infoText = string.format(g_i18n:getText("ui_gm_format_info"),
             selectedFormat.title, self.currentMaxPieces, self.currentCountFactor) .. (self.storageAgeSuffix or "")
         self.baseInfoText = infoText
@@ -424,7 +421,7 @@ function GlobalMarketDialog:onClickFormat(state)
         end
         self:onAmountChanged()
 
-        -- OSV storages with dynamic capacity: free space comes from OSV (#53)
+        -- OSV storages with dynamic capacity: free space comes from OSV
         if osvMarketMaxPieces ~= nil and GlobalMarketOsvCapacity ~= nil then
             GlobalMarketOsvCapacity.requestForDialog(self, selectedSilo.storage, selectedFormat, maxPieces, osvMarketMaxPieces)
         end
@@ -548,7 +545,6 @@ function GlobalMarketDialog:onClickMaxAmount()
 
     fillAmount = math.max(0, math.floor(fillAmount))
 
-    -- Update the input field and trigger the calculation logic
     if self.amountInput ~= nil then
         self.amountInput:setText(string.format("%d", fillAmount))
         self:onAmountChanged()
@@ -576,7 +572,6 @@ function GlobalMarketDialog:onAmountChanged()
         end
     end
 
-    -- Trigger the total value calculation, UI text update, and button state
     self:updateTotalValue()
 end
 
@@ -800,7 +795,6 @@ function GlobalMarketDialog:onClickOk()
             GlobalMarket.debugManager:info("Dialog Confirmed: Dispatching %s transaction for %.2f L of %s.", self.actionType, litersToProcess, tostring(self.fillTypeName))
         end
 
-        -- Pass the calculated liters to the main UI callback
         self.callbackFunc(self.target, litersToProcess, selectedStorage.id, self.actionType, self.fillTypeName, selectedStorage.isObjectStorage, self.currentFormatXml, self.currentCountFactor)
     end
 

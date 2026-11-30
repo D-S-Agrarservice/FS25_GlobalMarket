@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketVehicleOnlineMock.lua
--- Debug-only mock backend for the cross-server vehicle market (#36): with
+-- Debug-only mock backend for the cross-server vehicle market: with
 -- "gmTestOnlineVehicles on" the server answers its own vehicleAction requests like the
 -- backend of spec 3.6 (results, full listing snapshot, redelivered settlements until
 -- ACK_SETTLEMENT), so listing, withdrawing, buying, selling and expiry are testable

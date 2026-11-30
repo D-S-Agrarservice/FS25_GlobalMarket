@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketBaleTypes.lua
--- Fill types a bale format supports (#50).
+-- Fill types a bale format supports.
 -- The game's bale list (g_baleManager.bales) only holds the fill types from the bale XML.
 -- Mods can add more through Bale.loadFillTypesFromXML (e.g. a fermentation output of their own),
 -- which only applies to bales loaded in the world. This module merges both, so such fill types

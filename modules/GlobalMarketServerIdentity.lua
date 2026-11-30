@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketServerIdentity.lua
--- Savegame credential for the shared online pool (#42): the backend issues a secret once per
+-- Savegame credential for the shared online pool: the backend issues a secret once per
 -- serverInstanceId. The server stores it in the savegame and hands it only to the active
 -- Data-Host, which adds it to every contractAction / vehicleAction request. Also turns backend
 -- rejection reasons of own online contract requests into HUD notices for the affected farm.

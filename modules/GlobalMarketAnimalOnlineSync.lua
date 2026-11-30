@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketAnimalOnlineSync.lua
--- Cross-server animal market (#37, spec section 3.7): incoming read/gmAnimalSync_*.xml
+-- Cross-server animal market (spec section 3.7): incoming read/gmAnimalSync_*.xml
 -- (action="animalData"). The Data-Host parses the file and hands the packet to the server,
 -- which applies action results, reconciles own listings in escrow with the listing snapshot
 -- and keeps the foreign listings whose breed exists on this server for display.
@@ -140,7 +140,7 @@ function GlobalMarket:applyAnimalSyncPacket(packet)
     if g_server == nil or packet == nil then
         return
     end
-    -- The secret is sent only once (#42): store it before anything else
+    -- The secret is sent only once: store it before anything else
     self:applyServerIdentity(packet.serverIdentity)
     local changed = false
     for _, result in ipairs(packet.actionResults or {}) do
@@ -211,7 +211,7 @@ local function notifyResult(gm, farmId, code)
 end
 GlobalMarketAnimalOnline.notifyResult = notifyResult
 
----Handles a rejected savegame credential (#43): the backend did not look at the request, so nothing
+---Handles a rejected savegame credential: the backend did not look at the request, so nothing
 ---changes. The escrow and the purchase stay as they are until a real answer arrives.
 ---@param result table
 ---@return boolean handled

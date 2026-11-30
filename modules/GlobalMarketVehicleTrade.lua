@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketVehicleTrade.lua
--- Used vehicle market (#16), Stage 1 trading: purchase, hourly expiry & return retries,
+-- Used vehicle market trading: purchase, hourly expiry & return retries,
 -- client state sync, HUD notices and cleanup of deleted farms.
 -- Author: D-S-Agrarservice
 -- =========================================================================================
@@ -32,7 +32,7 @@ function GlobalMarket:applyVehicleMarketState(listings)
     self:onVehicleMarketChanged()
 end
 
----Refreshes the vehicle market UI if it is open (UI hook from step 3 on)
+---Refreshes the vehicle market UI if it is open
 function GlobalMarket:onVehicleMarketChanged()
     local ui = self.ui or (g_currentMission ~= nil and g_currentMission.globalMarketUi) or nil
     if ui ~= nil and ui.onVehicleMarketChanged ~= nil then
@@ -77,7 +77,7 @@ end
 ---@param code string
 ---@return string
 function GlobalMarket.getVehicleMarketReasonText(code)
-    -- Savegame credential rejected by the backend (#42): same text as for contracts
+    -- Savegame credential rejected by the backend: same text as for contracts
     if code == "onlineIdentityRejected" and GlobalMarket.getOnlineReasonText ~= nil then
         return GlobalMarket.getOnlineReasonText("SERVER_SECRET_INVALID")
     end
@@ -189,7 +189,7 @@ function GlobalMarket:buyVehicleListing(listingId, buyerFarmId, licensePlateData
     if listing == nil then
         return false, "listingNotFound"
     end
-    -- Online listings are bought through the backend only (#36, stage 5)
+    -- Online listings are bought through the backend only
     if listing.status ~= GlobalMarket.VEHICLE_LISTING_STATUS.OPEN or listing.isOnline then
         return false, "listingBusy"
     end
@@ -263,7 +263,7 @@ function GlobalMarket:updateVehicleMarketHourly(customMonthDelta)
 
     local expired = {}
     for _, listing in ipairs(listings) do
-        -- Online listings run on real time and expire through the backend (#36)
+        -- Online listings run on real time and expire through the backend
         if listing.status == GlobalMarket.VEHICLE_LISTING_STATUS.OPEN and not listing.isOnline then
             listing.monthsRemaining = (listing.monthsRemaining or 0) - monthDelta
             if listing.monthsRemaining <= 0 then
@@ -278,7 +278,7 @@ function GlobalMarket:updateVehicleMarketHourly(customMonthDelta)
         self:returnVehicleListing(listing)
     end
     self:retryPendingVehicleReturns()
-    -- Bought online vehicles waiting for a free store place (#36)
+    -- Bought online vehicles waiting for a free store place
     if self.processVehicleDeliveries ~= nil then
         self:processVehicleDeliveries()
     end
@@ -289,7 +289,7 @@ function GlobalMarket:updateVehicleMarketHourly(customMonthDelta)
 end
 
 -- =========================================================================
--- FARM CLEANUP (Server, #30 pattern)
+-- FARM CLEANUP (Server)
 -- =========================================================================
 
 ---Removes the listings, online purchases and deliveries of a deleted farm (the vehicles have no owner to return to)
@@ -302,7 +302,7 @@ function GlobalMarket:cleanupVehicleListingsForDeletedFarm(farmId)
         if not listing.isNpc and listing.sellerFarmId == farmId then
             -- A running purchase (BUYING) still completes for its buyer, but nobody is paid
             listing.isSellerDeleted = true
-            -- Online listings are withdrawn at the backend as well (#36)
+            -- Online listings are withdrawn at the backend as well
             if listing.isOnline then
                 self:withdrawOnlineVehicleListingForDeletedFarm(listing)
             end

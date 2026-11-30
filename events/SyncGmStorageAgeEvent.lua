@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - SyncGmStorageAgeEvent.lua
--- Server-to-client snapshot of GM storage ages (remaining storage time display, #20).
+-- Server-to-client snapshot of GM storage ages (remaining storage time display).
 -- Author: D-S-Agrarservice
 -- =========================================================================================
 

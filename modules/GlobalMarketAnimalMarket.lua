@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketAnimalMarket.lua
--- Livestock market (#15), Stage 1 core: listing store, listing animals (escrow), returning
+-- Livestock market core: listing store, listing animals (escrow), returning
 -- them to the seller, the farm pickup box (dealer pickup and undeliverable returns),
 -- hourly expiry/retries, savegame persistence and debug console commands.
 -- Author: D-S-Agrarservice
@@ -18,7 +18,7 @@ GlobalMarket.ANIMAL_MARKET = {
 
 GlobalMarket.ANIMAL_LISTING_STATUS = {
     OPEN = "OPEN",
-    -- Online listings (#37): waiting for the backend after CREATE_LISTING / CANCEL_LISTING,
+    -- Online listings: waiting for the backend after CREATE_LISTING / CANCEL_LISTING,
     -- foreign listings while an own purchase request waits for its answer
     PENDING_CREATE = "PENDING_CREATE",
     PENDING_CANCEL = "PENDING_CANCEL",
@@ -49,14 +49,14 @@ GlobalMarket.ANIMAL_NOTICE = {
     RETURN_PENDING = 8,
     EXPIRED = 9,
     LOADED = 10,
-    DEMAND_START = 11,   -- Great demand for meat animals (Stage 1b)
+    DEMAND_START = 11,   -- Great demand for meat animals
     DEMAND_END = 12,
     DEMAND_SOLD = 13,
-    OUTBID = 14,         -- Auctions (Stage 2)
+    OUTBID = 14,         -- Auctions
     AUCTION_WON = 15,
     AUCTION_NO_BID = 16,
-    ONLINE_SUBMITTED = 17,      -- Own animals were handed to the online market (#37)
-    ONLINE_BUY_SUBMITTED = 18,  -- Purchase request for an online listing sent (#37)
+    ONLINE_SUBMITTED = 17,      -- Own animals were handed to the online market
+    ONLINE_BUY_SUBMITTED = 18,  -- Purchase request for an online listing sent
     ONLINE_BID_SUBMITTED = 19   -- Bid on an online auction sent (spec 3.8)
 }
 
@@ -71,7 +71,7 @@ function GlobalMarket:initAnimalMarket()
     self.nextAnimalListingId = 1
     self.nextAnimalPickupId = 1
     self.animalDemand = nil
-    -- Online animal market (#37): foreign listings and purchase requests
+    -- Online animal market: foreign listings and purchase requests
     self.onlineAnimalListings = {}
     self.pendingAnimalBuys = {}
     self.animalBuyLog = {}
@@ -161,8 +161,8 @@ end
 ---@param farmId number
 ---@param priceFactor number Asking price relative to the dealer value
 ---@param durationMonths number
----@param auctionOptions table|nil { startFactor, buyNowFactor, durationHours } lists as auction (Stage 2)
----@param onlineHours number|nil Online listing (#37): real-time duration in hours, nil = local listing
+---@param auctionOptions table|nil { startFactor, buyNowFactor, durationHours } lists as auction
+---@param onlineHours number|nil Online listing: real-time duration in hours, nil = local listing
 ---@return table|nil listing
 ---@return string|nil reason Error code if the listing was rejected
 function GlobalMarket:createAnimalListing(source, clusterId, numAnimals, farmId, priceFactor, durationMonths, auctionOptions, onlineHours)
@@ -245,7 +245,7 @@ function GlobalMarket:createAnimalListing(source, clusterId, numAnimals, farmId,
         auction = auction,
         snapshot = snapshot
     }
-    -- Online (#37): the listing only exists once the request reached the Data-Host's client
+    -- Online: the listing only exists once the request reached the Data-Host's client
     if onlineHours ~= nil and not self:submitOnlineAnimalListing(listing, onlineHours) then
         self:restoreAnimalsToSource(source, snapshot, farmId)
         return nil, "onlineUnavailable"
@@ -390,7 +390,7 @@ function GlobalMarket:cancelAnimalListing(listingId, farmId)
     if listing.sellerFarmId ~= farmId then
         return false, "notOwner"
     end
-    -- Online listings return only after the backend confirmed the cancellation (#37)
+    -- Online listings return only after the backend confirmed the cancellation
     if listing.isOnline then
         return self:requestCancelOnlineAnimalListing(listing)
     end
@@ -437,7 +437,7 @@ function GlobalMarket:updateAnimalMarketHourly(customMonthDelta)
 
     local expired = {}
     for _, listing in ipairs(self.animalListings or {}) do
-        -- Auctions count down in hours (updateAnimalAuctionsHourly), online listings in real time (#37)
+        -- Auctions count down in hours (updateAnimalAuctionsHourly), online listings in real time
         if listing.saleMode ~= GlobalMarket.ANIMAL_SALE_MODE.AUCTION and not listing.isOnline then
             listing.monthsRemaining = (listing.monthsRemaining or 0) - monthDelta
             if listing.monthsRemaining <= 0 then
@@ -476,7 +476,7 @@ function GlobalMarket:cleanupAnimalMarketForDeletedFarm(farmId)
     local listings = self.animalListings or {}
     for i = #listings, 1, -1 do
         if not listings[i].isNpc and listings[i].sellerFarmId == farmId then
-            -- Online listings are withdrawn at the backend as well (#37)
+            -- Online listings are withdrawn at the backend as well
             if listings[i].isOnline then
                 self:withdrawOnlineAnimalListingForDeletedFarm(listings[i])
             end

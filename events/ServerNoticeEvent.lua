@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - ServerNoticeEvent.lua
--- Maintenance notice of the backend (#41): active Data-Host -> server -> all clients.
+-- Maintenance notice of the backend: active Data-Host -> server -> all clients.
 -- Times are sent as seconds from now, every side keeps its own clock.
 -- Author: D-S-Agrarservice
 -- =========================================================================================

@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - AnimalOnlineBridgeEvent.lua
--- Cross-server animal market (#37): relay between the authoritative server and a remote
+-- Cross-server animal market: relay between the authoritative server and a remote
 -- Data-Host. Server -> Data-Host: animalAction payloads to write for the companion client.
 -- Data-Host -> server: parsed animalData packets (listings, action results, settlements).
 -- Animal snapshots travel as their <animals> XML text (GlobalMarketAnimalOnline.writeSnapshotStream).
@@ -169,7 +169,7 @@ function AnimalOnlineBridgeEvent:writeStream(streamId, connection)
     streamWriteString(streamId, p.remoteId or "")
     streamWriteString(streamId, p.createActionId or "")
     streamWriteString(streamId, p.settlementIds or "")
-    -- Savegame credential (#42): this event only goes to the active Data-Host
+    -- Savegame credential: this event only goes to the active Data-Host
     streamWriteString(streamId, p.serverSecret or "")
     GlobalMarketAnimalOnline.writeSnapshotStream(streamId, p.snapshot)
 end

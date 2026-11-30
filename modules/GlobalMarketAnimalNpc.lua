@@ -1,9 +1,9 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketAnimalNpc.lua
--- Livestock market (#15), Stage 1 NPC trading: NPC animal dealers buy player listings
+-- Livestock market, NPC trading: NPC animal dealers buy player listings
 -- (price-dependent, minus commission) and list generated animals of their own, incl. age
 -- stages and pregnant animals the basegame dealer does not sell. Some NPC listings are
--- auctions (Stage 2); NPC bidders live in GlobalMarketAnimalAuctionNpc.lua.
+-- auctions; NPC bidders live in GlobalMarketAnimalAuctionNpc.lua.
 -- Controlled by the admin setting "NPC animal trading" (Off / Low / Normal).
 -- Author: D-S-Agrarservice
 -- =========================================================================================
@@ -40,7 +40,7 @@ GlobalMarket.ANIMAL_NPC = {
     LARGE_GROUP_TYPES = { CHICKEN = true },
     LARGE_GROUP_MIN = 10,
     LARGE_GROUP_MAX = 50,
-    -- NPC auctions (Stage 2): share of new NPC listings, higher for pregnant or very healthy animals
+    -- NPC auctions: share of new NPC listings, higher for pregnant or very healthy animals
     AUCTION_CHANCE = 0.25,
     AUCTION_CHANCE_SPECIAL = 0.50,
     AUCTION_SPECIAL_HEALTH = 90,
@@ -274,7 +274,7 @@ function GlobalMarket:onAnimalNpcModeChanged(level)
     if (level or 0) > 0 or g_currentMission == nil or not g_currentMission:getIsServer() then
         return
     end
-    -- Great demands come from NPC dealers as well (Stage 1b)
+    -- Great demands come from NPC dealers as well
     if self.animalDemand ~= nil and self.endAnimalDemand ~= nil then
         self:endAnimalDemand()
     end

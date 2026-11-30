@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketVehicleShopBridge.lua
--- Used vehicle market (#16): opens the basegame ShopConfigScreen for a GM listing
+-- Used vehicle market: opens the basegame ShopConfigScreen for a GM listing
 -- (exact configuration incl. custom paint, condition and asking price) and routes the
 -- purchase to the GM buy event. Configuration changes are preview-only.
 -- Author: D-S-Agrarservice
@@ -165,7 +165,7 @@ function GlobalMarketVehicleShopBridge:onBuy(vehicleBuyData, vehicleId)
     end
     -- The server builds the vehicle from the listing; only the chosen license plate is taken from the client
     if ctx.listing.isOnline then
-        -- Online listing (#36): purchase request to the backend, the vehicle comes with LISTING_BOUGHT
+        -- Online listing: purchase request to the backend, the vehicle comes with LISTING_BOUGHT
         VehicleMarketActionEvent.dispatch(VehicleMarketActionEvent.ACTION_BUY_ONLINE, ctx.farmId, nil, 0, 1, 1,
             vehicleBuyData.licensePlateData, false, ctx.listing.remoteId)
     else

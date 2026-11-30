@@ -154,12 +154,12 @@ function GlobalMarket:getIsBulkFillTypeAllowedForStorage(entry, fillTypeIndex, i
     end
 
     if not entry.isGmMarket then
-        -- 3. Productions: only outputs can be sold and only inputs bought (#49)
+        -- 3. Productions: only outputs can be sold and only inputs bought
         if entry.specType == "productionPoint" then
             return self:getIsProductionFillTypeAllowed(entry, fillTypeIndex, isSelling)
         end
 
-        -- 4. Storages of other placeables follow their own loading/unloading stations (#49)
+        -- 4. Storages of other placeables follow their own loading/unloading stations
         if entry.specType == "station" or entry.specType == "unknown" then
             return self:getIsStationFillTypeAllowed(entry.storage, fillTypeIndex, isSelling)
         end
@@ -367,7 +367,7 @@ function GlobalMarket:getAvailableStorages(fillTypeName, farmId, isSelling)
                     displayTitle = displayTitle .. (g_i18n:getText("ui_gm_terminal_hint") or " (GM Terminal)")
                 end
 
-                -- OSV storages decide their free space themselves; the dialog asks OSV (#53)
+                -- OSV storages decide their free space themselves; the dialog asks OSV
                 local hasRoom = approximatedFreeCapacity > 0.1
                     or (GlobalMarketOsvCapacity ~= nil and GlobalMarketOsvCapacity.getIsOsvStorage(placeable))
                 if (isSelling and totalFillLevel > 0.1) or (not isSelling and hasRoom and isValidForBuying) then
@@ -401,7 +401,6 @@ function GlobalMarket:getAggregatedStorageData(farmId)
     local aggregatedData = {}
     local fillTypeTotals = {}
 
-    -- Helper to initialize table structure
     local function initFillType(index)
         if fillTypeTotals[index] == nil then
             fillTypeTotals[index] = { total = 0, private = 0, gm = 0 }
@@ -791,7 +790,6 @@ function GlobalMarket:onSellBuyObjects(mode, filltypeName, requestedLiters, targ
                     continue
                 end
 
-                -- Check the properties of the first object in the group
                 local sampleObj = objectInfo.objects[1]
                 local objFillType, objLevel, objXml = nil, 0, nil
                 local isFermenting = false
@@ -821,7 +819,6 @@ function GlobalMarket:onSellBuyObjects(mode, filltypeName, requestedLiters, targ
                 if objFillType == fillTypeIndex and not isFermenting and objFarmId == targetFarmId then
                     local isFormatMatch = true
 
-                    -- Match against the resolved xmlFilename
                     if xmlFilename ~= nil and objXml ~= nil then
                         -- Extract the filename from the absolute path to ensure compatibility with custom mod maps
                         local function getFileName(path)
@@ -848,7 +845,6 @@ function GlobalMarket:onSellBuyObjects(mode, filltypeName, requestedLiters, targ
                         local remainingLitersToSell = requestedLiters - processedLiters
                         local objectsToSell = math.floor(remainingLitersToSell / objLevel)
 
-                        -- Cap at the available objects in this group
                         objectsToSell = math.min(objectsToSell, objectInfo.numObjects)
 
                         if objectsToSell > 0 then
@@ -863,7 +859,6 @@ function GlobalMarket:onSellBuyObjects(mode, filltypeName, requestedLiters, targ
                             for j = 1, objectsToSell do
                                 local objToRemove = objectInfo.objects[1]
 
-                                -- 1. Remove from storedObjects array
                                 for k = 1, #spec.storedObjects do
                                     if spec.storedObjects[k] == objToRemove then
                                         table.remove(spec.storedObjects, k)
@@ -871,11 +866,9 @@ function GlobalMarket:onSellBuyObjects(mode, filltypeName, requestedLiters, targ
                                     end
                                 end
 
-                                -- 2. Remove from the group
                                 table.remove(objectInfo.objects, 1)
                             end
 
-                            -- Update group count or remove group if empty
                             objectInfo.numObjects = #objectInfo.objects
                             if objectInfo.numObjects == 0 then
                                 table.remove(spec.objectInfos, infoIndex)
@@ -957,7 +950,7 @@ function GlobalMarket:onSellBuyObjects(mode, filltypeName, requestedLiters, targ
 
             local numObjectsToBuy = math.floor(availableLitersToBuy / actualCapacity)
 
-            -- OSV storages: fresh check right before charging; otherwise the XML capacity (#53)
+            -- OSV storages: fresh check right before charging; otherwise the XML capacity
             local osvAllowed = nil
             if GlobalMarketOsvCapacity ~= nil and numObjectsToBuy > 0 then
                 local fillTypeDesc = g_fillTypeManager:getFillTypeByName(filltypeName)
@@ -1008,7 +1001,6 @@ function GlobalMarket:onSellBuyObjects(mode, filltypeName, requestedLiters, targ
                 return
             end
 
-            -- Execute Payment
             local isPallet = not isTargetBale
             local moneyType = GlobalMarketFinance.getMoneyType(fillTypeIndex, true, isTargetBale, isPallet)
             g_currentMission:addMoney(totalPrice * -1, targetFarmId, moneyType, true, true)
@@ -1114,7 +1106,7 @@ end
 -- Engine Hooks & XML Registration
 -- =========================================================================
 
--- Storage updates arrive per storage, on MP clients often several times per second (#51).
+-- Storage updates arrive per storage, on MP clients often several times per second.
 -- Only the open menu is marked for one delayed refresh; a closed menu refreshes when it opens.
 GlobalMarket.STORAGE_UI_REFRESH_DELAY_MS = 500
 

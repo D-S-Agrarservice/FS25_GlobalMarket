@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketAnimalDemand.lua
--- Livestock market (#15), Stage 1b: great demand for meat animals. NPC animal dealers
+-- Livestock market: great demand for meat animals. NPC animal dealers
 -- occasionally ask for slaughter-ready meat animals of one animal type and pay the dealer
 -- value plus a bonus for a limited time and quota (direct sale from the GM menu).
 -- Coupled to the admin setting "NPC animal trading" (Off / Low / Normal).

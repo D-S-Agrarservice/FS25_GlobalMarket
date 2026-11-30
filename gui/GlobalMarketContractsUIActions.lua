@@ -180,7 +180,7 @@ function GlobalMarketUI:onContractPrimaryAction(overrideSection, overrideIndex, 
         if #silos == 0 then
             local c = row.data
             if c ~= nil and not c.isOnline and c.stationPlaceableId ~= nil and c.stationPlaceableId ~= "" then
-                -- Station contract (#27): point the player to physical delivery instead of a plain warning
+                -- Station contract: point the player to physical delivery instead of a plain warning
                 self:showContractInfoMessage(string.format(self.i18n:getText("ui_gm_info_deliverAtStation"), tostring(c.issuerName or "NPC")))
             else
                 self:showContractInfoMessage(self.i18n:getText("ui_gm_warn_noStockForOffer"))

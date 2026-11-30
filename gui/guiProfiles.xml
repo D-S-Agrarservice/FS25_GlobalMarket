@@ -55,7 +55,7 @@
         <imageSliceId value="noSlice"/>
     </Profile>
 
-    <!-- Map marker of a contract's target station (#27): dim = not tagged, bright = current map target (basegame prices menu style) -->
+    <!-- Map marker of a contract's target station: dim = not tagged, bright = current map target (basegame prices menu style) -->
     <Profile name="globalMarketRowCellMarker" extends="baseReference" with="anchorMiddleLeft">
         <size value="22px 22px"/>
         <imageSliceId value="gui.visit"/>
@@ -180,7 +180,7 @@
         <textFocusedColor value="$preset_fs25_colorMainDark"/>
     </Profile>
 
-    <!-- Settings gear in the menu header (#40) -->
+    <!-- Settings gear in the menu header -->
     <Profile name="globalMarketHeaderGearBtn" extends="globalMarketToolbarBtnSmall" with="anchorTopLeft">
         <size value="48px 44px"/>
     </Profile>

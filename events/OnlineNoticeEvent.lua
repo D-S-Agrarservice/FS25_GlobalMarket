@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - OnlineNoticeEvent.lua
--- Server -> clients: the backend rejected an own online contract request (#42).
+-- Server -> clients: the backend rejected an own online contract request.
 -- Carries only the target farm and the reason code; clients show the localized text.
 -- Author: D-S-Agrarservice
 -- =========================================================================================

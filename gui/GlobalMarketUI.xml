@@ -17,7 +17,7 @@
                 <Text profile="fs25_shopBalance" text="$l10n_ui_gm_balance" />
                 <Text profile="fs25_shopMoney" id="currentBalanceText" />
             </BoxLayout>
-            <!-- GlobalMarket settings (#40), placed left of the balance box in updateContent -->
+            <!-- GlobalMarket settings, placed left of the balance box in updateContent -->
             <Button profile="globalMarketHeaderGearBtn" id="btnGmSettings" onClick="onClickGmSettings">
                 <ThreePartBitmap profile="globalMarketToolbarBtnBg" />
                 <Bitmap profile="globalMarketHeaderGearIcon" />
@@ -210,7 +210,7 @@
             </GuiElement>
         </GuiElement>
 
-        <!-- Sub-Tab 3: Used Vehicle Market (#16) -->
+        <!-- Sub-Tab 3: Used Vehicle Market -->
         <GuiElement profile="emptyPanel" with="anchorBottomLeft" id="subTabVehiclesContainer" position="0px 0px" size="1550px 790px" visible="false">
             <GuiElement profile="emptyPanel" with="anchorBottomLeft" size="700px 750px" position="20px 40px">
                 <Text profile="globalMarketHeaderBright" text="$l10n_ui_gm_vehicles_myHeader" position="10px 715px" size="680px 30px" textSize="22px" />

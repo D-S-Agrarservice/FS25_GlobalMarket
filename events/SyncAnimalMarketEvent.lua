@@ -1,9 +1,9 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - SyncAnimalMarketEvent.lua
--- Livestock market (#15): server-to-client snapshot of all listings, pickup box entries and the great demand
+-- Livestock market: server-to-client snapshot of all listings, pickup box entries and the great demand
 -- (on change, hourly while listings exist, and on join). Clients receive a compact view of the
 -- animals with server-computed prices; the server keeps the authoritative clusters.
--- Also carries the online animal market availability and the foreign online listings (#37).
+-- Also carries the online animal market availability and the foreign online listings.
 -- Author: D-S-Agrarservice
 -- =========================================================================================
 
@@ -17,13 +17,13 @@ end
 
 ---@param listings table
 ---@param pickups table
----@param demand table|nil Active great demand for meat animals (Stage 1b)
+---@param demand table|nil Active great demand for meat animals
 function SyncAnimalMarketEvent.new(listings, pickups, demand)
     local self = SyncAnimalMarketEvent.emptyNew()
     self.listings = listings or {}
     self.pickups = pickups or {}
     self.demand = demand
-    -- Online animal market (#37), evaluated on the server
+    -- Online animal market, evaluated on the server
     local gm = g_currentMission ~= nil and g_currentMission.globalMarket or nil
     self.onlineAvailable = gm ~= nil and gm.getAreOnlineAnimalsAvailable ~= nil and gm:getAreOnlineAnimalsAvailable()
     self.onlineAuctionsAvailable = gm ~= nil and gm.getAreOnlineAnimalAuctionsAvailable ~= nil and gm:getAreOnlineAnimalAuctionsAvailable()
@@ -31,7 +31,7 @@ function SyncAnimalMarketEvent.new(listings, pickups, demand)
     return self
 end
 
----Writes the client view of an auction (Stage 2); reserved amounts stay on the server
+---Writes the client view of an auction; reserved amounts stay on the server
 ---@param streamId number
 ---@param auction table|nil
 function SyncAnimalMarketEvent.writeAuction(streamId, auction)

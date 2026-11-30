@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketSettingsDialog.lua
--- Own GlobalMarket settings page (#40): a dialog with all options in sections, opened from the
+-- Own GlobalMarket settings page: a dialog with all options in sections, opened from the
 -- market menu (spot market footer button, gear button in the header). Admin options are
 -- visible to everybody but only editable by admins; personal options are editable by all.
 -- Author: D-S-Agrarservice
@@ -158,7 +158,6 @@ function GlobalMarketSettings.buildMenu(layout)
     if not GlobalMarketSettings.isMenuInjected then
         GlobalMarketSettings:addSectionHeader(layout, "ui_gm_settings_sec_market")
 
-        -- Format texts for UI display
         local baseTexts = {}
         for _, val in ipairs(GlobalMarketSettings.OPTIONS.DELIVERY_BASE) do table.insert(baseTexts, tostring(val) .. " €") end
 
@@ -226,7 +225,7 @@ function GlobalMarketSettings.buildMenu(layout)
             "ui_gm_settings_onlineContracts_desc", ocModeTexts, "onOnlineContractsModeChanged"
         )
 
-        -- Contract board limits (#26)
+        -- Contract board limits
         local limitOffText = g_i18n:getText("ui_gm_settings_decay_off")
         if limitOffText == nil or limitOffText == "ui_gm_settings_decay_off" then limitOffText = "Off" end
         local function buildLimitTexts(values)
@@ -249,24 +248,24 @@ function GlobalMarketSettings.buildMenu(layout)
             "ui_gm_settings_npcOffersTarget_desc", buildLimitTexts(GlobalMarketSettings.OPTIONS.NPC_OFFERS_TARGET), "onNpcOffersTargetChanged"
         )
         GlobalMarketSettings:addSectionHeader(layout, "ui_gm_settings_sec_marketplace")
-        -- Used vehicle market (#16)
+        -- Used vehicle market
         GlobalMarketSettings:addMultiOption(
             layout, "gmSettingsVehicleNpcMode", "ui_gm_settings_vehicleNpc", "ui_gm_settings_vehicleNpc_desc",
             { g_i18n:getText("ui_gm_settings_vehicleNpc_off"), g_i18n:getText("ui_gm_settings_vehicleNpc_low"),
                 g_i18n:getText("ui_gm_settings_vehicleNpc_normal") }, "onVehicleNpcModeChanged"
         )
-        -- Cross-server vehicle market (#36)
+        -- Cross-server vehicle market
         GlobalMarketSettings:addMultiOption(
             layout, "gmSettingsVehicleOnlineMode", "ui_gm_settings_vehicleOnline", "ui_gm_settings_vehicleOnline_desc",
             { g_i18n:getText("ui_gm_settings_vehicleNpc_off"), g_i18n:getText("ui_gm_settings_vehicleOnline_on") }, "onVehicleOnlineModeChanged"
         )
-        -- Livestock market (#15)
+        -- Livestock market
         GlobalMarketSettings:addMultiOption(
             layout, "gmSettingsAnimalNpcMode", "ui_gm_settings_animalNpc", "ui_gm_settings_animalNpc_desc",
             { g_i18n:getText("ui_gm_settings_vehicleNpc_off"), g_i18n:getText("ui_gm_settings_vehicleNpc_low"),
                 g_i18n:getText("ui_gm_settings_vehicleNpc_normal") }, "onAnimalNpcModeChanged"
         )
-        -- Cross-server animal market (#37)
+        -- Cross-server animal market
         GlobalMarketSettings:addMultiOption(
             layout, "gmSettingsAnimalOnlineMode", "ui_gm_settings_animalOnline", "ui_gm_settings_animalOnline_desc",
             { g_i18n:getText("ui_gm_settings_vehicleNpc_off"), g_i18n:getText("ui_gm_settings_vehicleOnline_on") }, "onAnimalOnlineModeChanged"

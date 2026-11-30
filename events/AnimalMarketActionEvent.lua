@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - AnimalMarketActionEvent.lua
--- Livestock market (#15): client-to-server requests (list, withdraw, buy, load onto trailer)
+-- Livestock market: client-to-server requests (list, withdraw, buy, load onto trailer)
 -- and server-to-client HUD notices (results, listed, sold, bought, returned, expired, loaded).
 -- Author: D-S-Agrarservice
 -- =========================================================================================
@@ -18,17 +18,17 @@ AnimalMarketActionEvent.ACTION_ADMIN_MAKE_NPC = 5
 AnimalMarketActionEvent.ACTION_ADMIN_ADVANCE = 6
 AnimalMarketActionEvent.ACTION_ADMIN_RETRY_RETURNS = 7
 AnimalMarketActionEvent.ACTION_ADMIN_SPAWN_NPC = 8
--- Great demand for meat animals (Stage 1b)
+-- Great demand for meat animals
 AnimalMarketActionEvent.ACTION_DEMAND_SELL = 9
 AnimalMarketActionEvent.ACTION_ADMIN_DEMAND_START = 10
 AnimalMarketActionEvent.ACTION_ADMIN_DEMAND_END = 11
--- Auctions (Stage 2): CREATE uses priceFactor = start, months = buy-now factor (0 = none), durationMonths = hours
+-- Auctions: CREATE uses priceFactor = start, months = buy-now factor (0 = none), durationMonths = hours
 AnimalMarketActionEvent.ACTION_AUCTION_CREATE = 12
 AnimalMarketActionEvent.ACTION_AUCTION_BID = 13
 AnimalMarketActionEvent.ACTION_AUCTION_BUY_NOW = 14
--- Admin test helper (Stage 2): an NPC places the minimum bid on targetId
+-- Admin test helper: an NPC places the minimum bid on targetId
 AnimalMarketActionEvent.ACTION_ADMIN_AUCTION_NPC_BID = 15
--- Online animal market (#37): buy a listing by its backend ID (remoteId)
+-- Online animal market: buy a listing by its backend ID (remoteId)
 AnimalMarketActionEvent.ACTION_BUY_ONLINE = 16
 
 ---Returns true for the admin test helper actions
@@ -58,8 +58,8 @@ end
 ---  deliveryMode: GlobalMarket.ANIMAL_DELIVERY (BUY)
 ---  months: months to advance (ADMIN_ADVANCE), buy-now factor (AUCTION_CREATE) or 1 = only auctions (ADMIN_SPAWN_NPC)
 ---  AUCTION_CREATE: priceFactor = start factor, durationMonths = duration in hours; AUCTION_BID: priceFactor = bid factor
----  isOnline: CREATE as online listing (#37), durationMonths then holds real-time hours
----  remoteId: backend ID of the online listing (BUY_ONLINE, #37)
+---  isOnline: CREATE as online listing, durationMonths then holds real-time hours
+---  remoteId: backend ID of the online listing (BUY_ONLINE)
 function AnimalMarketActionEvent.new(action, farmId, args)
     local self = AnimalMarketActionEvent.emptyNew()
     args = args or {}

@@ -1,8 +1,8 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketVehicleDialog.lua
--- Used vehicle market (#16): modal dialog to list an own vehicle with an asking price
+-- Used vehicle market: modal dialog to list an own vehicle with an asking price
 -- (percent of the dealer value) and a duration: locally in in-game months or, while the
--- online vehicle market is available (#36), across servers in real-time hours.
+-- online vehicle market is available, across servers in real-time hours.
 -- Author: D-S-Agrarservice
 -- =========================================================================================
 
@@ -91,7 +91,7 @@ function GlobalMarketVehicleDialog:onOpen()
         self.selectorPrice:setState(defaultIndex, false)
     end
 
-    -- Local / online (#36): the online entry only exists while the online vehicle market is available
+    -- Local / online: the online entry only exists while the online vehicle market is available
     local gm = g_currentMission ~= nil and g_currentMission.globalMarket or nil
     self.isOnlineAvailable = gm ~= nil and gm.getAreOnlineVehiclesAvailable ~= nil and gm:getAreOnlineVehiclesAvailable()
     if self.selectorMode ~= nil then
@@ -121,7 +121,7 @@ function GlobalMarketVehicleDialog:getSelectedDuration()
     return self.durationOptions[index] or self.durationOptions[1] or GlobalMarketVehicleDialog.DEFAULT_DURATION
 end
 
----Returns true if the online mode is selected (#36)
+---Returns true if the online mode is selected
 ---@return boolean
 function GlobalMarketVehicleDialog:getIsOnlineSelected()
     return self.isOnlineAvailable and self.selectorMode ~= nil

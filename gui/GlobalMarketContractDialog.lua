@@ -507,7 +507,7 @@ function GlobalMarketContractDialog:onClickFormat(state)
 
     local f = self.formatOptions[state]
     local selectedSilo = self.storageOptions[self.selectorStorage:getState()]
-    -- An OSV answer for a previous storage or format no longer applies (#53)
+    -- An OSV answer for a previous storage or format no longer applies
     if GlobalMarketOsvCapacity ~= nil then GlobalMarketOsvCapacity.cancelForDialog(self) end
     if f == nil or selectedSilo == nil then return end
 
@@ -537,13 +537,13 @@ function GlobalMarketContractDialog:onClickFormat(state)
     self:setAmountInputSilent("0")
     self:onAmountChanged()
 
-    -- OSV storages with dynamic capacity: free space comes from OSV (#53)
+    -- OSV storages with dynamic capacity: free space comes from OSV
     if osvMarketMaxPieces ~= nil and GlobalMarketOsvCapacity ~= nil then
         GlobalMarketOsvCapacity.requestForDialog(self, selectedSilo.storage, f, self.currentMaxPieces, osvMarketMaxPieces)
     end
 end
 
----Applies the OSV free space answer (called by GlobalMarketOsvCapacity, #53)
+---Applies the OSV free space answer (called by GlobalMarketOsvCapacity)
 ---@param maxPieces number
 ---@param hintKey string|nil l10n key appended to the info banner
 function GlobalMarketContractDialog:applyOsvMaxPieces(maxPieces, hintKey)

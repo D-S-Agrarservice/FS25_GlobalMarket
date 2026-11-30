@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - OsvCapacityEvent.lua
--- Client -> server: free space request for one buy format of an OSV object storage (#53).
+-- Client -> server: free space request for one buy format of an OSV object storage.
 -- Server -> client: OSV status and the number of additional objects that fit.
 -- The OSV capacity API only runs on the server; the token lets the dialog drop old answers.
 -- Author: D-S-Agrarservice

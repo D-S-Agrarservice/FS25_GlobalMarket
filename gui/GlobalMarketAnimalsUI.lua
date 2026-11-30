@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketAnimalsUI.lua
--- Livestock market view (#15) inside the marketplace sub-tab (vehicles/animals toggle):
+-- Livestock market view inside the marketplace sub-tab (vehicles/animals toggle):
 -- own listings, pickup box and barn/trailer animals (left), market listings grouped by
 -- animal type (right), sorting, filters, footer actions and the selection hint.
 -- Author: D-S-Agrarservice
@@ -219,7 +219,7 @@ local function getRowKey(row)
     return row.data.id
 end
 
----Returns the status text of an own listing (online listings wait for the backend, #37)
+---Returns the status text of an own listing (online listings wait for the backend)
 ---@param ui table
 ---@param listing table
 ---@return string text
@@ -256,7 +256,7 @@ local function addSourceSection(ui, sections, source, title, farmId)
                 local data = { source = source, clusterId = cluster.id, isEligible = isEligible, reason = reason,
                     value = GlobalMarketAnimalListings.getDealerValue(snapshotLike) or 0,
                     newPrice = GlobalMarketAnimalListings.getDealerNewPrice(snapshotLike) }
-                -- Great demand (Stage 1b): one animal is enough to qualify, the count is chosen in the dialog
+                -- Great demand: one animal is enough to qualify, the count is chosen in the dialog
                 local gm = g_currentMission.globalMarket
                 if isEligible and gm ~= nil and gm.animalDemand ~= nil then
                     data.demandOk, data.demandReason = gm:getAnimalDemandEligibility(source, farmId, cluster.id, 1)
@@ -296,7 +296,7 @@ function GlobalMarketUI:applyAnimalListsFilter(allowListFocus)
     local marketCount, groupCount = 0, 0
 
     if isAvailable then
-        -- Local listings, own online listings and foreign online listings (#37)
+        -- Local listings, own online listings and foreign online listings
         local allListings = {}
         for _, list in ipairs({ gm.animalListings or {}, gm.onlineAnimalListings or {} }) do
             for _, listing in ipairs(list) do

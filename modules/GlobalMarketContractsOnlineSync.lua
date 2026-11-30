@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketContractsOnlineSync.lua
--- Stage 2: Incoming contractData XML parser, settlement engine, snapshot merge & timers.
+-- Online contracts: incoming contractData XML parser, settlement engine, snapshot merge & timers.
 -- Author: D-S-Agrarservice
 -- =========================================================================================
 
@@ -28,12 +28,12 @@ end
 ---@param action string
 ---@param xmlFile table
 function GlobalMarket:onReadCustomSyncXml(action, xmlFile)
-    -- Cross-server vehicle market (#36): own parser in GlobalMarketVehicleOnlineSync.lua
+    -- Cross-server vehicle market: own parser in GlobalMarketVehicleOnlineSync.lua
     if action == "vehicleData" and xmlFile ~= nil and self.readVehicleSyncXml ~= nil then
         self:readVehicleSyncXml(xmlFile)
         return
     end
-    -- Cross-server animal market (#37): own parser in GlobalMarketAnimalOnlineSync.lua
+    -- Cross-server animal market: own parser in GlobalMarketAnimalOnlineSync.lua
     if action == "animalData" and xmlFile ~= nil and self.readAnimalSyncXml ~= nil then
         self:readAnimalSyncXml(xmlFile)
         return
@@ -48,7 +48,7 @@ function GlobalMarket:onReadCustomSyncXml(action, xmlFile)
         settlements = {},
         -- A file without board (e.g. the client's synthetic SERVER_SECRET_INVALID result) must not clear it
         hasBoard = (xmlFile:hasProperty("gmDataSync.contracts") or xmlFile:hasProperty("gmDataSync.directOffers")) == true,
-        -- Issued once by the backend (#42), applied on the server before anything else
+        -- Issued once by the backend, applied on the server before anything else
         serverIdentity = GlobalMarketServerIdentity.readXml(xmlFile)
     }
 
@@ -221,11 +221,11 @@ function GlobalMarket:applyOnlineContractSyncPacket(packet)
             accepted = true
         end
         if not accepted and not isOrphanedAction then
-            -- Tell the farm why (#42); resolved before the branches below drop the pending entry
+            -- Tell the farm why; resolved before the branches below drop the pending entry
             self:notifyOnlineContractRejected(res, self:getOnlineResultFarmId(res))
         end
         if isOrphanedAction then
-            -- Action of a deleted farm (#30): never bind/refund, cancel accepted creates
+            -- Action of a deleted farm: never bind/refund, cancel accepted creates
             self:handleOrphanedActionResult(res)
         elseif sub == "CREATE_CONTRACT" then
             local idx, c = GlobalMarketContracts.findOnlineEntry(self.contracts, res.actionId, res.remoteId)
@@ -365,7 +365,7 @@ function GlobalMarket:applyOnlineContractSyncPacket(packet)
             else
                 local st = s.type
                 local isDupCancel = ((st == "CONTRACT_EXPIRED_OPEN" or st == "OFFER_RETURNED") and self.settledCancelRemoteIds[s.remoteId])
-                -- Settlements for a deleted farm (#30) are acknowledged but never booked onto a reused farm ID
+                -- Settlements for a deleted farm are acknowledged but never booked onto a reused farm ID
                 local isOrphan = self.isOrphanedOnlineRemoteId ~= nil and self:isOrphanedOnlineRemoteId(s.remoteId)
                 if not isDupCancel and not isOrphan and not self:isUnbookedOnlineSettlement(s) then
                     if st == "CONTRACT_DELIVERY" then
@@ -648,7 +648,7 @@ function GlobalMarket:updateOnlineContractsTimers(dt)
     end
 end
 
----Developer console command for Stage 2 testing (`gmTestOnlineContracts <on|off|mock|secret|secretoff|reject>`)
+---Developer console command for testing the online contracts (`gmTestOnlineContracts <on|off|mock|secret|secretoff|reject>`)
 function GlobalMarket:consoleCommandTestOnlineContracts(cmdArg)
     if GlobalMarketSettings == nil or GlobalMarketSettings.current == nil or not GlobalMarketSettings.current.isDebugActive then
         return "GM Debug Mode is disabled."
@@ -668,7 +668,7 @@ function GlobalMarket:consoleCommandTestOnlineContracts(cmdArg)
         self:broadcastContractsState()
         return "Stage 2 Online Contracts debug capability override OFF."
     elseif arg == "secret" then
-        -- Simulates the backend issuing the savegame credential (#42); the value is never printed.
+        -- Simulates the backend issuing the savegame credential; the value is never printed.
         -- A real credential is kept: overwriting it would lock this savegame out of the online market.
         local known = self:getServerSecret()
         if known ~= "" and string.sub(known, 1, 4) ~= "mock" then

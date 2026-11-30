@@ -21,7 +21,6 @@ function InitOfflineMarketEvent.new(triggerGreatDemandFillType)
     return self
 end
 
--- Writes data to the network stream
 function InitOfflineMarketEvent:writeStream(streamId, connection)
     local hasTrigger = (self.triggerGreatDemandFillType ~= nil and self.triggerGreatDemandFillType ~= "")
     streamWriteBool(streamId, hasTrigger)
@@ -30,7 +29,6 @@ function InitOfflineMarketEvent:writeStream(streamId, connection)
     end
 end
 
--- Reads data from the network stream
 function InitOfflineMarketEvent:readStream(streamId, connection)
     local hasTrigger = streamReadBool(streamId)
     if hasTrigger then
@@ -41,7 +39,6 @@ function InitOfflineMarketEvent:readStream(streamId, connection)
     self:run(connection)
 end
 
--- Executes the event logic
 function InitOfflineMarketEvent:run(connection)
     -- If the server receives this ping, send the current market state back to the specific client
     if not connection:getIsServer() then

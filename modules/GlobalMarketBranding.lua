@@ -135,9 +135,9 @@ function GlobalMarket:readHeartbeatBranding(xmlFile)
 
     local contractsSup = xmlFile:getBool("globalMarketOnline#contractsSupported",
         xmlFile:getBool("globalMarketOnline.contractsSupported", false)) == true
-    -- Stage 3 cross-server vehicle market (#36, spec 3.6)
+    -- Cross-server vehicle market (spec 3.6)
     local vehiclesSup = xmlFile:getBool("globalMarketOnline#vehiclesSupported", false) == true
-    -- Stage 4 cross-server animal market (#37, spec 3.7)
+    -- Cross-server animal market and auctions (spec 3.7, 3.8)
     local animalsSup = xmlFile:getBool("globalMarketOnline#animalsSupported", false) == true
     local animalAuctionsSup = xmlFile:getBool("globalMarketOnline#animalAuctionsSupported", false) == true
 
@@ -162,7 +162,7 @@ function GlobalMarket:readHeartbeatBranding(xmlFile)
         self.brandingLogoReloadPending = true
     end
 
-    -- Market profiles for the in-game market switch (#38)
+    -- Market profiles for the in-game market switch
     if self.readHeartbeatMarketProfiles ~= nil then
         self:readHeartbeatMarketProfiles(xmlFile)
     end
@@ -612,7 +612,7 @@ function GlobalMarketBranding.updateMenuHeader(ui, gm)
     if gm.getMaintenanceHeader ~= nil then
         maintenanceTitle, maintenanceDesc = gm:getMaintenanceHeader()
     end
-    -- Map refused by the backend (#48): same header slot as maintenance
+    -- Map refused by the backend: same header slot as maintenance
     if maintenanceTitle == nil and gm.getUnsupportedContentHeader ~= nil then
         maintenanceTitle, maintenanceDesc = gm:getUnsupportedContentHeader()
     end

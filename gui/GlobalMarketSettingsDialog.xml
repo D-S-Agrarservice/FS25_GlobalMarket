@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <!-- ========================================================================================= -->
 <!-- FS25_GlobalMarket - GlobalMarketSettingsDialog.xml                                        -->
-<!-- Own GlobalMarket settings page (#40): option rows in sections, built at runtime from the  -->
+<!-- Own GlobalMarket settings page: option rows in sections, built at runtime from the        -->
 <!-- basegame settings profiles into settingsLayout.                                           -->
 <!-- Author: D-S-Agrarservice                                                                  -->
 <!-- ========================================================================================= -->

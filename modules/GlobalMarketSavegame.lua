@@ -343,7 +343,7 @@ function GlobalMarket:loadFromXMLFile()
     end
 end
 
--- Appends to the native engine save routine to ensure our data is written simultaneously.
+-- Wraps the native save routine: the GM data is written together with every real savegame
 FSBaseMission.saveSavegame = Utils.prependedFunction(FSBaseMission.saveSavegame, function()
     if g_currentMission.globalMarket ~= nil then
         g_currentMission.globalMarket:onBeforeSavegame()
@@ -370,7 +370,7 @@ function GlobalMarket:sendInitialClientState(connection, user, farm)
     if SyncVehicleMarketEvent ~= nil then
         connection:sendEvent(SyncVehicleMarketEvent.new(self.vehicleListings or {}))
     end
-    -- Announced maintenance (#41)
+    -- Announced maintenance
     if ServerNoticeEvent ~= nil and self.syncedServerNotice ~= nil then
         connection:sendEvent(ServerNoticeEvent.new(self.syncedServerNotice))
     end

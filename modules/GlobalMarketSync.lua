@@ -9,7 +9,6 @@ function GlobalMarket:initFileSystem()
         self.debugManager:info("Sync: Initializing FileSystem Paths & Directories...")
     end
 
-    -- Base path for mod settings
     local settingsPath = getUserProfileAppPath() .. "modSettings/" .. GlobalMarket.modName .. "/"
 
     -- File definitions (all consolidated inside modSettings/FS25_GlobalMarket/)
@@ -20,7 +19,6 @@ function GlobalMarket:initFileSystem()
     self.readFolder = settingsPath .. "read/"
     self.writeFolder = settingsPath .. "write/"
 
-    -- Physical directory creation
     createFolder(settingsPath)
     createFolder(self.readFolder)
     createFolder(self.writeFolder)
@@ -82,7 +80,6 @@ end
 function GlobalMarket:initStatusHudHooks()
     local display = g_currentMission.hud.gameInfoDisplay
 
-    -- Abort if the instance does not exist
     if display == nil then
         if self.debugManager ~= nil then
             self.debugManager:error("HUD Injection failed: gameInfoDisplay instance not found!")
@@ -96,24 +93,20 @@ function GlobalMarket:initStatusHudHooks()
     end
     display.hasGlobalMarketIcon = true
 
-    -- Local reference for the hook
     local syncModule = self
     -- Default color values (Gray)
     syncModule.iconColorR, syncModule.iconColorG, syncModule.iconColorB = 0.5, 0.5, 0.5
 
-    -- Hook into the draw method of GameInfoDisplay
     display.draw = Utils.appendedFunction(display.draw, function(self)
         -- Only render while mission and HUD status integration are active and visible
         if g_currentMission == nil or not self.hasGlobalMarketIcon or not self.getVisible or not self:getVisible() then
             return
         end
 
-        -- Initialize the GlobalMarket overlays if they do not exist yet
         if self.gmStatusBg == nil then
             -- Create background overlay using the vanilla white circle slice
             self.gmStatusBg = g_overlayManager:createOverlay("gui.whiteCircleFilled", 0, 0, 0, 0)
 
-            -- Create icon overlay from local mod file
             local iconPath = Utils.getFilename("images/menuIcon.dds", GlobalMarket.dir)
             self.gmStatusIcon = Overlay.new(iconPath, 0, 0, 0, 0)
         end
@@ -151,13 +144,11 @@ function GlobalMarket:initStatusHudHooks()
 
         self.gmStatusBg:setPosition(targetBgX, targetBgY)
 
-        -- Center the icon inside the background circle
         local targetIconX = targetBgX + (bgSizeX * 0.5) - (iconSizeX * 0.5)
         local targetIconY = targetBgY + (bgSizeY * 0.5) - (iconSizeY * 0.5)
 
         self.gmStatusIcon:setPosition(targetIconX, targetIconY)
 
-        -- Determine alpha for pulsing effect
         local alpha = 1.0
         if GlobalMarketSettings ~= nil and GlobalMarketSettings.current ~= nil and GlobalMarketSettings.current.isIconPulseActive then
             if syncModule.syncPulseTimer ~= nil and syncModule.syncPulseTimer > g_time then
@@ -166,7 +157,6 @@ function GlobalMarket:initStatusHudHooks()
             end
         end
 
-        -- Apply color state and alpha
         self.gmStatusIcon:setColor(syncModule.iconColorR, syncModule.iconColorG, syncModule.iconColorB, alpha)
 
         -- Live HUD icon visibility toggle from Mod Settings (defaults to true)
@@ -674,7 +664,6 @@ function GlobalMarket:receiveDataHostToken(whitelist)
 end
 
 function GlobalMarket:applySyncedMarketData(marketData)
-    -- Trigger UI pulse effect for 2000 milliseconds
     self.syncPulseTimer = g_time + 2000
     self.isOnline = true
 

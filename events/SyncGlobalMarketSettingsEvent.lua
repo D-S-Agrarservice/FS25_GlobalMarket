@@ -194,7 +194,6 @@ function SyncGlobalMarketSettingsEvent:run(connection)
         g_currentMission.globalMarket:onAnimalOnlineModeChanged(GlobalMarket.ANIMAL_ONLINE_ENABLED)
     end
 
-    -- Update Global Variables
     GlobalMarket.DELIVER_COST = GlobalMarketSettings.OPTIONS.DELIVERY_BASE[self.baseIndex]
     GlobalMarket.DELIVER_COST_PERLITER = GlobalMarketSettings.OPTIONS.DELIVERY_LITER[self.literIndex]
     if GlobalMarketSettings.OPTIONS.DEALER_MARKUP ~= nil then
@@ -233,7 +232,7 @@ function SyncGlobalMarketSettingsEvent:run(connection)
         g_currentMission.globalMarket:onOnlineContractsModeChanged(GlobalMarket.ONLINE_CONTRACTS_MODE)
     end
 
-    -- Contract board limits (#26): always apply values; server trims/replenishes the NPC board only on change
+    -- Contract board limits: always apply values; server trims/replenishes the NPC board only on change
     if contractLimitsChanged and GlobalMarketSettings.onContractLimitsUpdated ~= nil then
         GlobalMarketSettings:onContractLimitsUpdated()
     elseif GlobalMarketSettings.applyContractLimits ~= nil then

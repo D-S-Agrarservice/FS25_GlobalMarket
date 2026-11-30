@@ -1,11 +1,11 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketAnimalDialog.lua
--- Livestock market (#15): modal dialog with four modes.
+-- Livestock market: modal dialog with four modes.
 --   LIST:   list animals of an own group, as fixed price (count, price 80-200 %, scope local/online,
 --           1-3 months or 24-168 real-time hours online) or as auction (count, start price 50-150 %,
 --           6/12/24/48 hours, optional buy-now price)
 --   BUY:    buy a fixed-price listing with barn delivery (automatic or chosen barn, plus transport fee) or pickup;
---           online listings (#37) are bought through the backend and arrive with its confirmation
+--           online listings are bought through the backend and arrive with its confirmation
 --   DEMAND: sell animals of an own group to the active great demand (count, dealer value plus bonus)
 --   BID:    bid on an auction or raise the own bid; the last option is the buy-now price while available
 -- The dialog grows with the number of visible selectors. The server validates every request again;
@@ -827,7 +827,7 @@ function GlobalMarketAnimalDialog:onClickOk()
         end
     elseif args.listing ~= nil then
         local barn = self:getValue(2, false)
-        -- Online listings (#37) are bought by their backend ID
+        -- Online listings are bought by their backend ID
         local isOnline = args.listing.isOnline == true
         AnimalMarketActionEvent.dispatch(isOnline and AnimalMarketActionEvent.ACTION_BUY_ONLINE or AnimalMarketActionEvent.ACTION_BUY,
             args.farmId, {

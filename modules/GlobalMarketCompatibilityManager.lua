@@ -72,10 +72,8 @@ function GMCompatibilityManager:loadFromXML()
     -- Read root version parameter (Using getString bypasses schema validation)
     self.version = xmlFile:getString("compatibility#version", "1.0.0")
 
-    -- Clear existing list before parsing
     self.conflicts = {}
 
-    -- Iterate over all defined mods
     for _, modKey in xmlFile:iterator("compatibility.mod") do
         local modName = xmlFile:getString(modKey .. "#name")
 
@@ -100,7 +98,6 @@ end
 function GMCompatibilityManager:checkActiveMods()
     local hasActiveConflicts = false
 
-    -- Reset states to default before evaluation
     self.states.isSiloUiDisabled = false
     self.states.isEconomyHookDisabled = false
     self.states.fatalConflictMod = nil
@@ -193,7 +190,6 @@ function GMCompatibilityManager:applyMitigation(modName, action)
         end
         self.states.fatalConflictMod = modName
     end
-    -- Add more actions here as the mod grows
 end
 
 --- Kicks the player back to the main menu with a native UI dialog
@@ -201,7 +197,6 @@ function GMCompatibilityManager:triggerFatalStop()
     if self.states.fatalConflictMod ~= nil then
         local modName = self.states.fatalConflictMod
 
-        -- Fetch text from l10n and insert the mod name
         local fallbackText = "FATAL CONFLICT: Mod '%s' is incompatible. Game will be blocked to prevent corruption."
         local l10nText = g_i18n:hasText("ui_gm_warning_fatal_conflict") and g_i18n:getText("ui_gm_warning_fatal_conflict") or fallbackText
         local text = string.format(l10nText, modName)

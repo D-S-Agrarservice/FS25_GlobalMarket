@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketVehiclesUI.lua
--- Sub-tab controller for the used vehicle market (#16): own vehicles & listings (left),
+-- Sub-tab controller for the used vehicle market: own vehicles & listings (left),
 -- market listings grouped by store category type (right), footer actions and hints.
 -- Author: D-S-Agrarservice
 -- =========================================================================================
@@ -39,7 +39,7 @@ function GlobalMarketUI:initVehiclesSubTab()
             list:setDelegate(GlobalMarketVehiclesUI)
         end
     end
-    -- Livestock market view inside the same sub-tab (#15)
+    -- Livestock market view inside the same sub-tab
     if self.initAnimalsSubTab ~= nil then
         self:initAnimalsSubTab()
     end
@@ -70,7 +70,7 @@ function GlobalMarketUI:initVehiclesButtonInfos()
     end
 end
 
----Returns true while the marketplace sub-tab shows the animals instead of the vehicles (#15)
+---Returns true while the marketplace sub-tab shows the animals instead of the vehicles
 ---@return boolean
 local function getIsAnimalMode(ui)
     return ui.getIsAnimalMode ~= nil and ui:getIsAnimalMode()

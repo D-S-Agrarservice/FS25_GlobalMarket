@@ -28,17 +28,13 @@ end
 
 --- Serializes data to be sent over the network
 function SyncGlobalMarketCompatibilityEvent:writeStream(streamId, connection)
-    -- Write version string
     streamWriteString(streamId, self.version)
 
-    -- Count conflicts for the loop
     local count = 0
     for _ in pairs(self.conflicts) do count = count + 1 end
 
-    -- Write number of conflicts
     streamWriteInt32(streamId, count)
 
-    -- Write conflict data
     for modName, data in pairs(self.conflicts) do
         streamWriteString(streamId, modName)
         streamWriteString(streamId, data.action)
