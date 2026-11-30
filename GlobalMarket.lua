@@ -859,6 +859,11 @@ PlayerInputComponent.registerGlobalPlayerActionEvents = Utils.appendedFunction(P
 -- This hook is called when the player is actually in the game
 -- and the network synchronization is guaranteed to be finished.
 local function onStartMission(mission)
+    -- 0. Another market mod with its own economy is active: back to the main menu, nothing else starts
+    if GMCompatibilityManager ~= nil and GMCompatibilityManager.enforceExclusiveMods() then
+        return
+    end
+
     -- 1. Network events for Multiplayer Clients
     if g_client ~= nil and not g_currentMission:getIsServer() then
         if InitOfflineMarketEvent ~= nil then

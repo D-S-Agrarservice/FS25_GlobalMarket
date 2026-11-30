@@ -19,8 +19,7 @@ function GMCompatibilityManager.new(customMt)
     -- Internal states that other GM modules will read to adjust their behavior
     self.states = {
         isSiloUiDisabled = false,
-        isEconomyHookDisabled = false,
-        fatalConflictMod = nil -- Stores the name of the incompatible mod for the Strict-Mode kick
+        isEconomyHookDisabled = false
     }
 
     -- Set up directory paths (same logic as GlobalMarketSettings)
@@ -100,7 +99,6 @@ function GMCompatibilityManager:checkActiveMods()
 
     self.states.isSiloUiDisabled = false
     self.states.isEconomyHookDisabled = false
-    self.states.fatalConflictMod = nil
 
     -- Safety check for Giants ModManager table
     if g_modIsLoaded == nil then
@@ -186,35 +184,53 @@ function GMCompatibilityManager:applyMitigation(modName, action)
         self.states.isEconomyHookDisabled = true
     elseif action == "block_game" then
         if GlobalMarket.debugManager ~= nil then
-            GlobalMarket.debugManager:error("[Compatibility] FATAL CONFLICT: %s. Game will be blocked.", modName)
+            GlobalMarket.debugManager:error("[Compatibility] Conflicting mod %s is marked block_game. Expect errors while it is active.", modName)
         end
-        self.states.fatalConflictMod = modName
     end
 end
 
---- Kicks the player back to the main menu with a native UI dialog
-function GMCompatibilityManager:triggerFatalStop()
-    if self.states.fatalConflictMod ~= nil then
-        local modName = self.states.fatalConflictMod
+-- Market mods that bring their own market and change the game economy; GM never runs alongside them.
+-- missionKey also catches a renamed mod file, since the mod registers itself on g_currentMission.
+GMCompatibilityManager.EXCLUSIVE_MODS = {
+    { modName = "FS25_AgrarMarket", missionKey = "agrarMarket" }
+}
 
-        local fallbackText = "FATAL CONFLICT: Mod '%s' is incompatible. Game will be blocked to prevent corruption."
-        local l10nText = g_i18n:hasText("ui_gm_warning_fatal_conflict") and g_i18n:getText("ui_gm_warning_fatal_conflict") or fallbackText
-        local text = string.format(l10nText, modName)
-
-        -- Native Engine Dialog with callback to the main menu
-        if g_gui ~= nil then
-            g_gui:showDialog("MessageDialog", nil, nil, {
-                text = text,
-                title = g_i18n:getText("ui_warning") or "Warning",
-                dialogType = DialogElement.TYPE_WARNING,
-                buttonTexts = { g_i18n:getText("button_ok") or "OK" },
-                callback = function()
-                    -- This is the native engine command that handles the disconnect/leave (Kick to Menu)
-                    g_currentMission:onLeaveGame()
-                end
-            })
+---Returns the title of an active market mod that can't run alongside GM, or nil
+---@return string|nil title
+function GMCompatibilityManager.getExclusiveMod()
+    for _, entry in ipairs(GMCompatibilityManager.EXCLUSIVE_MODS) do
+        local isLoaded = g_modIsLoaded ~= nil and g_modIsLoaded[entry.modName] == true
+        local isRunning = g_currentMission ~= nil and g_currentMission[entry.missionKey] ~= nil
+        if isLoaded or isRunning then
+            local mod = (isLoaded and g_modManager ~= nil) and g_modManager:getModByName(entry.modName) or nil
+            if mod ~= nil and mod.title ~= nil and mod.title ~= "" then
+                return mod.title
+            end
+            return entry.modName
         end
     end
+    return nil
+end
+
+---Sends the player back to the main menu (without saving) if an exclusive market mod is active.
+---A dedicated server only logs the error; every joining player is sent back by their own check.
+---@return boolean stopped true if the dialog was shown
+function GMCompatibilityManager.enforceExclusiveMods()
+    local title = GMCompatibilityManager.getExclusiveMod()
+    if title == nil then
+        return false
+    end
+    if GlobalMarket.debugManager ~= nil then
+        GlobalMarket.debugManager:error("[Compatibility] '%s' is active. Global Market can't run alongside it.", title)
+    else
+        Logging.error("[FS25_GlobalMarket] '%s' is active. Global Market can't run alongside it.", title)
+    end
+    if g_dedicatedServer ~= nil or g_gui == nil then
+        return false
+    end
+    local text = string.format(g_i18n:getText("ui_gm_error_exclusiveMod"), title)
+    InfoDialog.show(text, OnInGameMenuMenu, nil, DialogElement.TYPE_WARNING)
+    return true
 end
 
 --- Installs dynamic firewalls to protect GM components from invasive mods
