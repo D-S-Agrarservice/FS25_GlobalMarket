@@ -321,7 +321,8 @@ function GlobalMarket:selectNextDataHostConnection()
     return pickBestCandidate(false)
 end
 
-function GlobalMarket:handleClientExeStatus(connection, isExeRunning, hasBackendConnection, marketName, isPrivateMarket, contractsSupported, vehiclesSupported, animalsSupported, animalAuctionsSupported)
+function GlobalMarket:handleClientExeStatus(connection, isExeRunning, hasBackendConnection, marketName, isPrivateMarket, contractsSupported,
+    vehiclesSupported, animalsSupported, animalAuctionsSupported)
     if not g_currentMission:getIsServer() or connection == nil then return end
 
     self.clientExeStates = self.clientExeStates or {}

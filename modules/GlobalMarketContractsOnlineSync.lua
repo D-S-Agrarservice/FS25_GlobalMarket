@@ -722,10 +722,14 @@ function GlobalMarket:consoleCommandTestOnlineContracts(cmdArg)
     self:applyOnlineContractSyncPacket({
         actionResults = results,
         contracts = {
-            { remoteId = "mock_foreign_c1", origin = "ONLINE", isNpc = false, issuerServerId = "", issuerFarmId = 2, issuerName = "Mock Partner [EU]", contractorServerId = "", contractorFarmId = 0, fillType = "WHEAT", totalLiters = 50000, deliveredLiters = 0, baseTrendFactor = 1.0, bonusPct = 14, remainingSeconds = 172800, status = "OPEN" }
+            { remoteId = "mock_foreign_c1", origin = "ONLINE", isNpc = false, issuerServerId = "", issuerFarmId = 2,
+                issuerName = "Mock Partner [EU]", contractorServerId = "", contractorFarmId = 0, fillType = "WHEAT", totalLiters = 50000,
+                deliveredLiters = 0, baseTrendFactor = 1.0, bonusPct = 14, remainingSeconds = 172800, status = "OPEN" }
         },
         directOffers = {
-            { remoteId = "mock_foreign_o1", origin = "ONLINE", isNpc = false, sellerServerId = "", sellerFarmId = 2, sellerName = "Mock Trader [EU]", fillType = "BARLEY", totalLiters = 30000, remainingLiters = 30000, priceDeltaPct = -6, allowPartial = true, remainingSeconds = 86400, wasBale = false, wasPallet = false, status = "OPEN" }
+            { remoteId = "mock_foreign_o1", origin = "ONLINE", isNpc = false, sellerServerId = "", sellerFarmId = 2, sellerName = "Mock Trader [EU]",
+                fillType = "BARLEY", totalLiters = 30000, remainingLiters = 30000, priceDeltaPct = -6, allowPartial = true, remainingSeconds = 86400,
+                wasBale = false, wasPallet = false, status = "OPEN" }
         }
     })
     return "Injected mock Stage 2 online contract, direct offer, and accepted pending creates."

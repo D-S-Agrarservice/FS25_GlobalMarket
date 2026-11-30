@@ -219,7 +219,8 @@ function GlobalMarketUI:onContractPrimaryAction(overrideSection, overrideIndex, 
                 local onlineDur = gm:formatContractDurationShort(self.i18n, c)
                 local fmt = self.i18n:hasText("ui_gm_confirm_acceptTextOnline")
                     and self.i18n:getText("ui_gm_confirm_acceptTextOnline")
-                    or "Accept online contract for %s %s?&#xA;Base Price: %s / 1,000 L  |  Completion Bonus: +%d%%  |  Deadline: %s&#xA;&#xA;Note: Failing to complete before the deadline forfeits the bonus and charges a 15%% penalty on missing volume."
+                    or "Accept online contract for %s %s?&#xA;Base Price: %s / 1,000 L  |  Completion Bonus: +%d%%  |  Deadline: %s&#xA;&#xA;Note: " ..
+                        "Failing to complete before the deadline forfeits the bonus and charges a 15%% penalty on missing volume."
                 msg = string.format(fmt, self.i18n:formatVolume(c.totalLiters or 0, 0), ftTitle,
                     self.i18n:formatMoney(c.basePricePer1000 or 500, 0, true, true), c.bonusPct or 0, onlineDur)
             else

@@ -371,10 +371,14 @@ function GlobalMarket:runSyncUpdateLogic(dt)
 
             if g_currentMission:getIsServer() then
                 -- SP / MP-Host / Dedicated Server running local EXE directly
-                self:handleClientExeStatus("LOCAL_HOST", self.isExeRunningLocal, self.hasBackendConnection, self.localExeMarketName, self.localExeIsPrivateMarket, self.localExeContractsSupported, self.localExeVehiclesSupported, self.localExeAnimalsSupported, self.localExeAnimalAuctionsSupported)
+                self:handleClientExeStatus("LOCAL_HOST", self.isExeRunningLocal, self.hasBackendConnection, self.localExeMarketName,
+                    self.localExeIsPrivateMarket, self.localExeContractsSupported, self.localExeVehiclesSupported, self.localExeAnimalsSupported,
+                    self.localExeAnimalAuctionsSupported)
             elseif ExeStatusEvent ~= nil and g_client ~= nil then
                 -- Remote MP-Client notifies the authoritative server
-                g_client:getServerConnection():sendEvent(ExeStatusEvent.new(self.isExeRunningLocal, self.hasBackendConnection, self.localExeMarketName, self.localExeIsPrivateMarket, self.localExeContractsSupported, self.localExeVehiclesSupported, self.localExeAnimalsSupported, self.localExeAnimalAuctionsSupported))
+                g_client:getServerConnection():sendEvent(ExeStatusEvent.new(self.isExeRunningLocal, self.hasBackendConnection,
+                    self.localExeMarketName, self.localExeIsPrivateMarket, self.localExeContractsSupported, self.localExeVehiclesSupported,
+                    self.localExeAnimalsSupported, self.localExeAnimalAuctionsSupported))
             end
         end
     end
