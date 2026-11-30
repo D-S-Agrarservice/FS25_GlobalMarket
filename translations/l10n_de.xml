@@ -319,6 +319,7 @@
         <e k="ui_gm_animals_reason_onlineUnavailable"              v="Der Online-Tiermarkt ist gerade nicht erreichbar." />
         <e k="ui_gm_animals_reason_onlineRejected"                 v="Der Online-Markt hat die Anfrage abgelehnt." />
         <e k="ui_gm_animals_reason_onlineTooMany"                  v="Online-Angebote haben höchstens %d Tiere." />
+        <e k="ui_gm_animals_reason_onlineBidLimit"                 v="Dein Hof hat bereits %d offene Online-Gebote." />
         <e k="ui_gm_animals_notice_onlineSubmitted"                v="%s werden online eingestellt." />
         <e k="ui_gm_animals_notice_onlineBuySubmitted"             v="Kaufanfrage für %s (%s) gesendet. Die Tiere kommen, sobald der Online-Markt den Kauf bestätigt." />
         <e k="ui_gm_animals_notice_onlineBidSubmitted"             v="Gebot auf %s (%s) gesendet. Der Betrag wird gehalten, sobald der Online-Markt das Gebot annimmt." />

@@ -319,6 +319,7 @@
         <e k="ui_gm_animals_reason_onlineUnavailable"              v="El mercado de animales online no está disponible ahora mismo." />
         <e k="ui_gm_animals_reason_onlineRejected"                 v="El mercado online rechazó la solicitud." />
         <e k="ui_gm_animals_reason_onlineTooMany"                  v="Las ofertas online tienen como máximo %d animales." />
+        <e k="ui_gm_animals_reason_onlineBidLimit"                 v="Tu granja ya tiene %d pujas en línea abiertas." />
         <e k="ui_gm_animals_notice_onlineSubmitted"                v="%s se están publicando online." />
         <e k="ui_gm_animals_notice_onlineBuySubmitted"             v="Solicitud de compra de %s (%s) enviada. Los animales llegan cuando el mercado online confirme la compra." />
         <e k="ui_gm_animals_notice_onlineBidSubmitted"             v="Puja por %s (%s) enviada. El importe se retiene cuando el mercado online acepta la puja." />

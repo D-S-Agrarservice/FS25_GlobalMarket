@@ -207,6 +207,8 @@ function GlobalMarket.getAnimalMarketReasonText(code)
         return string.format(text, cfg.MAX_PER_FARM)
     elseif code == "onlineTooMany" and GlobalMarket.ANIMAL_ONLINE ~= nil then
         return string.format(text, GlobalMarket.ANIMAL_ONLINE.MAX_ANIMALS)
+    elseif code == "onlineBidLimit" and GlobalMarketAnimalOnline ~= nil then
+        return string.format(text, GlobalMarketAnimalOnline.MAX_BIDS_PER_FARM)
     elseif code == "startOutOfRange" and GlobalMarketAuction ~= nil then
         local acfg = GlobalMarketAuction.CONFIG
         return string.format(text, math.floor(acfg.START_FACTOR_MIN * 100 + 0.5), math.floor(acfg.START_FACTOR_MAX * 100 + 0.5))

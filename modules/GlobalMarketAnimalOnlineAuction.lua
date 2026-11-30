@@ -19,6 +19,8 @@ GlobalMarketAnimalOnline.BID_STATE = {
 -- A bid without answer releases its reservation after this time (the record stays for its settlement)
 GlobalMarketAnimalOnline.BID_TIMEOUT_MS = 300000
 GlobalMarketAnimalOnline.MAX_BIDS = 64
+-- Active bids per farm the online market accepts
+GlobalMarketAnimalOnline.MAX_BIDS_PER_FARM = 20
 
 local EPSILON = 0.0001
 
@@ -55,6 +57,21 @@ local function countBids(gm)
     local count = 0
     for _ in pairs(gm.animalBids or {}) do
         count = count + 1
+    end
+    return count
+end
+
+---Counts a farm's bid records on other auctions (a raise replaces the farm's bid on the same auction)
+---@param gm table
+---@param farmId number
+---@param remoteId string
+---@return number
+local function countFarmBids(gm, farmId, remoteId)
+    local count = 0
+    for _, bid in pairs(gm.animalBids or {}) do
+        if bid.farmId == farmId and bid.remoteId ~= remoteId then
+            count = count + 1
+        end
     end
     return count
 end
@@ -126,6 +143,9 @@ function GlobalMarket:placeOnlineAnimalBid(remoteId, farmId, factor, isBuyNow)
     end
     if countBids(self) >= GlobalMarketAnimalOnline.MAX_BIDS then
         return nil, "online_LIMIT_REACHED"
+    end
+    if not isBuyNow and countFarmBids(self, farmId, remoteId) >= GlobalMarketAnimalOnline.MAX_BIDS_PER_FARM then
+        return nil, "onlineBidLimit"
     end
     local amount = GlobalMarketAuction.getAmount(factor, baseValue)
     if g_currentMission:getMoney(farmId) - self:getReservedOnlineAnimalMoney(farmId) < amount then

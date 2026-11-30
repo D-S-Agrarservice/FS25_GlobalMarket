@@ -319,6 +319,7 @@
         <e k="ui_gm_animals_reason_onlineUnavailable"              v="The online animal market is currently unavailable." />
         <e k="ui_gm_animals_reason_onlineRejected"                 v="The online market declined the request." />
         <e k="ui_gm_animals_reason_onlineTooMany"                  v="Online listings hold at most %d animals." />
+        <e k="ui_gm_animals_reason_onlineBidLimit"                 v="Your farm already has %d open online bids." />
         <e k="ui_gm_animals_notice_onlineSubmitted"                v="%s are being listed online." />
         <e k="ui_gm_animals_notice_onlineBuySubmitted"             v="Purchase request for %s (%s) sent. The animals arrive once the online market confirms the purchase." />
         <e k="ui_gm_animals_notice_onlineBidSubmitted"             v="Bid on %s (%s) sent. The amount is held once the online market accepts the bid." />
