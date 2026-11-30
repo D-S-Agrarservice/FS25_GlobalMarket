@@ -17,7 +17,12 @@ GlobalMarket.ANIMAL_MARKET = {
 }
 
 GlobalMarket.ANIMAL_LISTING_STATUS = {
-    OPEN = "OPEN"
+    OPEN = "OPEN",
+    -- Online listings (#37): waiting for the backend after CREATE_LISTING / CANCEL_LISTING,
+    -- foreign listings while an own purchase request waits for its answer
+    PENDING_CREATE = "PENDING_CREATE",
+    PENDING_CANCEL = "PENDING_CANCEL",
+    BUYING = "BUYING"
 }
 
 -- Why an entry sits in a farm's pickup box
@@ -49,7 +54,9 @@ GlobalMarket.ANIMAL_NOTICE = {
     DEMAND_SOLD = 13,
     OUTBID = 14,         -- Auctions (Stage 2)
     AUCTION_WON = 15,
-    AUCTION_NO_BID = 16
+    AUCTION_NO_BID = 16,
+    ONLINE_SUBMITTED = 17,      -- Own animals were handed to the online market (#37)
+    ONLINE_BUY_SUBMITTED = 18   -- Purchase request for an online listing sent (#37)
 }
 
 -- =========================================================================
@@ -63,6 +70,10 @@ function GlobalMarket:initAnimalMarket()
     self.nextAnimalListingId = 1
     self.nextAnimalPickupId = 1
     self.animalDemand = nil
+    -- Online animal market (#37): foreign listings and purchase requests
+    self.onlineAnimalListings = {}
+    self.pendingAnimalBuys = {}
+    self.animalBuyLog = {}
     if GlobalMarket.resetAnimalDemandCaches ~= nil then
         GlobalMarket.resetAnimalDemandCaches()
     end
@@ -149,9 +160,10 @@ end
 ---@param priceFactor number Asking price relative to the dealer value
 ---@param durationMonths number
 ---@param auctionOptions table|nil { startFactor, buyNowFactor, durationHours } lists as auction (Stage 2)
+---@param onlineHours number|nil Online listing (#37): real-time duration in hours, nil = local listing
 ---@return table|nil listing
 ---@return string|nil reason Error code if the listing was rejected
-function GlobalMarket:createAnimalListing(source, clusterId, numAnimals, farmId, priceFactor, durationMonths, auctionOptions)
+function GlobalMarket:createAnimalListing(source, clusterId, numAnimals, farmId, priceFactor, durationMonths, auctionOptions, onlineHours)
     if g_currentMission == nil or not g_currentMission:getIsServer() then
         return nil, "notServer"
     end
@@ -163,6 +175,10 @@ function GlobalMarket:createAnimalListing(source, clusterId, numAnimals, farmId,
     end
     local auction = nil
     if auctionOptions ~= nil then
+        -- Online auctions are not part of spec 3.7
+        if onlineHours ~= nil then
+            return nil, "invalid"
+        end
         local isValid, auctionReason = GlobalMarketAuction.validateOptions(auctionOptions.startFactor,
             auctionOptions.buyNowFactor, auctionOptions.durationHours)
         if not isValid then
@@ -178,9 +194,18 @@ function GlobalMarket:createAnimalListing(source, clusterId, numAnimals, farmId,
         if priceFactor == nil or priceFactor < cfg.PRICE_FACTOR_MIN - 0.0001 or priceFactor > cfg.PRICE_FACTOR_MAX + 0.0001 then
             return nil, "priceOutOfRange"
         end
-        durationMonths = math.floor(tonumber(durationMonths) or 0)
-        if durationMonths < cfg.DURATION_MIN or durationMonths > cfg.DURATION_MAX then
-            return nil, "durationOutOfRange"
+        if onlineHours ~= nil then
+            -- Online listings run on real-time hours (remainingSeconds) and are never auctions
+            local onlineBlock = self:getOnlineAnimalListingBlock(numAnimals, onlineHours)
+            if onlineBlock ~= nil then
+                return nil, onlineBlock
+            end
+            durationMonths = 0
+        else
+            durationMonths = math.floor(tonumber(durationMonths) or 0)
+            if durationMonths < cfg.DURATION_MIN or durationMonths > cfg.DURATION_MAX then
+                return nil, "durationOutOfRange"
+            end
         end
     end
     self.animalListings = self.animalListings or {}
@@ -212,15 +237,25 @@ function GlobalMarket:createAnimalListing(source, clusterId, numAnimals, farmId,
         auction = auction,
         snapshot = snapshot
     }
+    -- Online (#37): the listing only exists once the request reached the Data-Host's client
+    if onlineHours ~= nil and not self:submitOnlineAnimalListing(listing, onlineHours) then
+        self:restoreAnimalsToSource(source, snapshot, farmId)
+        return nil, "onlineUnavailable"
+    end
     table.insert(self.animalListings, listing)
 
-    local price = GlobalMarketAnimalListings.getListingPrice(listing) or 0
-    notify(self, GlobalMarket.ANIMAL_NOTICE.LISTED, farmId, 0, snapshot, price)
-    notify(self, GlobalMarket.ANIMAL_NOTICE.NEW_LISTING, 0, farmId, snapshot, price)
+    if listing.isOnline then
+        notify(self, GlobalMarket.ANIMAL_NOTICE.ONLINE_SUBMITTED, farmId, 0, snapshot, 0)
+    else
+        local price = GlobalMarketAnimalListings.getListingPrice(listing) or 0
+        notify(self, GlobalMarket.ANIMAL_NOTICE.LISTED, farmId, 0, snapshot, price)
+        notify(self, GlobalMarket.ANIMAL_NOTICE.NEW_LISTING, 0, farmId, snapshot, price)
+    end
     broadcastState(self)
     if self.debugManager ~= nil then
-        self.debugManager:info("AnimalMarket: Listing #%d created by farm %d (%s x%d, %.0f%% of dealer value, %d months).",
-            id, farmId, snapshot.subTypeName, GlobalMarketAnimalListings.getNumAnimals(snapshot), priceFactor * 100, durationMonths)
+        self.debugManager:info("AnimalMarket: Listing #%d created by farm %d (%s x%d, %.0f%% of dealer value, %s).",
+            id, farmId, snapshot.subTypeName, GlobalMarketAnimalListings.getNumAnimals(snapshot), priceFactor * 100,
+            listing.isOnline and string.format("online %d h", onlineHours) or string.format("%d months", durationMonths))
     end
     return listing, nil
 end
@@ -255,6 +290,28 @@ function GlobalMarket:deliverAnimalsToFarmBarns(snapshot, farmId)
         moved = moved + step
     end
     return moved
+end
+
+---Puts animals back where they were taken from (listing not created); what does not fit there goes
+---into the farm's barns, the rest into its pickup box
+---@param source table Barn or livestock trailer
+---@param snapshot table
+---@param farmId number
+function GlobalMarket:restoreAnimalsToSource(source, snapshot, farmId)
+    -- Bounded loop: single-animal clusters move one animal per call
+    for _ = 1, 65535 do
+        if GlobalMarketAnimalListings.getNumAnimals(snapshot) <= 0 then
+            break
+        end
+        local free = GlobalMarketAnimalListings.getFreeSlots(source, snapshot, farmId)
+        if free <= 0 or GlobalMarketAnimalListings.placeIntoTarget(source, snapshot, free) <= 0 then
+            break
+        end
+    end
+    self:deliverAnimalsToFarmBarns(snapshot, farmId)
+    if GlobalMarketAnimalListings.getNumAnimals(snapshot) > 0 then
+        self:addAnimalPickup(farmId, snapshot, GlobalMarket.ANIMAL_PICKUP_REASON.RETURN)
+    end
 end
 
 ---Adds a snapshot to the pickup box of a farm
@@ -325,6 +382,10 @@ function GlobalMarket:cancelAnimalListing(listingId, farmId)
     if listing.sellerFarmId ~= farmId then
         return false, "notOwner"
     end
+    -- Online listings return only after the backend confirmed the cancellation (#37)
+    if listing.isOnline then
+        return self:requestCancelOnlineAnimalListing(listing)
+    end
     -- Auctions can only be withdrawn while nobody has bid
     local blockReason = GlobalMarket.getAnimalAuctionCancelBlock ~= nil and GlobalMarket.getAnimalAuctionCancelBlock(listing) or nil
     if blockReason ~= nil then
@@ -368,8 +429,8 @@ function GlobalMarket:updateAnimalMarketHourly(customMonthDelta)
 
     local expired = {}
     for _, listing in ipairs(self.animalListings or {}) do
-        -- Auctions count down in hours (updateAnimalAuctionsHourly)
-        if listing.saleMode ~= GlobalMarket.ANIMAL_SALE_MODE.AUCTION then
+        -- Auctions count down in hours (updateAnimalAuctionsHourly), online listings in real time (#37)
+        if listing.saleMode ~= GlobalMarket.ANIMAL_SALE_MODE.AUCTION and not listing.isOnline then
             listing.monthsRemaining = (listing.monthsRemaining or 0) - monthDelta
             if listing.monthsRemaining <= 0 then
                 table.insert(expired, listing)
@@ -398,9 +459,16 @@ end
 function GlobalMarket:cleanupAnimalMarketForDeletedFarm(farmId)
     -- Auctions first: refund bidders of the deleted seller, drop bids of a deleted bidder
     local changed = (self.cleanupAnimalAuctionsForDeletedFarm ~= nil) and self:cleanupAnimalAuctionsForDeletedFarm(farmId) or false
+    if self.cleanupAnimalBuysForDeletedFarm ~= nil and self:cleanupAnimalBuysForDeletedFarm(farmId) then
+        changed = true
+    end
     local listings = self.animalListings or {}
     for i = #listings, 1, -1 do
         if not listings[i].isNpc and listings[i].sellerFarmId == farmId then
+            -- Online listings are withdrawn at the backend as well (#37)
+            if listings[i].isOnline then
+                self:withdrawOnlineAnimalListingForDeletedFarm(listings[i])
+            end
             table.remove(listings, i)
             changed = true
         end
@@ -442,6 +510,9 @@ function GlobalMarket:saveAnimalMarketToXml(xmlFile)
         xmlFile:setString(key .. "#saleMode", listing.saleMode or "FIXED")
         xmlFile:setFloat(key .. "#priceFactor", listing.priceFactor or 1)
         xmlFile:setFloat(key .. "#monthsRemaining", listing.monthsRemaining or 0)
+        if listing.isOnline then
+            GlobalMarketAnimalOnline.saveListingOnlineFields(xmlFile, key, listing)
+        end
         if listing.auction ~= nil then
             GlobalMarketAuction.saveToXml(xmlFile, key .. ".auction", listing.auction)
             if GlobalMarketAnimalAuctionNpc ~= nil then
@@ -459,6 +530,9 @@ function GlobalMarket:saveAnimalMarketToXml(xmlFile)
     end
     if self.saveAnimalDemandToXml ~= nil then
         self:saveAnimalDemandToXml(xmlFile, rootKey)
+    end
+    if self.saveAnimalBuysToXml ~= nil then
+        self:saveAnimalBuysToXml(xmlFile, rootKey)
     end
 end
 
@@ -486,7 +560,7 @@ function GlobalMarket:loadAnimalMarketFromXml(xmlFile)
                     GlobalMarketAnimalAuctionNpc.loadFromXml(xmlFile, key .. ".auction", auction)
                 end
             end
-            table.insert(self.animalListings, {
+            local listing = {
                 id = id,
                 uid = xmlFile:getString(key .. "#uid", ""),
                 status = xmlFile:getString(key .. "#status", GlobalMarket.ANIMAL_LISTING_STATUS.OPEN),
@@ -498,7 +572,9 @@ function GlobalMarket:loadAnimalMarketFromXml(xmlFile)
                 monthsRemaining = xmlFile:getFloat(key .. "#monthsRemaining", 0),
                 auction = auction,
                 snapshot = snapshot
-            })
+            }
+            GlobalMarketAnimalOnline.loadListingOnlineFields(xmlFile, key, listing)
+            table.insert(self.animalListings, listing)
             maxListingId = math.max(maxListingId, id)
         end
     end)
@@ -519,6 +595,9 @@ function GlobalMarket:loadAnimalMarketFromXml(xmlFile)
     self.nextAnimalPickupId = math.max(xmlFile:getInt(rootKey .. "#nextPickupId", 1), maxPickupId + 1)
     if self.loadAnimalDemandFromXml ~= nil then
         self:loadAnimalDemandFromXml(xmlFile, rootKey)
+    end
+    if self.loadAnimalBuysFromXml ~= nil then
+        self:loadAnimalBuysFromXml(xmlFile, rootKey)
     end
     if self.debugManager ~= nil then
         self.debugManager:info("AnimalMarket: Loaded %d listing(s) and %d pickup box entr(ies).",
@@ -583,9 +662,13 @@ function GlobalMarket:getAnimalMarketConsoleLines()
     for _, listing in ipairs(self.animalListings or {}) do
         local info = GlobalMarketAnimalListings.getInfo(listing.snapshot)
         local price = GlobalMarketAnimalListings.getListingPrice(listing)
-        table.insert(lines, string.format("  #%d %s x%d | %d months | seller farm %d%s | %.0f%% = %s | %.2f months left",
+        local timeLeft = string.format("%.2f months left", listing.monthsRemaining or 0)
+        if listing.isOnline then
+            timeLeft = string.format("online %s %s, %d s left", listing.status, tostring(listing.remoteId or "-"), listing.remainingSeconds or 0)
+        end
+        table.insert(lines, string.format("  #%d %s x%d | %d months | seller farm %d%s | %.0f%% = %s | %s",
             listing.id, info.title, info.numAnimals, info.age, listing.sellerFarmId, listing.isNpc and " (NPC)" or "",
-            (listing.priceFactor or 1) * 100, price ~= nil and string.format("%d", price) or "n/a", listing.monthsRemaining or 0)
+            (listing.priceFactor or 1) * 100, price ~= nil and string.format("%d", price) or "n/a", timeLeft)
             .. (GlobalMarket.getAnimalAuctionConsoleSuffix ~= nil and GlobalMarket.getAnimalAuctionConsoleSuffix(listing) or ""))
     end
     table.insert(lines, string.format("Pickup box (%d):", #(self.animalPickups or {})))

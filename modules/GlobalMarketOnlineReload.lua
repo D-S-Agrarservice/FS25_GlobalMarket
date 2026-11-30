@@ -132,6 +132,25 @@ function GlobalMarket:withdrawUnbookedVehicleListings(ownByRemote)
     end
 end
 
+---Withdraws own animal listings whose animals are not in escrow here (#37)
+---@param ownByRemote table remoteId -> snapshot entry of this savegame
+function GlobalMarket:withdrawUnbookedAnimalListings(ownByRemote)
+    local known = {}
+    for _, listing in ipairs(self.animalListings or {}) do
+        if listing.isOnline then
+            known[listing.remoteId or ""] = true
+            known[listing.createActionId or ""] = true
+        end
+    end
+    for remoteId, entry in pairs(ownByRemote) do
+        local isKnown = known[remoteId] or (entry.createActionId ~= "" and known[entry.createActionId])
+        if not isKnown and entry.status == "OPEN" and isWithdrawDue(self, remoteId)
+            and self:dispatchAnimalAction({ subAction = "CANCEL_LISTING", farmId = entry.sellerFarmId, remoteId = remoteId }) then
+            markWithdrawn(self, remoteId)
+        end
+    end
+end
+
 -- =========================================================================
 -- ESCROW WITHOUT LISTING
 -- =========================================================================

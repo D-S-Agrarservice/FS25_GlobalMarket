@@ -28,6 +28,8 @@ AnimalMarketActionEvent.ACTION_AUCTION_BID = 13
 AnimalMarketActionEvent.ACTION_AUCTION_BUY_NOW = 14
 -- Admin test helper (Stage 2): an NPC places the minimum bid on targetId
 AnimalMarketActionEvent.ACTION_ADMIN_AUCTION_NPC_BID = 15
+-- Online animal market (#37): buy a listing by its backend ID (remoteId)
+AnimalMarketActionEvent.ACTION_BUY_ONLINE = 16
 
 ---Returns true for the admin test helper actions
 ---@param action number
@@ -56,6 +58,8 @@ end
 ---  deliveryMode: GlobalMarket.ANIMAL_DELIVERY (BUY)
 ---  months: months to advance (ADMIN_ADVANCE), buy-now factor (AUCTION_CREATE) or 1 = only auctions (ADMIN_SPAWN_NPC)
 ---  AUCTION_CREATE: priceFactor = start factor, durationMonths = duration in hours; AUCTION_BID: priceFactor = bid factor
+---  isOnline: CREATE as online listing (#37), durationMonths then holds real-time hours
+---  remoteId: backend ID of the online listing (BUY_ONLINE, #37)
 function AnimalMarketActionEvent.new(action, farmId, args)
     local self = AnimalMarketActionEvent.emptyNew()
     args = args or {}
@@ -70,6 +74,8 @@ function AnimalMarketActionEvent.new(action, farmId, args)
     self.durationMonths = args.durationMonths or 1
     self.deliveryMode = args.deliveryMode or 0
     self.months = args.months or 0
+    self.isOnline = args.isOnline == true
+    self.remoteId = args.remoteId or ""
     return self
 end
 
@@ -115,6 +121,8 @@ function AnimalMarketActionEvent:writeStream(streamId, connection)
     streamWriteUInt8(streamId, math.max(0, math.min(math.floor(self.durationMonths), 255)))
     streamWriteUInt8(streamId, math.max(0, math.min(math.floor(self.deliveryMode), 255)))
     streamWriteFloat32(streamId, self.months)
+    streamWriteBool(streamId, self.isOnline == true)
+    streamWriteString(streamId, self.remoteId or "")
 end
 
 function AnimalMarketActionEvent:readStream(streamId, connection)
@@ -142,6 +150,8 @@ function AnimalMarketActionEvent:readStream(streamId, connection)
         self.durationMonths = streamReadUInt8(streamId)
         self.deliveryMode = streamReadUInt8(streamId)
         self.months = streamReadFloat32(streamId)
+        self.isOnline = streamReadBool(streamId)
+        self.remoteId = streamReadString(streamId)
     end
     self:run(connection)
 end
@@ -218,8 +228,17 @@ function AnimalMarketActionEvent.executeOnServer(gm, action, farmId, args, conne
     elseif action == AnimalMarketActionEvent.ACTION_CREATE then
         local listing
         listing, reason = gm:createAnimalListing(args.object, args.clusterId, args.numAnimals, farmId,
-            args.priceFactor, args.durationMonths)
+            args.priceFactor, args.durationMonths, nil, args.isOnline and args.durationMonths or nil)
         ok = listing ~= nil
+    elseif action == AnimalMarketActionEvent.ACTION_BUY_ONLINE then
+        local targetBarn = GlobalMarketAnimalListings.getIsBarn(args.object) and args.object or nil
+        local purchase
+        purchase, reason = gm:buyOnlineAnimalListing(args.remoteId, farmId, args.deliveryMode, targetBarn)
+        ok = purchase ~= nil
+        if ok then
+            gm:notifyAnimalMarketRequester(connection, N.ONLINE_BUY_SUBMITTED, "", purchase.listing.snapshot.subTypeName,
+                purchase.numAnimals, purchase.price + purchase.fee)
+        end
     elseif action == AnimalMarketActionEvent.ACTION_CANCEL then
         ok, reason = gm:cancelAnimalListing(args.targetId, farmId)
     elseif action == AnimalMarketActionEvent.ACTION_BUY then
@@ -295,6 +314,8 @@ function AnimalMarketActionEvent:run(connection)
         priceFactor = self.priceFactor,
         durationMonths = self.durationMonths,
         deliveryMode = self.deliveryMode,
-        months = self.months
+        months = self.months,
+        isOnline = self.isOnline,
+        remoteId = self.remoteId
     }, connection)
 end

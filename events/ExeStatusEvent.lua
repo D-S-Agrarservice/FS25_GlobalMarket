@@ -13,7 +13,7 @@ function ExeStatusEvent.emptyNew()
     return Event.new(ExeStatusEvent_mt)
 end
 
-function ExeStatusEvent.new(isExeRunning, hasBackendConnection, marketName, isPrivateMarket, contractsSupported, vehiclesSupported)
+function ExeStatusEvent.new(isExeRunning, hasBackendConnection, marketName, isPrivateMarket, contractsSupported, vehiclesSupported, animalsSupported)
     local self = ExeStatusEvent.emptyNew()
     self.isExeRunning = isExeRunning == true
     self.hasBackendConnection = hasBackendConnection == true
@@ -21,6 +21,7 @@ function ExeStatusEvent.new(isExeRunning, hasBackendConnection, marketName, isPr
     self.isPrivateMarket = isPrivateMarket == true
     self.contractsSupported = contractsSupported == true
     self.vehiclesSupported = vehiclesSupported == true
+    self.animalsSupported = animalsSupported == true
     return self
 end
 
@@ -31,6 +32,7 @@ function ExeStatusEvent:writeStream(streamId, connection)
     streamWriteBool(streamId, self.isPrivateMarket == true)
     streamWriteBool(streamId, self.contractsSupported == true)
     streamWriteBool(streamId, self.vehiclesSupported == true)
+    streamWriteBool(streamId, self.animalsSupported == true)
 end
 
 function ExeStatusEvent:readStream(streamId, connection)
@@ -41,6 +43,7 @@ function ExeStatusEvent:readStream(streamId, connection)
     self.isPrivateMarket = streamReadBool(streamId)
     self.contractsSupported = streamReadBool(streamId)
     self.vehiclesSupported = streamReadBool(streamId)
+    self.animalsSupported = streamReadBool(streamId)
     self:run(connection)
 end
 
@@ -55,7 +58,8 @@ function ExeStatusEvent:run(connection)
             self.marketName,
             self.isPrivateMarket,
             self.contractsSupported,
-            self.vehiclesSupported
+            self.vehiclesSupported,
+            self.animalsSupported
         )
     end
 end

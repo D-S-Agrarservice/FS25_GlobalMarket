@@ -17,7 +17,7 @@ function SyncGlobalMarketSettingsEvent.new(
     isIconPulse, showStatusIcon, dealerMarkupIndex, capacityIndex, storageDecayIndex,
     greatDemandModeIndex, npcActivityModeIndex, onlineContractsModeIndex,
     maxFarmContractsIndex, npcContractsTargetIndex, npcOffersTargetIndex, vehicleNpcModeIndex,
-    animalNpcModeIndex, vehicleOnlineModeIndex
+    animalNpcModeIndex, vehicleOnlineModeIndex, animalOnlineModeIndex
 )
     local self = SyncGlobalMarketSettingsEvent.emptyNew()
     self.baseIndex = baseIndex
@@ -41,6 +41,7 @@ function SyncGlobalMarketSettingsEvent.new(
     self.vehicleNpcModeIndex = vehicleNpcModeIndex or 3
     self.animalNpcModeIndex = animalNpcModeIndex or 3
     self.vehicleOnlineModeIndex = vehicleOnlineModeIndex or 2
+    self.animalOnlineModeIndex = animalOnlineModeIndex or 2
     return self
 end
 
@@ -66,6 +67,7 @@ function SyncGlobalMarketSettingsEvent:writeStream(streamId, connection)
     streamWriteInt8(streamId, self.vehicleNpcModeIndex or 3)
     streamWriteInt8(streamId, self.animalNpcModeIndex or 3)
     streamWriteInt8(streamId, self.vehicleOnlineModeIndex or 2)
+    streamWriteInt8(streamId, self.animalOnlineModeIndex or 2)
 end
 
 function SyncGlobalMarketSettingsEvent:readStream(streamId, connection)
@@ -90,6 +92,7 @@ function SyncGlobalMarketSettingsEvent:readStream(streamId, connection)
     self.vehicleNpcModeIndex = streamReadInt8(streamId)
     self.animalNpcModeIndex = streamReadInt8(streamId)
     self.vehicleOnlineModeIndex = streamReadInt8(streamId)
+    self.animalOnlineModeIndex = streamReadInt8(streamId)
     self:run(connection)
 end
 
@@ -117,6 +120,7 @@ function SyncGlobalMarketSettingsEvent:run(connection)
     local vehicleNpcChanged = false
     local animalNpcChanged = false
     local vehicleOnlineChanged = false
+    local animalOnlineChanged = false
 
     if GlobalMarketSettings.current ~= nil then
         financeChanged = false
@@ -135,6 +139,7 @@ function SyncGlobalMarketSettingsEvent:run(connection)
         vehicleNpcChanged = (GlobalMarketSettings.current.vehicleNpcModeIndex ~= self.vehicleNpcModeIndex)
         animalNpcChanged = (GlobalMarketSettings.current.animalNpcModeIndex ~= self.animalNpcModeIndex)
         vehicleOnlineChanged = (GlobalMarketSettings.current.vehicleOnlineModeIndex ~= self.vehicleOnlineModeIndex)
+        animalOnlineChanged = (GlobalMarketSettings.current.animalOnlineModeIndex ~= self.animalOnlineModeIndex)
     end
 
     -- 2. APPLY SETTINGS LOCALLY
@@ -179,6 +184,14 @@ function SyncGlobalMarketSettingsEvent:run(connection)
     if vehicleOnlineChanged and g_currentMission ~= nil and g_currentMission.globalMarket ~= nil
         and g_currentMission.globalMarket.onVehicleOnlineModeChanged ~= nil then
         g_currentMission.globalMarket:onVehicleOnlineModeChanged(GlobalMarket.VEHICLE_ONLINE_ENABLED)
+    end
+    GlobalMarketSettings.current.animalOnlineModeIndex = self.animalOnlineModeIndex or 2
+    if GlobalMarketSettings.OPTIONS.ANIMAL_ONLINE_MODE ~= nil then
+        GlobalMarket.ANIMAL_ONLINE_ENABLED = GlobalMarketSettings.OPTIONS.ANIMAL_ONLINE_MODE[self.animalOnlineModeIndex] ~= false
+    end
+    if animalOnlineChanged and g_currentMission ~= nil and g_currentMission.globalMarket ~= nil
+        and g_currentMission.globalMarket.onAnimalOnlineModeChanged ~= nil then
+        g_currentMission.globalMarket:onAnimalOnlineModeChanged(GlobalMarket.ANIMAL_ONLINE_ENABLED)
     end
 
     -- Update Global Variables
@@ -251,7 +264,7 @@ function SyncGlobalMarketSettingsEvent:run(connection)
             self.compatModeIndex, self.isIconPulse, self.showStatusIcon, self.dealerMarkupIndex,
             self.capacityIndex, self.storageDecayIndex, self.greatDemandModeIndex, self.npcActivityModeIndex,
             self.onlineContractsModeIndex, self.maxFarmContractsIndex, self.npcContractsTargetIndex, self.npcOffersTargetIndex,
-            self.vehicleNpcModeIndex, self.animalNpcModeIndex, self.vehicleOnlineModeIndex
+            self.vehicleNpcModeIndex, self.animalNpcModeIndex, self.vehicleOnlineModeIndex, self.animalOnlineModeIndex
         ), nil, connection, nil)
     else
         -- CLIENT SIDE

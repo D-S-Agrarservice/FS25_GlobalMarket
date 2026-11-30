@@ -213,7 +213,27 @@ local function getRowKey(row)
     if row.kind == "MY_GROUP" then
         return row.data.clusterId
     end
+    if row.data.isRemote then
+        return "r:" .. tostring(row.data.remoteId)
+    end
     return row.data.id
+end
+
+---Returns the status text of an own listing (online listings wait for the backend, #37)
+---@param ui table
+---@param listing table
+---@return string text
+---@return boolean isPending
+local function getListingStatusText(ui, listing)
+    local S = GlobalMarket.ANIMAL_LISTING_STATUS
+    if listing.status == S.PENDING_CREATE then
+        return ui.i18n:getText("ui_gm_vehicles_status_pendingCreate"), true
+    elseif listing.status == S.PENDING_CANCEL then
+        return ui.i18n:getText("ui_gm_vehicles_status_pendingCancel"), true
+    elseif listing.status == S.BUYING then
+        return ui.i18n:getText("ui_gm_vehicles_status_buying"), true
+    end
+    return string.format(ui.i18n:getText("ui_gm_vehicles_status_open"), ui:formatVehicleListingDuration(listing)), false
 end
 
 ---Adds the animal groups of one barn or trailer as a section
@@ -276,19 +296,31 @@ function GlobalMarketUI:applyAnimalListsFilter(allowListFocus)
     local marketCount, groupCount = 0, 0
 
     if isAvailable then
-        for _, listing in ipairs(gm.animalListings or {}) do
+        -- Local listings, own online listings and foreign online listings (#37)
+        local allListings = {}
+        for _, list in ipairs({ gm.animalListings or {}, gm.onlineAnimalListings or {} }) do
+            for _, listing in ipairs(list) do
+                table.insert(allListings, listing)
+            end
+        end
+        for _, listing in ipairs(allListings) do
             local snapshot = listing.snapshot
             if GlobalMarketAnimalListings.getIsResolved(snapshot) then
                 local info = GlobalMarketAnimalListings.getInfo(snapshot)
                 local name = getAnimalTitle(info)
                 local row = { kind = "MARKET_LISTING", data = listing, name = name, info = info,
                     price = GlobalMarketAnimalListings.getListingPrice(listing) or 0 }
-                if not listing.isNpc and listing.sellerFarmId == farmId then
+                if not listing.isNpc and not listing.isRemote and listing.sellerFarmId == farmId then
                     if self:matchesVehicleQuery(name) then
                         row.kind = "MY_LISTING"
                         table.insert(myListings, row)
                     end
-                elseif self:matchesVehicleQuery(name) and passesFilter(self, info, listing) then
+                elseif listing.status == GlobalMarket.ANIMAL_LISTING_STATUS.OPEN and self:matchesVehicleQuery(name)
+                    and passesFilter(self, info, listing) then
+                    if listing.isOnline then
+                        -- Online listings (own server and other servers) carry their remaining real time
+                        row.name = string.format("%s %s", name, self:formatVehicleListingDuration(listing))
+                    end
                     -- Auctions this farm took part in are also listed on the left ("My bids")
                     if GlobalMarket.getIsAnimalAuction(listing) and listing.auction.bidders ~= nil and listing.auction.bidders[farmId] then
                         table.insert(myBids, { kind = "MY_BID", data = listing, name = name, info = info, price = row.price })
@@ -497,6 +529,7 @@ function GlobalMarketUI:updateAnimalsMenuButtons()
         table.insert(list, self.animalsFilterButtonInfo)
     end
     if self.animalsCancelButtonInfo ~= nil and row ~= nil and row.kind == "MY_LISTING" and not isSpectator
+        and row.data.status == GlobalMarket.ANIMAL_LISTING_STATUS.OPEN
         and GlobalMarket.getAnimalAuctionCancelBlock(row.data) == nil then
         table.insert(list, self.animalsCancelButtonInfo)
     elseif self.animalsDemandButtonInfo ~= nil and row ~= nil and row.kind == "MY_GROUP" and row.data.demandOk and not isSpectator then
@@ -634,7 +667,10 @@ function GlobalMarketUI:updateAnimalSelectionHint(row)
             math.floor((listing.priceFactor or 1) * 100 + 0.5),
             self:formatAnimalNewPrice(GlobalMarketAnimalListings.getDealerNewPrice(listing.snapshot)),
             self.i18n:formatMoney(GlobalMarketAnimalListings.getTransportFee(listing.snapshot) or 0, 0, true, true),
-            string.format(self.i18n:getText("ui_gm_months_short"), math.max(0, listing.monthsRemaining or 0)))
+            self:formatVehicleListingDuration(listing))
+        if listing.isOnline then
+            text = text .. " | " .. self.i18n:getText("ui_gm_animals_hint_online")
+        end
     end
     self.animalsSelectionHint:setText(text)
 end
@@ -657,7 +693,7 @@ end
 function GlobalMarketUI:onAnimalCancelAction(overrideSection, overrideIndex)
     local row = self:getSelectedAnimalRow(overrideSection, overrideIndex)
     local farmId = g_currentMission ~= nil and g_currentMission:getFarmId() or 0
-    if row == nil or row.kind ~= "MY_LISTING" then
+    if row == nil or row.kind ~= "MY_LISTING" or row.data.status ~= GlobalMarket.ANIMAL_LISTING_STATUS.OPEN then
         return
     end
     if not GlobalMarket.checkMarketPermission(Farm.PERMISSION.TRADE_ANIMALS) then
@@ -836,8 +872,8 @@ function GlobalMarketAnimalsUI:populateCellForItemInSection(list, section, index
         if GlobalMarket.getIsAnimalAuction(row.data) then
             setCellText(cell, "condition", ui:formatAnimalAuctionStatus(row.data), COLOR_MARKUP)
         else
-            setCellText(cell, "condition", string.format(i18n:getText("ui_gm_vehicles_status_open"),
-                string.format(i18n:getText("ui_gm_months_short"), math.max(0, row.data.monthsRemaining or 0))))
+            local statusText, isPending = getListingStatusText(ui, row.data)
+            setCellText(cell, "condition", statusText, isPending and COLOR_BLOCKED or COLOR_WHITE_TEXT)
         end
         setCellText(cell, "value", i18n:formatMoney(row.price, 0, true, true), getPriceFactorColor(row.data.priceFactor or 1))
     elseif row.kind == "MY_BID" then

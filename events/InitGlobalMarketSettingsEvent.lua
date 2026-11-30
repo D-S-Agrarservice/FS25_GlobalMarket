@@ -53,7 +53,8 @@ function InitGlobalMarketSettingsEvent:run(connection)
                 s.npcOffersTargetIndex,
                 s.vehicleNpcModeIndex,
                 s.animalNpcModeIndex,
-                s.vehicleOnlineModeIndex
+                s.vehicleOnlineModeIndex,
+                s.animalOnlineModeIndex
             ))
         end
     end

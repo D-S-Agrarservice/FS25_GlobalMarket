@@ -266,6 +266,11 @@ function GlobalMarketSettings.buildMenu(layout)
             { g_i18n:getText("ui_gm_settings_vehicleNpc_off"), g_i18n:getText("ui_gm_settings_vehicleNpc_low"),
                 g_i18n:getText("ui_gm_settings_vehicleNpc_normal") }, "onAnimalNpcModeChanged"
         )
+        -- Cross-server animal market (#37)
+        GlobalMarketSettings:addMultiOption(
+            layout, "gmSettingsAnimalOnlineMode", "ui_gm_settings_animalOnline", "ui_gm_settings_animalOnline_desc",
+            { g_i18n:getText("ui_gm_settings_vehicleNpc_off"), g_i18n:getText("ui_gm_settings_vehicleOnline_on") }, "onAnimalOnlineModeChanged"
+        )
 
         -- Personal options (local, never synced)
         GlobalMarketSettings:addSectionHeader(layout, "ui_gm_settings_sec_display")
@@ -354,7 +359,8 @@ function GlobalMarketSettings.refreshMenuState()
         {"gmSettingsNpcOffersTarget", "npcOffersTargetIndex"},
         {"gmSettingsVehicleNpcMode", "vehicleNpcModeIndex"},
         {"gmSettingsVehicleOnlineMode", "vehicleOnlineModeIndex"},
-        {"gmSettingsAnimalNpcMode", "animalNpcModeIndex"}
+        {"gmSettingsAnimalNpcMode", "animalNpcModeIndex"},
+        {"gmSettingsAnimalOnlineMode", "animalOnlineModeIndex"}
     }
     for _, entry in ipairs(limitControls) do
         local limitControl = GlobalMarketSettings.CONTROLS[entry[1]]

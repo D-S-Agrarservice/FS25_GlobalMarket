@@ -181,6 +181,9 @@ source(GlobalMarket.dir .. "modules/GlobalMarketAnimalNpc.lua")
 source(GlobalMarket.dir .. "modules/GlobalMarketAnimalDemand.lua")
 source(GlobalMarket.dir .. "modules/GlobalMarketAnimalAuction.lua")
 source(GlobalMarket.dir .. "modules/GlobalMarketAnimalAuctionNpc.lua")
+source(GlobalMarket.dir .. "modules/GlobalMarketAnimalOnline.lua")
+source(GlobalMarket.dir .. "modules/GlobalMarketAnimalOnlineSync.lua")
+source(GlobalMarket.dir .. "modules/GlobalMarketAnimalOnlineTrade.lua")
 source(GlobalMarket.dir .. "modules/GlobalMarketPermissions.lua")
 source(GlobalMarket.dir .. "modules/GlobalMarketMapPriceHint.lua")
 source(GlobalMarket.dir .. "modules/GlobalMarketMarketSwitch.lua")
@@ -204,6 +207,7 @@ source(GlobalMarket.dir .. "events/SyncVehicleMarketEvent.lua")
 source(GlobalMarket.dir .. "events/VehicleOnlineBridgeEvent.lua")
 source(GlobalMarket.dir .. "events/AnimalMarketActionEvent.lua")
 source(GlobalMarket.dir .. "events/SyncAnimalMarketEvent.lua")
+source(GlobalMarket.dir .. "events/AnimalOnlineBridgeEvent.lua")
 
 
 -- =========================================================================
@@ -574,6 +578,11 @@ function GlobalMarket:update(dt)
     -- Cross-server vehicle market (#36): sync request on availability / Data-Host change
     if self.updateVehicleOnline ~= nil then
         self:updateVehicleOnline(dt)
+    end
+
+    -- Cross-server animal market (#37): sync request on availability / Data-Host change
+    if self.updateAnimalOnline ~= nil then
+        self:updateAnimalOnline(dt)
     end
 
     -- Timeout of an in-game market switch request (#38)

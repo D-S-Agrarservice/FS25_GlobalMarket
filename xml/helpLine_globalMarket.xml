@@ -84,6 +84,10 @@
                 <title text="$l10n_gm_help_p7_npc_title"/>
                 <text text="$l10n_gm_help_p7_npc_text"/>
             </paragraph>
+            <paragraph>
+                <title text="$l10n_gm_help_p7_online_title"/>
+                <text text="$l10n_gm_help_p7_online_text"/>
+            </paragraph>
         </page>
     </category>
     <category title="$l10n_gm_help_cat_logistics">

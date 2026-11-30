@@ -1,6 +1,6 @@
 -- =========================================================================================
 -- FS25_GlobalMarket - GlobalMarketSettlementAck.lua
--- Online settlements (contracts & vehicles) are acknowledged only after the savegame that
+-- Online settlements (contracts, vehicles & animals) are acknowledged only after the savegame that
 -- contains their booking was written. Until then the backend redelivers them, so a crash or
 -- leaving without saving never loses money, goods or vehicles: the reloaded (older) state
 -- simply gets the settlement again.
@@ -11,6 +11,7 @@ GlobalMarketSettlementAck = {}
 
 GlobalMarketSettlementAck.CONTRACTS = "CONTRACTS"
 GlobalMarketSettlementAck.VEHICLES = "VEHICLES"
+GlobalMarketSettlementAck.ANIMALS = "ANIMALS"
 -- Booked but unsaved settlements per board; older ones are acknowledged without a save, so a
 -- session that never saves neither fills the sync files nor outruns the deduplication log
 GlobalMarketSettlementAck.MAX_UNSAVED = 32
@@ -109,6 +110,8 @@ function GlobalMarket:sendSettlementAck(board, settlementIds)
     local payload = { subAction = "ACK_SETTLEMENT", settlementIds = settlementIds }
     if board == GlobalMarketSettlementAck.VEHICLES then
         return self:dispatchVehicleAction(payload)
+    elseif board == GlobalMarketSettlementAck.ANIMALS then
+        return self:dispatchAnimalAction(payload)
     end
     payload.actionId = self:nextOnlineContractActionId()
     payload.serverId = self:ensureServerInstanceId()

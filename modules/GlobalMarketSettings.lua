@@ -33,6 +33,8 @@ GlobalMarketSettings.OPTIONS = {
     VEHICLE_NPC_MODE = {0, 1, 2},
     -- Cross-server vehicle market (#36): 1=Off, 2=On
     VEHICLE_ONLINE_MODE = {false, true},
+    -- Cross-server animal market (#37): 1=Off, 2=On
+    ANIMAL_ONLINE_MODE = {false, true},
     -- Livestock market (#15): NPC animal trading 0=Off, 1=Low, 2=Normal
     ANIMAL_NPC_MODE = {0, 1, 2},
     -- Log severity levels ordered from Info to Trace
@@ -58,6 +60,7 @@ GlobalMarketSettings.current = {
     vehicleNpcModeIndex = 3,      -- Default: Normal NPC vehicle trading
     vehicleOnlineModeIndex = 2,   -- Default: On (online vehicle market when the client supports it)
     animalNpcModeIndex = 3,       -- Default: Normal NPC animal trading
+    animalOnlineModeIndex = 2,    -- Default: On (online animal market when the client supports it)
     showVehicleNotices = true,    -- Default: On (personal HUD notice for new vehicle listings)
     isDebugActive = false,   -- Default: Off (Boolean for BinaryOption)
     debugLevelIndex = 1,     -- Default: Info
@@ -192,6 +195,7 @@ function GlobalMarketSettings:loadFromXML()
         self.current.vehicleNpcModeIndex = 3
         self.current.vehicleOnlineModeIndex = 2
         self.current.animalNpcModeIndex = 3
+        self.current.animalOnlineModeIndex = 2
         self.current.showVehicleNotices = true
         self.current.isDetailedFinance = false
         self.current.isDebugActive = false
@@ -215,6 +219,7 @@ function GlobalMarketSettings:loadFromXML()
         GlobalMarket.VEHICLE_NPC_LEVEL = self.OPTIONS.VEHICLE_NPC_MODE[self.current.vehicleNpcModeIndex] or 2
         GlobalMarket.VEHICLE_ONLINE_ENABLED = self.OPTIONS.VEHICLE_ONLINE_MODE[self.current.vehicleOnlineModeIndex] ~= false
         GlobalMarket.ANIMAL_NPC_LEVEL = self.OPTIONS.ANIMAL_NPC_MODE[self.current.animalNpcModeIndex] or 2
+        GlobalMarket.ANIMAL_ONLINE_ENABLED = self.OPTIONS.ANIMAL_ONLINE_MODE[self.current.animalOnlineModeIndex] ~= false
         self:applyContractLimits()
         if GlobalMarketFinance ~= nil then
             GlobalMarketFinance.isDetailedCached = false
@@ -240,6 +245,7 @@ function GlobalMarketSettings:loadFromXML()
         self.current.vehicleNpcModeIndex = xmlFile:getInt(prefix .. ".vehicleMarket#npcModeIndex", 3)
         self.current.vehicleOnlineModeIndex = xmlFile:getInt(prefix .. ".vehicleMarket#onlineModeIndex", 2)
         self.current.animalNpcModeIndex = xmlFile:getInt(prefix .. ".animalMarket#npcModeIndex", 3)
+        self.current.animalOnlineModeIndex = xmlFile:getInt(prefix .. ".animalMarket#onlineModeIndex", 2)
         self.current.showVehicleNotices = xmlFile:getBool(prefix .. ".vehicleMarket#showNotices", true)
 
         -- Load Detailed Finance Setting
@@ -270,6 +276,7 @@ function GlobalMarketSettings:loadFromXML()
         GlobalMarket.VEHICLE_NPC_LEVEL = self.OPTIONS.VEHICLE_NPC_MODE[self.current.vehicleNpcModeIndex] or 2
         GlobalMarket.VEHICLE_ONLINE_ENABLED = self.OPTIONS.VEHICLE_ONLINE_MODE[self.current.vehicleOnlineModeIndex] ~= false
         GlobalMarket.ANIMAL_NPC_LEVEL = self.OPTIONS.ANIMAL_NPC_MODE[self.current.animalNpcModeIndex] or 2
+        GlobalMarket.ANIMAL_ONLINE_ENABLED = self.OPTIONS.ANIMAL_ONLINE_MODE[self.current.animalOnlineModeIndex] ~= false
         self:applyContractLimits()
 
         self:applyDebugSettings()
@@ -313,6 +320,7 @@ function GlobalMarketSettings:saveToXML()
         xmlFile:setInt(prefix .. ".vehicleMarket#npcModeIndex", self.current.vehicleNpcModeIndex or 3)
         xmlFile:setInt(prefix .. ".vehicleMarket#onlineModeIndex", self.current.vehicleOnlineModeIndex or 2)
         xmlFile:setInt(prefix .. ".animalMarket#npcModeIndex", self.current.animalNpcModeIndex or 3)
+        xmlFile:setInt(prefix .. ".animalMarket#onlineModeIndex", self.current.animalOnlineModeIndex or 2)
         xmlFile:setBool(prefix .. ".vehicleMarket#showNotices", self.current.showVehicleNotices ~= false)
 
         xmlFile:setBool(prefix .. "#isDetailedFinance", self.current.isDetailedFinance)
@@ -359,7 +367,7 @@ function GlobalMarketSettings:broadcastChanges()
             c.showStatusIcon, c.dealerMarkupIndex, c.capacityIndex, c.storageDecayIndex,
             c.greatDemandModeIndex, c.npcActivityModeIndex, c.onlineContractsModeIndex,
             c.maxFarmContractsIndex, c.npcContractsTargetIndex, c.npcOffersTargetIndex, c.vehicleNpcModeIndex,
-            c.animalNpcModeIndex, c.vehicleOnlineModeIndex
+            c.animalNpcModeIndex, c.vehicleOnlineModeIndex, c.animalOnlineModeIndex
         ))
     else
         -- Client admin sends the changes to the dedicated server
@@ -369,7 +377,7 @@ function GlobalMarketSettings:broadcastChanges()
             c.showStatusIcon, c.dealerMarkupIndex, c.capacityIndex, c.storageDecayIndex,
             c.greatDemandModeIndex, c.npcActivityModeIndex, c.onlineContractsModeIndex,
             c.maxFarmContractsIndex, c.npcContractsTargetIndex, c.npcOffersTargetIndex, c.vehicleNpcModeIndex,
-            c.animalNpcModeIndex, c.vehicleOnlineModeIndex
+            c.animalNpcModeIndex, c.vehicleOnlineModeIndex, c.animalOnlineModeIndex
         ))
     end
 end
@@ -522,6 +530,16 @@ function GlobalMarketSettings:onVehicleOnlineModeChanged(state)
     GlobalMarket.VEHICLE_ONLINE_ENABLED = self.OPTIONS.VEHICLE_ONLINE_MODE[state] ~= false
     if g_currentMission ~= nil and g_currentMission.globalMarket ~= nil and g_currentMission.globalMarket.onVehicleOnlineModeChanged ~= nil then
         g_currentMission.globalMarket:onVehicleOnlineModeChanged(GlobalMarket.VEHICLE_ONLINE_ENABLED)
+    end
+    self:broadcastChanges()
+end
+
+-- Cross-server animal market (#37): admin switch (synced)
+function GlobalMarketSettings:onAnimalOnlineModeChanged(state)
+    self.current.animalOnlineModeIndex = state
+    GlobalMarket.ANIMAL_ONLINE_ENABLED = self.OPTIONS.ANIMAL_ONLINE_MODE[state] ~= false
+    if g_currentMission ~= nil and g_currentMission.globalMarket ~= nil and g_currentMission.globalMarket.onAnimalOnlineModeChanged ~= nil then
+        g_currentMission.globalMarket:onAnimalOnlineModeChanged(GlobalMarket.ANIMAL_ONLINE_ENABLED)
     end
     self:broadcastChanges()
 end

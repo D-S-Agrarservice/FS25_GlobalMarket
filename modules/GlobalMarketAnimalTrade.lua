@@ -185,6 +185,14 @@ local REASON_ALIASES = {
 ---@return string
 function GlobalMarket.getAnimalMarketReasonText(code)
     local cfg = GlobalMarket.ANIMAL_MARKET
+    -- Online animal market (#37): savegame credential and backend reasons share the online texts
+    if code == "onlineIdentityRejected" and GlobalMarket.getOnlineReasonText ~= nil then
+        return GlobalMarket.getOnlineReasonText("SERVER_SECRET_INVALID")
+    end
+    local backendReason = string.match(tostring(code), "^online_([%u_]+)$")
+    if backendReason ~= nil and GlobalMarket.getOnlineReasonText ~= nil then
+        return GlobalMarket.getOnlineReasonText(backendReason)
+    end
     code = REASON_ALIASES[code] or code
     local key = "ui_gm_animals_reason_" .. tostring(code)
     if not g_i18n:hasText(key) then
@@ -197,6 +205,8 @@ function GlobalMarket.getAnimalMarketReasonText(code)
         return string.format(text, cfg.DURATION_MIN, cfg.DURATION_MAX)
     elseif code == "farmLimitReached" then
         return string.format(text, cfg.MAX_PER_FARM)
+    elseif code == "onlineTooMany" and GlobalMarket.ANIMAL_ONLINE ~= nil then
+        return string.format(text, GlobalMarket.ANIMAL_ONLINE.MAX_ANIMALS)
     elseif code == "startOutOfRange" and GlobalMarketAuction ~= nil then
         local acfg = GlobalMarketAuction.CONFIG
         return string.format(text, math.floor(acfg.START_FACTOR_MIN * 100 + 0.5), math.floor(acfg.START_FACTOR_MAX * 100 + 0.5))
@@ -214,16 +224,19 @@ function GlobalMarket.getAnimalMarketReasonText(code)
     return text
 end
 
----Server: sends a result notice to the requesting connection only (local SP/host: shown directly)
+---Server: sends a notice to the requesting connection only (local SP/host: shown directly)
 ---@param connection table|nil
 ---@param kind number GlobalMarket.ANIMAL_NOTICE
 ---@param code string Reason code
-function GlobalMarket:notifyAnimalMarketRequester(connection, kind, code)
+---@param subTypeName string|nil
+---@param numAnimals number|nil
+---@param amount number|nil
+function GlobalMarket:notifyAnimalMarketRequester(connection, kind, code, subTypeName, numAnimals, amount)
     if connection ~= nil and not connection:getIsLocal() and AnimalMarketActionEvent ~= nil then
-        connection:sendEvent(AnimalMarketActionEvent.newNotice(kind, 0, 0, code, "", 0, 0, ""))
+        connection:sendEvent(AnimalMarketActionEvent.newNotice(kind, 0, 0, code, subTypeName or "", numAnimals or 0, amount or 0, ""))
         return
     end
-    self:showAnimalMarketNotice(kind, 0, 0, code, "", 0, 0, "")
+    self:showAnimalMarketNotice(kind, 0, 0, code, subTypeName or "", numAnimals or 0, amount or 0, "")
 end
 
 -- Notice kind -> l10n key
@@ -242,7 +255,9 @@ local NOTICE_TEXT_KEYS = {
     [GlobalMarket.ANIMAL_NOTICE.DEMAND_SOLD] = "ui_gm_animals_notice_demandSold",
     [GlobalMarket.ANIMAL_NOTICE.OUTBID] = "ui_gm_animals_notice_outbid",
     [GlobalMarket.ANIMAL_NOTICE.AUCTION_WON] = "ui_gm_animals_notice_auctionWon",
-    [GlobalMarket.ANIMAL_NOTICE.AUCTION_NO_BID] = "ui_gm_animals_notice_auctionNoBid"
+    [GlobalMarket.ANIMAL_NOTICE.AUCTION_NO_BID] = "ui_gm_animals_notice_auctionNoBid",
+    [GlobalMarket.ANIMAL_NOTICE.ONLINE_SUBMITTED] = "ui_gm_animals_notice_onlineSubmitted",
+    [GlobalMarket.ANIMAL_NOTICE.ONLINE_BUY_SUBMITTED] = "ui_gm_animals_notice_onlineBuySubmitted"
 }
 
 ---Server: broadcasts a notice; clients filter by target farm (0 = all) and excluded farm
@@ -318,14 +333,16 @@ function GlobalMarket:showAnimalMarketNotice(kind, targetFarmId, excludeFarmId, 
     elseif kind == N.SOLD then
         local buyerName = (code == "npc") and g_i18n:getText("ui_gm_animals_npcName") or tostring(otherName)
         text = string.format(g_i18n:getText(key), animals, money, buyerName)
-    elseif kind == N.RETURNED or kind == N.RETURN_PENDING or kind == N.EXPIRED or kind == N.LOADED or kind == N.AUCTION_NO_BID then
+    elseif kind == N.RETURNED or kind == N.RETURN_PENDING or kind == N.EXPIRED or kind == N.LOADED or kind == N.AUCTION_NO_BID
+        or kind == N.ONLINE_SUBMITTED then
         text = string.format(g_i18n:getText(key), animals)
     else
         text = string.format(g_i18n:getText(key), animals, money)
     end
     if kind == N.OUTBID then
         color = FSBaseMission.INGAME_NOTIFICATION_CRITICAL or { 1, 1, 1, 1 }
-    elseif kind == N.NEW_LISTING or kind == N.RETURNED or kind == N.EXPIRED or kind == N.AUCTION_NO_BID then
+    elseif kind == N.NEW_LISTING or kind == N.RETURNED or kind == N.EXPIRED or kind == N.AUCTION_NO_BID
+        or kind == N.ONLINE_SUBMITTED or kind == N.ONLINE_BUY_SUBMITTED then
         color = FSBaseMission.INGAME_NOTIFICATION_INFO or { 1, 1, 1, 1 }
     elseif kind == N.RETURN_PENDING then
         color = FSBaseMission.INGAME_NOTIFICATION_CRITICAL or { 1, 1, 1, 1 }
@@ -408,6 +425,10 @@ function GlobalMarket:getAnimalPurchase(listingId, buyerFarmId, deliveryMode, ta
     end
     if listing.saleMode == GlobalMarket.ANIMAL_SALE_MODE.AUCTION then
         return nil, "isAuction"
+    end
+    -- Online listings are bought through the backend (BUY_LISTING, #37)
+    if listing.isOnline then
+        return nil, "listingBusy"
     end
     if not listing.isNpc and listing.sellerFarmId == buyerFarmId then
         return nil, "ownListing"

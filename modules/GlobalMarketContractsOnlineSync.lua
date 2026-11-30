@@ -33,6 +33,11 @@ function GlobalMarket:onReadCustomSyncXml(action, xmlFile)
         self:readVehicleSyncXml(xmlFile)
         return
     end
+    -- Cross-server animal market (#37): own parser in GlobalMarketAnimalOnlineSync.lua
+    if action == "animalData" and xmlFile ~= nil and self.readAnimalSyncXml ~= nil then
+        self:readAnimalSyncXml(xmlFile)
+        return
+    end
     if action ~= "contractData" or xmlFile == nil then
         return
     end
@@ -139,6 +144,9 @@ end
 function GlobalMarket:flushCustomSyncPackets()
     if self.flushVehicleSyncPackets ~= nil then
         self:flushVehicleSyncPackets()
+    end
+    if self.flushAnimalSyncPackets ~= nil then
+        self:flushAnimalSyncPackets()
     end
     local queue = self.pendingContractSyncPackets
     if queue == nil or #queue == 0 then

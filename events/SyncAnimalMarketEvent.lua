@@ -3,6 +3,7 @@
 -- Livestock market (#15): server-to-client snapshot of all listings, pickup box entries and the great demand
 -- (on change, hourly while listings exist, and on join). Clients receive a compact view of the
 -- animals with server-computed prices; the server keeps the authoritative clusters.
+-- Also carries the online animal market availability and the foreign online listings (#37).
 -- Author: D-S-Agrarservice
 -- =========================================================================================
 
@@ -22,6 +23,10 @@ function SyncAnimalMarketEvent.new(listings, pickups, demand)
     self.listings = listings or {}
     self.pickups = pickups or {}
     self.demand = demand
+    -- Online animal market (#37), evaluated on the server
+    local gm = g_currentMission ~= nil and g_currentMission.globalMarket or nil
+    self.onlineAvailable = gm ~= nil and gm.getAreOnlineAnimalsAvailable ~= nil and gm:getAreOnlineAnimalsAvailable()
+    self.remoteListings = (gm ~= nil and gm.onlineAnimalListings) or {}
     return self
 end
 
@@ -81,20 +86,57 @@ function SyncAnimalMarketEvent.readAuction(streamId)
     return auction
 end
 
+---Writes one listing (local, own online or foreign online)
+local function writeListing(streamId, listing)
+    streamWriteInt32(streamId, listing.id)
+    streamWriteString(streamId, listing.uid or "")
+    streamWriteString(streamId, listing.status or "OPEN")
+    streamWriteUIntN(streamId, listing.sellerFarmId or 0, FarmManager.FARM_ID_SEND_NUM_BITS)
+    streamWriteString(streamId, listing.sellerName or "")
+    streamWriteBool(streamId, listing.isNpc == true)
+    streamWriteString(streamId, listing.saleMode or "FIXED")
+    streamWriteFloat32(streamId, listing.priceFactor or 1)
+    streamWriteFloat32(streamId, listing.monthsRemaining or 0)
+    streamWriteBool(streamId, listing.isOnline == true)
+    if listing.isOnline then
+        streamWriteInt32(streamId, math.floor(listing.remainingSeconds or 0))
+    end
+    SyncAnimalMarketEvent.writeAuction(streamId, listing.auction)
+    GlobalMarketAnimalListings.writeSnapshotToStream(streamId, listing.snapshot)
+end
+
+---Reads one listing written by writeListing
+local function readListing(streamId)
+    local listing = {
+        id = streamReadInt32(streamId),
+        uid = streamReadString(streamId),
+        status = streamReadString(streamId),
+        sellerFarmId = streamReadUIntN(streamId, FarmManager.FARM_ID_SEND_NUM_BITS),
+        sellerName = streamReadString(streamId),
+        isNpc = streamReadBool(streamId),
+        saleMode = streamReadString(streamId),
+        priceFactor = streamReadFloat32(streamId),
+        monthsRemaining = streamReadFloat32(streamId)
+    }
+    if streamReadBool(streamId) then
+        listing.isOnline = true
+        listing.remainingSeconds = streamReadInt32(streamId)
+    end
+    listing.auction = SyncAnimalMarketEvent.readAuction(streamId)
+    listing.snapshot = GlobalMarketAnimalListings.readSnapshotFromStream(streamId)
+    return listing
+end
+
 function SyncAnimalMarketEvent:writeStream(streamId, connection)
+    streamWriteBool(streamId, self.onlineAvailable == true)
     streamWriteUInt16(streamId, #self.listings)
     for _, listing in ipairs(self.listings) do
-        streamWriteInt32(streamId, listing.id)
-        streamWriteString(streamId, listing.uid or "")
-        streamWriteString(streamId, listing.status or "OPEN")
-        streamWriteUIntN(streamId, listing.sellerFarmId or 0, FarmManager.FARM_ID_SEND_NUM_BITS)
-        streamWriteString(streamId, listing.sellerName or "")
-        streamWriteBool(streamId, listing.isNpc == true)
-        streamWriteString(streamId, listing.saleMode or "FIXED")
-        streamWriteFloat32(streamId, listing.priceFactor or 1)
-        streamWriteFloat32(streamId, listing.monthsRemaining or 0)
-        SyncAnimalMarketEvent.writeAuction(streamId, listing.auction)
-        GlobalMarketAnimalListings.writeSnapshotToStream(streamId, listing.snapshot)
+        writeListing(streamId, listing)
+    end
+    local remoteListings = self.remoteListings or {}
+    streamWriteUInt16(streamId, #remoteListings)
+    for _, listing in ipairs(remoteListings) do
+        writeListing(streamId, listing)
     end
     streamWriteUInt16(streamId, #self.pickups)
     for _, entry in ipairs(self.pickups) do
@@ -115,23 +157,18 @@ function SyncAnimalMarketEvent:writeStream(streamId, connection)
 end
 
 function SyncAnimalMarketEvent:readStream(streamId, connection)
+    self.onlineAvailable = streamReadBool(streamId)
     self.listings = {}
     local numListings = streamReadUInt16(streamId)
     for _ = 1, numListings do
-        local listing = {
-            id = streamReadInt32(streamId),
-            uid = streamReadString(streamId),
-            status = streamReadString(streamId),
-            sellerFarmId = streamReadUIntN(streamId, FarmManager.FARM_ID_SEND_NUM_BITS),
-            sellerName = streamReadString(streamId),
-            isNpc = streamReadBool(streamId),
-            saleMode = streamReadString(streamId),
-            priceFactor = streamReadFloat32(streamId),
-            monthsRemaining = streamReadFloat32(streamId)
-        }
-        listing.auction = SyncAnimalMarketEvent.readAuction(streamId)
-        listing.snapshot = GlobalMarketAnimalListings.readSnapshotFromStream(streamId)
-        table.insert(self.listings, listing)
+        table.insert(self.listings, readListing(streamId))
+    end
+    self.remoteListings = {}
+    for _ = 1, streamReadUInt16(streamId) do
+        local listing = readListing(streamId)
+        listing.isRemote = true
+        listing.remoteId = listing.uid
+        table.insert(self.remoteListings, listing)
     end
     self.pickups = {}
     local numPickups = streamReadUInt16(streamId)
@@ -163,6 +200,10 @@ function SyncAnimalMarketEvent:run(connection)
         return
     end
     local gm = g_currentMission ~= nil and g_currentMission.globalMarket or nil
+    if gm ~= nil and gm.applyOnlineAnimalsAvailable ~= nil then
+        gm:applyOnlineAnimalsAvailable(self.onlineAvailable)
+        gm:applyRemoteAnimalListings(self.remoteListings)
+    end
     if gm ~= nil and gm.applyAnimalMarketState ~= nil then
         gm:applyAnimalMarketState(self.listings, self.pickups, self.demand)
     end
