@@ -50,6 +50,7 @@ Settings & extensibility:
 - Help pages in the ESC help menu.
 
 Notes:
+- Can't be used together with “FS25 AgrarMarkt”: if both mods are active, the game returns to the main menu with a notice while loading.
 - Optional online client & further information: https://github.com/D-S-Agrarservice/GlobalMarketClient
 - Mods that replace the animal system (e.g. RealisticLivestock) disable the livestock market.
 - Compatible with Object Storage Visuals: when buying into bale and pallet storages, its dynamic storage space is used.
@@ -94,6 +95,7 @@ Einstellungen & Erweiterbarkeit:
 - Hilfeseiten im ESC-Hilfemenü.
 
 Hinweise:
+- Nicht zusammen mit „FS25 AgrarMarkt“ nutzbar: Sind beide Mods aktiv, kehrt das Spiel beim Laden mit einem Hinweis ins Hauptmenü zurück.
 - Optionaler Online-Client & weitere Infos: https://github.com/D-S-Agrarservice/GlobalMarketClient
 - Mods, die das Tiersystem ersetzen (z. B. RealisticLivestock), deaktivieren den Tiermarkt.
 - Kompatibel mit Object Storage Visuals: Beim Einkauf in Ballen- und Palettenlager zählt dessen dynamischer Lagerplatz.
@@ -138,6 +140,7 @@ Ajustes y ampliaciones:
 - Páginas de ayuda en el menú de ayuda ESC.
 
 Notas:
+- No se puede usar junto con «FS25 AgrarMarkt»: si ambos mods están activos, el juego vuelve al menú principal con un aviso al cargar.
 - Cliente en línea opcional y más información: https://github.com/D-S-Agrarservice/GlobalMarketClient
 - Los mods que sustituyen el sistema de animales (p. ej. RealisticLivestock) desactivan el mercado de animales.
 - Compatible con Object Storage Visuals: al comprar para almacenes de pacas y palés se tiene en cuenta su espacio de almacenamiento dinámico.
@@ -182,6 +185,7 @@ Paramètres et extensibilité :
 - Pages d'aide dans le menu d'aide ESC.
 
 Remarques :
+- Ne peut pas être utilisé avec « FS25 AgrarMarkt » : si les deux mods sont actifs, le jeu retourne au menu principal avec un avertissement au chargement.
 - Client en ligne optionnel et informations complémentaires : https://github.com/D-S-Agrarservice/GlobalMarketClient
 - Les mods qui remplacent le système d'animaux (p. ex. RealisticLivestock) désactivent le marché aux animaux.
 - Compatible avec Object Storage Visuals : lors des achats vers les entrepôts de balles et de palettes, son espace de stockage dynamique est pris en compte.
@@ -226,6 +230,7 @@ Ustawienia i rozszerzalność:
 - Strony pomocy w menu pomocy ESC.
 
 Uwagi:
+- Nie można używać razem z „FS25 AgrarMarkt”: jeśli oba mody są aktywne, gra podczas wczytywania wraca z komunikatem do menu głównego.
 - Opcjonalny klient online i więcej informacji: https://github.com/D-S-Agrarservice/GlobalMarketClient
 - Mody zastępujące system zwierząt (np. RealisticLivestock) wyłączają rynek zwierząt.
 - Zgodność z Object Storage Visuals: przy zakupie do magazynów bel i palet uwzględniana jest jego dynamiczna przestrzeń magazynowa.

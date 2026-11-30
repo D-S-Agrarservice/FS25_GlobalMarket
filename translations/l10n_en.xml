@@ -562,9 +562,9 @@
         <e k="ui_gm_unit_piece"                                    v="Piece" />
         <e k="ui_gm_warning_engineLimit"                           v=" | Max. %s objects per transaction (Performance)" />
         <e k="ui_gm_warning_exe_outdated"                          v="GlobalMarket: Your external .exe is outdated! Please update to trade online." />
-        <e k="ui_gm_warning_fatal_conflict"                        v="FATAL CONFLICT: Mod '%s' is incompatible. Game will be blocked to prevent corruption." />
         <e k="ui_gm_warning_restart_required"                      v="GlobalMarket: Compatibility list updated – active mod conflict detected! Please restart the server soon." />
         <e k="ui_gm_warning_smart_conflict"                        v="GlobalMarket Warning: Mod '%s' might cause conflicts!" />
+        <e k="ui_gm_error_exclusiveMod"                            v="Global Market and “%s” can't be used together, as both mods bring their own market and change the game's economy. Disable one of the two mods in the mod selection. The game now returns to the main menu without saving." />
 
         <e k="ui_ingameMenuGlobalMarketAvailable"                  v="Available Amount" />
         <e k="ui_ingameMenuGlobalMarketCount"                      v="Available Amount" />
