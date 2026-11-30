@@ -12,9 +12,10 @@ GlobalMarketAnimalListings = {}
 GlobalMarketAnimalListings.SOURCE_BARN = 1
 GlobalMarketAnimalListings.SOURCE_TRAILER = 2
 
--- Mods that replace the basegame cluster system; the animal market stays disabled while one is active
+-- Mods that replace or extend the basegame cluster system; the animal market stays disabled while one is active
 GlobalMarketAnimalListings.INCOMPATIBLE_MODS = {
-    "FS25_RealisticLivestock"
+    "FS25_RealisticLivestock",
+    "FS25_EnhancedAnimalSystem"
 }
 
 -- =========================================================================

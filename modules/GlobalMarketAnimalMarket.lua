@@ -82,7 +82,7 @@ function GlobalMarket:initAnimalMarket()
     local incompatible = GlobalMarketAnimalListings.getIncompatibleMod()
     if incompatible ~= nil and not self.hasLoggedAnimalMarketDisabled then
         self.hasLoggedAnimalMarketDisabled = true
-        Logging.info("[FS25_GlobalMarket] Animal market disabled: '%s' replaces the animal cluster system.", incompatible)
+        Logging.info("[FS25_GlobalMarket] Animal market disabled: '%s' replaces or extends the animal cluster system.", incompatible)
     end
 end
 
