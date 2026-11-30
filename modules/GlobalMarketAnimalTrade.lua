@@ -257,7 +257,8 @@ local NOTICE_TEXT_KEYS = {
     [GlobalMarket.ANIMAL_NOTICE.AUCTION_WON] = "ui_gm_animals_notice_auctionWon",
     [GlobalMarket.ANIMAL_NOTICE.AUCTION_NO_BID] = "ui_gm_animals_notice_auctionNoBid",
     [GlobalMarket.ANIMAL_NOTICE.ONLINE_SUBMITTED] = "ui_gm_animals_notice_onlineSubmitted",
-    [GlobalMarket.ANIMAL_NOTICE.ONLINE_BUY_SUBMITTED] = "ui_gm_animals_notice_onlineBuySubmitted"
+    [GlobalMarket.ANIMAL_NOTICE.ONLINE_BUY_SUBMITTED] = "ui_gm_animals_notice_onlineBuySubmitted",
+    [GlobalMarket.ANIMAL_NOTICE.ONLINE_BID_SUBMITTED] = "ui_gm_animals_notice_onlineBidSubmitted"
 }
 
 ---Server: broadcasts a notice; clients filter by target farm (0 = all) and excluded farm
@@ -342,7 +343,7 @@ function GlobalMarket:showAnimalMarketNotice(kind, targetFarmId, excludeFarmId, 
     if kind == N.OUTBID then
         color = FSBaseMission.INGAME_NOTIFICATION_CRITICAL or { 1, 1, 1, 1 }
     elseif kind == N.NEW_LISTING or kind == N.RETURNED or kind == N.EXPIRED or kind == N.AUCTION_NO_BID
-        or kind == N.ONLINE_SUBMITTED or kind == N.ONLINE_BUY_SUBMITTED then
+        or kind == N.ONLINE_SUBMITTED or kind == N.ONLINE_BUY_SUBMITTED or kind == N.ONLINE_BID_SUBMITTED then
         color = FSBaseMission.INGAME_NOTIFICATION_INFO or { 1, 1, 1, 1 }
     elseif kind == N.RETURN_PENDING then
         color = FSBaseMission.INGAME_NOTIFICATION_CRITICAL or { 1, 1, 1, 1 }

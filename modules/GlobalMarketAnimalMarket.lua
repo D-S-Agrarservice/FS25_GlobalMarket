@@ -56,7 +56,8 @@ GlobalMarket.ANIMAL_NOTICE = {
     AUCTION_WON = 15,
     AUCTION_NO_BID = 16,
     ONLINE_SUBMITTED = 17,      -- Own animals were handed to the online market (#37)
-    ONLINE_BUY_SUBMITTED = 18   -- Purchase request for an online listing sent (#37)
+    ONLINE_BUY_SUBMITTED = 18,  -- Purchase request for an online listing sent (#37)
+    ONLINE_BID_SUBMITTED = 19   -- Bid on an online auction sent (spec 3.8)
 }
 
 -- =========================================================================
@@ -74,6 +75,7 @@ function GlobalMarket:initAnimalMarket()
     self.onlineAnimalListings = {}
     self.pendingAnimalBuys = {}
     self.animalBuyLog = {}
+    self.animalBids = {}
     if GlobalMarket.resetAnimalDemandCaches ~= nil then
         GlobalMarket.resetAnimalDemandCaches()
     end
@@ -175,9 +177,15 @@ function GlobalMarket:createAnimalListing(source, clusterId, numAnimals, farmId,
     end
     local auction = nil
     if auctionOptions ~= nil then
-        -- Online auctions are not part of spec 3.7
+        -- Online auctions (spec 3.8) run on the same real-time hours as the local ones on in-game hours
         if onlineHours ~= nil then
-            return nil, "invalid"
+            if not self:getAreOnlineAnimalAuctionsAvailable() then
+                return nil, "onlineUnavailable"
+            end
+            if numAnimals > GlobalMarket.ANIMAL_ONLINE.MAX_ANIMALS then
+                return nil, "onlineTooMany"
+            end
+            onlineHours = tonumber(auctionOptions.durationHours)
         end
         local isValid, auctionReason = GlobalMarketAuction.validateOptions(auctionOptions.startFactor,
             auctionOptions.buyNowFactor, auctionOptions.durationHours)
@@ -462,6 +470,9 @@ function GlobalMarket:cleanupAnimalMarketForDeletedFarm(farmId)
     if self.cleanupAnimalBuysForDeletedFarm ~= nil and self:cleanupAnimalBuysForDeletedFarm(farmId) then
         changed = true
     end
+    if self.cleanupAnimalBidsForDeletedFarm ~= nil and self:cleanupAnimalBidsForDeletedFarm(farmId) then
+        changed = true
+    end
     local listings = self.animalListings or {}
     for i = #listings, 1, -1 do
         if not listings[i].isNpc and listings[i].sellerFarmId == farmId then
@@ -534,6 +545,9 @@ function GlobalMarket:saveAnimalMarketToXml(xmlFile)
     if self.saveAnimalBuysToXml ~= nil then
         self:saveAnimalBuysToXml(xmlFile, rootKey)
     end
+    if self.saveAnimalBidsToXml ~= nil then
+        self:saveAnimalBidsToXml(xmlFile, rootKey)
+    end
 end
 
 ---Loads all listings and pickup box entries from globalMarket.xml
@@ -598,6 +612,9 @@ function GlobalMarket:loadAnimalMarketFromXml(xmlFile)
     end
     if self.loadAnimalBuysFromXml ~= nil then
         self:loadAnimalBuysFromXml(xmlFile, rootKey)
+    end
+    if self.loadAnimalBidsFromXml ~= nil then
+        self:loadAnimalBidsFromXml(xmlFile, rootKey)
     end
     if self.debugManager ~= nil then
         self.debugManager:info("AnimalMarket: Loaded %d listing(s) and %d pickup box entr(ies).",

@@ -26,6 +26,7 @@ function SyncAnimalMarketEvent.new(listings, pickups, demand)
     -- Online animal market (#37), evaluated on the server
     local gm = g_currentMission ~= nil and g_currentMission.globalMarket or nil
     self.onlineAvailable = gm ~= nil and gm.getAreOnlineAnimalsAvailable ~= nil and gm:getAreOnlineAnimalsAvailable()
+    self.onlineAuctionsAvailable = gm ~= nil and gm.getAreOnlineAnimalAuctionsAvailable ~= nil and gm:getAreOnlineAnimalAuctionsAvailable()
     self.remoteListings = (gm ~= nil and gm.onlineAnimalListings) or {}
     return self
 end
@@ -129,6 +130,7 @@ end
 
 function SyncAnimalMarketEvent:writeStream(streamId, connection)
     streamWriteBool(streamId, self.onlineAvailable == true)
+    streamWriteBool(streamId, self.onlineAuctionsAvailable == true)
     streamWriteUInt16(streamId, #self.listings)
     for _, listing in ipairs(self.listings) do
         writeListing(streamId, listing)
@@ -158,6 +160,7 @@ end
 
 function SyncAnimalMarketEvent:readStream(streamId, connection)
     self.onlineAvailable = streamReadBool(streamId)
+    self.onlineAuctionsAvailable = streamReadBool(streamId)
     self.listings = {}
     local numListings = streamReadUInt16(streamId)
     for _ = 1, numListings do
@@ -201,7 +204,7 @@ function SyncAnimalMarketEvent:run(connection)
     end
     local gm = g_currentMission ~= nil and g_currentMission.globalMarket or nil
     if gm ~= nil and gm.applyOnlineAnimalsAvailable ~= nil then
-        gm:applyOnlineAnimalsAvailable(self.onlineAvailable)
+        gm:applyOnlineAnimalsAvailable(self.onlineAvailable, self.onlineAuctionsAvailable)
         gm:applyRemoteAnimalListings(self.remoteListings)
     end
     if gm ~= nil and gm.applyAnimalMarketState ~= nil then

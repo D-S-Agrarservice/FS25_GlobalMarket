@@ -52,6 +52,13 @@ local function writePacket(streamId, pkt)
         streamWriteFloat32(streamId, e.priceFactor or 1)
         streamWriteInt32(streamId, e.remainingSeconds or 0)
         streamWriteString(streamId, e.status or "OPEN")
+        streamWriteFloat32(streamId, e.startFactor or 0)
+        streamWriteFloat32(streamId, e.buyNowFactor or 0)
+        streamWriteBool(streamId, e.buyNowAvailable == true)
+        streamWriteFloat32(streamId, e.highFactor or 0)
+        streamWriteUInt16(streamId, math.min(e.bidCount or 0, 65535))
+        streamWriteString(streamId, e.highBidServerId or "")
+        streamWriteUIntN(streamId, e.highBidFarmId or 0, FarmManager.FARM_ID_SEND_NUM_BITS)
         writeSnapshot(streamId, e.snapshot)
     end
     local results = pkt.actionResults or {}
@@ -76,6 +83,8 @@ local function writePacket(streamId, pkt)
         streamWriteString(streamId, s.buyActionId or "")
         streamWriteFloat32(streamId, s.priceFactor or 1)
         streamWriteString(streamId, s.otherName or "")
+        streamWriteString(streamId, s.bidActionId or "")
+        streamWriteString(streamId, s.reason or "")
         streamWriteString(streamId, s.subTypeName or "")
         writeSnapshot(streamId, s.snapshot)
     end
@@ -96,7 +105,14 @@ local function readPacket(streamId)
             sellerName = streamReadString(streamId),
             priceFactor = streamReadFloat32(streamId),
             remainingSeconds = streamReadInt32(streamId),
-            status = streamReadString(streamId)
+            status = streamReadString(streamId),
+            startFactor = streamReadFloat32(streamId),
+            buyNowFactor = streamReadFloat32(streamId),
+            buyNowAvailable = streamReadBool(streamId),
+            highFactor = streamReadFloat32(streamId),
+            bidCount = streamReadUInt16(streamId),
+            highBidServerId = streamReadString(streamId),
+            highBidFarmId = streamReadUIntN(streamId, FarmManager.FARM_ID_SEND_NUM_BITS)
         }
         e.snapshot = readSnapshot(streamId)
         table.insert(pkt.listings, e)
@@ -122,6 +138,8 @@ local function readPacket(streamId)
             buyActionId = streamReadString(streamId),
             priceFactor = streamReadFloat32(streamId),
             otherName = streamReadString(streamId),
+            bidActionId = streamReadString(streamId),
+            reason = streamReadString(streamId),
             subTypeName = streamReadString(streamId)
         }
         s.snapshot = readSnapshot(streamId)
@@ -145,6 +163,8 @@ function AnimalOnlineBridgeEvent:writeStream(streamId, connection)
     streamWriteString(streamId, p.farmName or "")
     streamWriteString(streamId, p.saleMode or "")
     streamWriteFloat32(streamId, p.priceFactor or 0)
+    streamWriteFloat32(streamId, p.buyNowFactor or 0)
+    streamWriteFloat32(streamId, p.bidFactor or 0)
     streamWriteUInt16(streamId, p.durationHours or 0)
     streamWriteString(streamId, p.remoteId or "")
     streamWriteString(streamId, p.createActionId or "")
@@ -169,6 +189,8 @@ function AnimalOnlineBridgeEvent:readStream(streamId, connection)
         farmName = streamReadString(streamId),
         saleMode = streamReadString(streamId),
         priceFactor = streamReadFloat32(streamId),
+        buyNowFactor = streamReadFloat32(streamId),
+        bidFactor = streamReadFloat32(streamId),
         durationHours = streamReadUInt16(streamId),
         remoteId = streamReadString(streamId),
         createActionId = streamReadString(streamId),

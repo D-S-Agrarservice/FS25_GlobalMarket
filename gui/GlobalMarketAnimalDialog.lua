@@ -47,7 +47,7 @@ function GlobalMarketAnimalDialog.new(target, custom_mt)
     local self = YesNoDialog.new(target, custom_mt or GlobalMarketAnimalDialog_mt)
     self.mode = GlobalMarketAnimalDialog.MODE_LIST
     self.args = {}
-    self.options = { {}, {}, {}, {}, {} }
+    self.options = { {}, {}, {}, {}, {}, {} }
     self.blockReason = nil
     self.defaultDialogHeight = nil
     return self
@@ -187,7 +187,7 @@ end
 ---Shows the first numVisible selectors, hides the rest and sizes the dialog to fit
 ---@param numVisible number
 function GlobalMarketAnimalDialog:applyLayout(numVisible)
-    for i = numVisible + 1, 5 do
+    for i = numVisible + 1, 6 do
         local selector = self:getSelector(i)
         if selector ~= nil then
             selector:setVisible(false)
@@ -273,16 +273,33 @@ end
 -- LIST (fixed price or auction)
 -- =========================================================================
 
----LIST: count, sale mode, then the price/duration selectors of the chosen sale mode
+-- LIST selector slots after count (1), sale mode (2) and price (3); the scope sits directly above the duration
+local LIST_SLOTS_FIXED = { scope = 4, duration = 5 }
+local LIST_SLOTS_AUCTION = { buyNow = 4, scope = 5, duration = 6 }
+
+---LIST: count, sale mode, then the price, scope and duration selectors of the chosen sale mode
 function GlobalMarketAnimalDialog:setupListMode()
     -- Options of an earlier opening must not steer the scope of this one
-    self.options = { {}, {}, {}, {}, {} }
+    self.options = { {}, {}, {}, {}, {}, {} }
     local gm = g_currentMission ~= nil and g_currentMission.globalMarket or nil
     self.isOnlineAvailable = gm ~= nil and gm.getAreOnlineAnimalsAvailable ~= nil and gm:getAreOnlineAnimalsAvailable()
+    self.isOnlineAuctionAvailable = gm ~= nil and gm.getAreOnlineAnimalAuctionsAvailable ~= nil and gm:getAreOnlineAnimalAuctionsAvailable()
     self:setupCountOptions(nil)
     self:setOptions(2, { SALE_FIXED, SALE_AUCTION },
         { g_i18n:getText("ui_gm_animals_saleMode_fixed"), g_i18n:getText("ui_gm_animals_saleMode_auction") }, 1)
     self:setupSaleModeOptions()
+end
+
+---LIST: true if the auction sale mode is selected
+---@return boolean
+function GlobalMarketAnimalDialog:getIsAuctionSelected()
+    return self:getValue(2, SALE_FIXED) == SALE_AUCTION
+end
+
+---LIST: selector slots of the selected sale mode
+---@return table slots { scope, duration, buyNow (auctions only) }
+function GlobalMarketAnimalDialog:getListSlots()
+    return self:getIsAuctionSelected() and LIST_SLOTS_AUCTION or LIST_SLOTS_FIXED
 end
 
 ---LIST: count selector (1); online listings carry at most GlobalMarket.ANIMAL_ONLINE.MAX_ANIMALS animals
@@ -308,21 +325,45 @@ function GlobalMarketAnimalDialog:setupCountOptions(keepCount)
     self:setOptions(1, counts, countTexts, index)
 end
 
----LIST: true if a fixed-price listing goes to the online market (#37)
+---LIST: true if the listing goes to the online market
 ---@return boolean
 function GlobalMarketAnimalDialog:getIsOnlineSelected()
-    return self.mode == GlobalMarketAnimalDialog.MODE_LIST and self.isOnlineAvailable == true
-        and self.options[2] ~= nil and self:getValue(2, SALE_FIXED) == SALE_FIXED and self:getValue(4, false) == true
+    if self.mode ~= GlobalMarketAnimalDialog.MODE_LIST then
+        return false
+    end
+    local isAvailable = self:getIsAuctionSelected() and self.isOnlineAuctionAvailable or self.isOnlineAvailable
+    return isAvailable == true and self:getValue(self:getListSlots().scope, false) == true
 end
 
----LIST (fixed price): duration selector (5) in in-game months (local) or real-time hours (online)
+---LIST: scope selector (Local / Online); Online only while the online market offers the sale mode
+function GlobalMarketAnimalDialog:setupScopeOptions()
+    local isAvailable = self:getIsAuctionSelected() and self.isOnlineAuctionAvailable or self.isOnlineAvailable
+    local scopes = { false }
+    local scopeTexts = { g_i18n:getText("ui_gm_scope_local") }
+    if isAvailable then
+        table.insert(scopes, true)
+        table.insert(scopeTexts, g_i18n:getText("ui_gm_scope_online"))
+    end
+    self:setOptions(self:getListSlots().scope, scopes, scopeTexts, 1)
+end
+
+---LIST: duration selector. Fixed price: in-game months (local) or real-time hours (online);
+---auctions: 6 to 48 hours, in-game (local) or real time (online)
 function GlobalMarketAnimalDialog:setupDurationOptions()
+    local isOnline = self:getIsOnlineSelected()
+    local hoursKey = isOnline and "ui_gm_vehicles_durationHours" or "ui_gm_animals_durationHours"
     local values, texts, default = {}, {}, GlobalMarketAnimalDialog.DEFAULT_DURATION
-    if self:getIsOnlineSelected() then
+    if self:getIsAuctionSelected() then
+        default = GlobalMarketAnimalDialog.DEFAULT_AUCTION_HOURS
+        for _, hours in ipairs(GlobalMarketAuction.CONFIG.DURATIONS) do
+            table.insert(values, hours)
+            table.insert(texts, string.format(g_i18n:getText(hoursKey), hours))
+        end
+    elseif isOnline then
         default = GlobalMarketAnimalDialog.DEFAULT_ONLINE_HOURS
         for _, hours in ipairs(GlobalMarket.ANIMAL_ONLINE.DURATION_HOURS) do
             table.insert(values, hours)
-            table.insert(texts, string.format(g_i18n:getText("ui_gm_animals_durationHours"), hours))
+            table.insert(texts, string.format(g_i18n:getText(hoursKey), hours))
         end
     else
         local cfg = GlobalMarket.ANIMAL_MARKET
@@ -331,7 +372,7 @@ function GlobalMarketAnimalDialog:setupDurationOptions()
             table.insert(texts, string.format(g_i18n:getText("ui_gm_vehicles_durationOption"), m))
         end
     end
-    self:setOptions(5, values, texts, getClosestIndex(values, default))
+    self:setOptions(self:getListSlots().duration, values, texts, getClosestIndex(values, default))
 end
 
 ---LIST: dealer value of the selected count (what the dealer would pay)
@@ -361,35 +402,21 @@ function GlobalMarketAnimalDialog:getListDealerNewPrice()
     return (animalSystem:getAnimalBuyPrice(subTypeIndex, cluster.age) or 0) * count + cluster:getTranportationFee(count)
 end
 
----LIST: builds price (3), duration (4) and, for auctions, buy-now (5) for the selected sale mode
+---LIST: builds price (3), for auctions the buy-now price (4), then scope and duration for the selected sale mode
 function GlobalMarketAnimalDialog:setupSaleModeOptions()
-    local isAuction = (self:getValue(2, SALE_FIXED) == SALE_AUCTION)
-    if isAuction then
+    if self:getIsAuctionSelected() then
         local acfg = GlobalMarketAuction.CONFIG
         local factors = buildFactorOptions(acfg.START_FACTOR_MIN, acfg.START_FACTOR_MAX)
         self:setPriceOptions(factors, getClosestIndex(factors, 0.8))
-        local hoursTexts = {}
-        for _, hours in ipairs(acfg.DURATIONS) do
-            table.insert(hoursTexts, string.format(g_i18n:getText("ui_gm_animals_durationHours"), hours))
-        end
-        self:setOptions(4, acfg.DURATIONS, hoursTexts, getClosestIndex(acfg.DURATIONS, GlobalMarketAnimalDialog.DEFAULT_AUCTION_HOURS))
         self:setupBuyNowOptions()
-        self:applyLayout(5)
     else
         local cfg = GlobalMarket.ANIMAL_MARKET
         local factors = buildFactorOptions(cfg.PRICE_FACTOR_MIN, cfg.PRICE_FACTOR_MAX)
         self:setPriceOptions(factors, getClosestIndex(factors, 1))
-        -- Scope (#37): own selector directly above the duration, like the other create dialogs
-        local scopes = { false }
-        local scopeTexts = { g_i18n:getText("ui_gm_scope_local") }
-        if self.isOnlineAvailable then
-            table.insert(scopes, true)
-            table.insert(scopeTexts, g_i18n:getText("ui_gm_scope_online"))
-        end
-        self:setOptions(4, scopes, scopeTexts, 1)
-        self:setupDurationOptions()
-        self:applyLayout(5)
     end
+    self:setupScopeOptions()
+    self:setupDurationOptions()
+    self:applyLayout(self:getListSlots().duration)
 end
 
 ---LIST: price selector (3) with euro amounts for the selected count
@@ -397,8 +424,7 @@ end
 ---@param index number
 function GlobalMarketAnimalDialog:setPriceOptions(factors, index)
     local value = self:getListDealerValue()
-    local isAuction = (self:getValue(2, SALE_FIXED) == SALE_AUCTION)
-    local key = isAuction and "ui_gm_animals_startPriceOption" or "ui_gm_vehicles_priceOption"
+    local key = self:getIsAuctionSelected() and "ui_gm_animals_startPriceOption" or "ui_gm_vehicles_priceOption"
     local texts = {}
     for _, factor in ipairs(factors) do
         table.insert(texts, string.format(g_i18n:getText(key), math.floor(factor * 100 + 0.5), money(value * factor)))
@@ -406,7 +432,7 @@ function GlobalMarketAnimalDialog:setPriceOptions(factors, index)
     self:setOptions(3, factors, texts, index)
 end
 
----LIST (auction): buy-now selector (5): off, or start price + one step up to the maximum
+---LIST (auction): buy-now selector (4): off, or start price + one step up to the maximum
 ---@param keepFactor number|nil Factor to keep selected if still valid
 function GlobalMarketAnimalDialog:setupBuyNowOptions(keepFactor)
     local acfg = GlobalMarketAuction.CONFIG
@@ -422,7 +448,22 @@ function GlobalMarketAnimalDialog:setupBuyNowOptions(keepFactor)
     if keepFactor ~= nil and keepFactor > 0 then
         index = getClosestIndex(options, keepFactor)
     end
-    self:setOptions(5, options, texts, index)
+    self:setOptions(LIST_SLOTS_AUCTION.buyNow, options, texts, index)
+end
+
+---LIST: euro amounts follow the count (price and, for auctions, buy-now)
+function GlobalMarketAnimalDialog:refreshListAmounts()
+    self:setPriceOptions(self.options[3], self:getSelector(3):getState())
+    if self:getIsAuctionSelected() then
+        self:setupBuyNowOptions(self:getValue(LIST_SLOTS_AUCTION.buyNow, 0))
+    end
+end
+
+---LIST: the scope changed; online caps the count and runs on real-time hours
+function GlobalMarketAnimalDialog:onListScopeChanged()
+    self:setupCountOptions(self:getValue(1, 1))
+    self:refreshListAmounts()
+    self:setupDurationOptions()
 end
 
 -- =========================================================================
@@ -506,7 +547,8 @@ function GlobalMarketAnimalDialog:getBidBase()
     local auction = listing.auction
     local baseValue = GlobalMarketAnimalListings.getDealerValue(listing.snapshot) or 0
     local reserved = 0
-    if auction.highFactor ~= nil and not auction.highIsNpc and auction.highFarmId == self.args.farmId then
+    -- Online every bid is held on its own until its refund, so a raise needs the full amount
+    if not listing.isOnline and auction.highFactor ~= nil and not auction.highIsNpc and auction.highFarmId == self.args.farmId then
         reserved = GlobalMarketAuction.getAmount(auction.highFactor, baseValue)
     end
     return baseValue, reserved
@@ -572,8 +614,8 @@ function GlobalMarketAnimalDialog:updateReceipt()
         local amount = math.floor(value * factor + 0.5)
         self:setReceiptRow(1, g_i18n:getText("ui_gm_vehicles_receipt_dealer"), money(value), COLOR_MUTED)
         self:setReceiptRow(2, g_i18n:getText("ui_gm_animals_receipt_newPrice"), formatNewPrice(self:getListDealerNewPrice()), COLOR_MUTED)
-        if self:getValue(2, SALE_FIXED) == SALE_AUCTION then
-            local buyNow = self:getValue(5, 0)
+        if self:getIsAuctionSelected() then
+            local buyNow = self:getValue(self:getListSlots().buyNow, 0)
             self:setReceiptRow(3, g_i18n:getText("ui_gm_animals_receipt_buyNow"),
                 (buyNow > 0) and money(value * buyNow) or g_i18n:getText("ui_gm_animals_buyNowNone"), COLOR_MUTED)
             self:setReceiptRow("total", g_i18n:getText("ui_gm_animals_receipt_startPrice"), money(amount), getFactorColor(factor), COLOR_WHITE)
@@ -681,12 +723,7 @@ end
 
 function GlobalMarketAnimalDialog:onClickSelector1(state)
     if self.mode == GlobalMarketAnimalDialog.MODE_LIST then
-        -- Euro amounts follow the count
-        local isAuction = (self:getValue(2, SALE_FIXED) == SALE_AUCTION)
-        self:setPriceOptions(self.options[3], self:getSelector(3):getState())
-        if isAuction then
-            self:setupBuyNowOptions(self:getValue(5, 0))
-        end
+        self:refreshListAmounts()
     elseif self.mode == GlobalMarketAnimalDialog.MODE_BUY then
         self:updateBarnOptions()
     end
@@ -699,32 +736,40 @@ function GlobalMarketAnimalDialog:onClickSelector2(state)
         local keepCount = self:getValue(1, 1)
         self:setupSaleModeOptions()
         self:setupCountOptions(keepCount)
-        self:onClickSelector1(self:getSelector(1):getState())
+        self:refreshListAmounts()
+        self:updateReceipt()
         return
     end
     self:updateReceipt()
 end
 
 function GlobalMarketAnimalDialog:onClickSelector3(state)
-    if self.mode == GlobalMarketAnimalDialog.MODE_LIST and self:getValue(2, SALE_FIXED) == SALE_AUCTION then
+    if self.mode == GlobalMarketAnimalDialog.MODE_LIST and self:getIsAuctionSelected() then
         -- The buy-now price must stay above the start price
-        self:setupBuyNowOptions(self:getValue(5, 0))
+        self:setupBuyNowOptions(self:getValue(self:getListSlots().buyNow, 0))
+    end
+    self:updateReceipt()
+end
+
+---Selectors 4 to 6: in LIST mode one of them is the scope, depending on the sale mode
+---@param index number
+function GlobalMarketAnimalDialog:onClickLowerSelector(index)
+    if self.mode == GlobalMarketAnimalDialog.MODE_LIST and index == self:getListSlots().scope then
+        self:onListScopeChanged()
     end
     self:updateReceipt()
 end
 
 function GlobalMarketAnimalDialog:onClickSelector4(state)
-    if self.mode == GlobalMarketAnimalDialog.MODE_LIST and self:getValue(2, SALE_FIXED) == SALE_FIXED then
-        -- Scope changed: online caps the count and runs on real-time hours
-        self:setupCountOptions(self:getValue(1, 1))
-        self:setPriceOptions(self.options[3], self:getSelector(3):getState())
-        self:setupDurationOptions()
-    end
-    self:updateReceipt()
+    self:onClickLowerSelector(4)
 end
 
 function GlobalMarketAnimalDialog:onClickSelector5(state)
-    self:updateReceipt()
+    self:onClickLowerSelector(5)
+end
+
+function GlobalMarketAnimalDialog:onClickSelector6(state)
+    self:onClickLowerSelector(6)
 end
 
 function GlobalMarketAnimalDialog:onClickOk()
@@ -735,23 +780,25 @@ function GlobalMarketAnimalDialog:onClickOk()
     local M = GlobalMarketAnimalDialog
     if self.mode == M.MODE_LIST then
         if args.source ~= nil and args.cluster ~= nil then
-            if self:getValue(2, SALE_FIXED) == SALE_AUCTION then
+            local slots = self:getListSlots()
+            local isOnline = self:getIsOnlineSelected()
+            if self:getIsAuctionSelected() then
                 AnimalMarketActionEvent.dispatch(AnimalMarketActionEvent.ACTION_AUCTION_CREATE, args.farmId, {
                     object = args.source,
                     clusterId = args.cluster.id,
                     numAnimals = self:getValue(1, 1),
                     priceFactor = self:getValue(3, 1),
-                    durationMonths = self:getValue(4, M.DEFAULT_AUCTION_HOURS),
-                    months = self:getValue(5, 0)
+                    durationMonths = self:getValue(slots.duration, M.DEFAULT_AUCTION_HOURS),
+                    months = self:getValue(slots.buyNow, 0),
+                    isOnline = isOnline
                 })
             else
-                local isOnline = self:getIsOnlineSelected()
                 AnimalMarketActionEvent.dispatch(AnimalMarketActionEvent.ACTION_CREATE, args.farmId, {
                     object = args.source,
                     clusterId = args.cluster.id,
                     numAnimals = self:getValue(1, 1),
                     priceFactor = self:getValue(3, 1),
-                    durationMonths = self:getValue(5, isOnline and M.DEFAULT_ONLINE_HOURS or M.DEFAULT_DURATION),
+                    durationMonths = self:getValue(slots.duration, isOnline and M.DEFAULT_ONLINE_HOURS or M.DEFAULT_DURATION),
                     isOnline = isOnline
                 })
             end
@@ -767,11 +814,15 @@ function GlobalMarketAnimalDialog:onClickOk()
     elseif self.mode == M.MODE_BID then
         if args.listing ~= nil then
             local factor, isBuyNow = self:getSelectedBid()
+            -- Online auctions are addressed by their backend ID
+            local isOnline = args.listing.isOnline == true
+            local remoteId = isOnline and args.listing.remoteId or nil
             if isBuyNow then
-                AnimalMarketActionEvent.dispatch(AnimalMarketActionEvent.ACTION_AUCTION_BUY_NOW, args.farmId, { targetId = args.listing.id })
+                AnimalMarketActionEvent.dispatch(AnimalMarketActionEvent.ACTION_AUCTION_BUY_NOW, args.farmId,
+                    { targetId = args.listing.id, isOnline = isOnline, remoteId = remoteId })
             else
                 AnimalMarketActionEvent.dispatch(AnimalMarketActionEvent.ACTION_AUCTION_BID, args.farmId,
-                    { targetId = args.listing.id, priceFactor = factor })
+                    { targetId = args.listing.id, priceFactor = factor, isOnline = isOnline, remoteId = remoteId })
             end
         end
     elseif args.listing ~= nil then

@@ -210,7 +210,8 @@ function GlobalMarket:updateAnimalAuctionNpcs(hours)
     end
     local open = {}
     for _, listing in ipairs(self.animalListings or {}) do
-        if GlobalMarket.getIsAnimalAuction(listing) and listing.status == GlobalMarket.ANIMAL_LISTING_STATUS.OPEN
+        -- NPC bidders stay local: online auctions only get bids from players
+        if GlobalMarket.getIsAnimalAuction(listing) and not listing.isOnline and listing.status == GlobalMarket.ANIMAL_LISTING_STATUS.OPEN
             and GlobalMarketAnimalListings.getIsResolved(listing.snapshot) then
             if listing.auction.npcBidders == nil then
                 generateBidders(self, listing, level)

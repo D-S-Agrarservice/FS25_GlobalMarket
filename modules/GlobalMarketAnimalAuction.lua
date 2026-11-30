@@ -56,11 +56,13 @@ end
 ---@param startFactor number Start price relative to the dealer value
 ---@param buyNowFactor number|nil Buy-now price (0/nil = none)
 ---@param durationHours number 6 / 12 / 24 / 48
+---@param isOnline boolean|nil Online auction (spec 3.8): the duration is real time
 ---@return table|nil listing
 ---@return string|nil reason
-function GlobalMarket:createAnimalAuction(source, clusterId, numAnimals, farmId, startFactor, buyNowFactor, durationHours)
+function GlobalMarket:createAnimalAuction(source, clusterId, numAnimals, farmId, startFactor, buyNowFactor, durationHours, isOnline)
     return self:createAnimalListing(source, clusterId, numAnimals, farmId, startFactor, 1,
-        { startFactor = startFactor, buyNowFactor = buyNowFactor, durationHours = durationHours })
+        { startFactor = startFactor, buyNowFactor = buyNowFactor, durationHours = durationHours },
+        isOnline and durationHours or nil)
 end
 
 ---Returns the base value (dealer value of the escrowed animals) of an auction listing
@@ -93,6 +95,10 @@ function GlobalMarket:getAnimalAuctionForBid(listingId, farmId)
     end
     if not GlobalMarket.getIsAnimalAuction(listing) then
         return nil, nil, "notAuction"
+    end
+    -- Online auctions are run by the backend, bids go through PLACE_BID
+    if listing.isOnline then
+        return nil, nil, "listingBusy"
     end
     if listing.status ~= GlobalMarket.ANIMAL_LISTING_STATUS.OPEN then
         return nil, nil, "listingBusy"
@@ -250,7 +256,7 @@ function GlobalMarket:updateAnimalAuctionsHourly(monthDelta)
     local npcChanged = (self.updateAnimalAuctionNpcs ~= nil) and self:updateAnimalAuctionNpcs(hours) or false
     local ended = {}
     for _, listing in ipairs(self.animalListings or {}) do
-        if GlobalMarket.getIsAnimalAuction(listing) and listing.status == GlobalMarket.ANIMAL_LISTING_STATUS.OPEN
+        if GlobalMarket.getIsAnimalAuction(listing) and not listing.isOnline and listing.status == GlobalMarket.ANIMAL_LISTING_STATUS.OPEN
             and GlobalMarketAuction.tick(listing.auction, hours) then
             table.insert(ended, listing)
         end
@@ -268,7 +274,8 @@ end
 function GlobalMarket:cleanupAnimalAuctionsForDeletedFarm(farmId)
     local changed = false
     for _, listing in ipairs(self.animalListings or {}) do
-        if GlobalMarket.getIsAnimalAuction(listing) then
+        -- Bids on online auctions hold money on the bidders' servers, not here
+        if GlobalMarket.getIsAnimalAuction(listing) and not listing.isOnline then
             local auction = listing.auction
             if not listing.isNpc and listing.sellerFarmId == farmId then
                 GlobalMarketAuction.refundHighBid(auction, AUCTION_MONEY)

@@ -2,7 +2,7 @@
 <!-- ========================================================================================= -->
 <!-- FS25_GlobalMarket - GlobalMarketAnimalDialog.xml                                          -->
 <!-- Livestock market (#15): dialog to list own animals (fixed price or auction), to buy a     -->
-<!-- listing, to sell to a great demand or to bid on an auction. Up to five selectors; the     -->
+<!-- listing, to sell to a great demand or to bid on an auction. Up to six selectors; the      -->
 <!-- dialog height and the receipt position follow the number of visible selectors.           -->
 <!-- Reuses the receipt/dropdown profiles registered by GlobalMarketContractDialog.xml.        -->
 <!-- Author: D-S-Agrarservice                                                                  -->
@@ -44,6 +44,10 @@
                 <Text profile="fs25_multiTextOptionText" name="text" absoluteSizeOffset="90px 0px" position="15px 0px" />
             </MultiTextOption>
 
+            <MultiTextOption profile="globalMarketADropdown6" id="selector6" onClick="onClickSelector6">
+                <Text profile="fs25_multiTextOptionText" name="text" absoluteSizeOffset="90px 0px" position="15px 0px" />
+            </MultiTextOption>
+
             <!-- Moved below the last visible selector by GlobalMarketAnimalDialog:applyLayout -->
             <GuiElement profile="globalMarketAReceiptBox" id="receiptBox">
                 <Bitmap profile="globalMarketCReceiptCardBg" />
@@ -80,6 +84,10 @@
         <Profile name="globalMarketADropdown5" extends="fs25_multiTextOption" with="anchorTopCenter">
             <width value="460px" />
             <position value="0px -274px" />
+        </Profile>
+        <Profile name="globalMarketADropdown6" extends="fs25_multiTextOption" with="anchorTopCenter">
+            <width value="460px" />
+            <position value="0px -320px" />
         </Profile>
         <Profile name="globalMarketAReceiptBox" extends="emptyPanel" with="anchorTopCenter">
             <size value="536px 172px" />

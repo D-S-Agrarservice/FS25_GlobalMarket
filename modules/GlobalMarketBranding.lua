@@ -81,6 +81,8 @@ function GlobalMarket:initBrandingState()
     self.onlineVehiclesSupported = false
     self.localExeAnimalsSupported = false
     self.onlineAnimalsSupported = false
+    self.localExeAnimalAuctionsSupported = false
+    self.onlineAnimalAuctionsSupported = false
     self.brandingLogoReloadPending = false
     self.debugBrandingOverrideActive = false
     self.debugBrandingMarketName = nil
@@ -137,12 +139,14 @@ function GlobalMarket:readHeartbeatBranding(xmlFile)
     local vehiclesSup = xmlFile:getBool("globalMarketOnline#vehiclesSupported", false) == true
     -- Stage 4 cross-server animal market (#37, spec 3.7)
     local animalsSup = xmlFile:getBool("globalMarketOnline#animalsSupported", false) == true
+    local animalAuctionsSup = xmlFile:getBool("globalMarketOnline#animalAuctionsSupported", false) == true
 
     local changed = (cleanName ~= self.localExeMarketName)
         or (isPrivate ~= self.localExeIsPrivateMarket)
         or (contractsSup ~= self.localExeContractsSupported)
         or (vehiclesSup ~= self.localExeVehiclesSupported)
         or (animalsSup ~= self.localExeAnimalsSupported)
+        or (animalAuctionsSup ~= self.localExeAnimalAuctionsSupported)
         or logoChanged
 
     self.localExeMarketName = cleanName
@@ -152,6 +156,7 @@ function GlobalMarket:readHeartbeatBranding(xmlFile)
     self.localExeContractsSupported = contractsSup
     self.localExeVehiclesSupported = vehiclesSup
     self.localExeAnimalsSupported = animalsSup
+    self.localExeAnimalAuctionsSupported = animalAuctionsSup
 
     if logoChanged then
         self.brandingLogoReloadPending = true
@@ -175,6 +180,7 @@ function GlobalMarket:clearLocalBranding()
         or (self.localExeContractsSupported == true)
         or (self.localExeVehiclesSupported == true)
         or (self.localExeAnimalsSupported == true)
+        or (self.localExeAnimalAuctionsSupported == true)
 
     self.localExeMarketName = nil
     self.localExeIsPrivateMarket = false
@@ -183,6 +189,7 @@ function GlobalMarket:clearLocalBranding()
     self.localExeContractsSupported = false
     self.localExeVehiclesSupported = false
     self.localExeAnimalsSupported = false
+    self.localExeAnimalAuctionsSupported = false
     if self.clearMarketProfiles ~= nil then
         self:clearMarketProfiles()
     end
@@ -314,7 +321,7 @@ function GlobalMarket:selectNextDataHostConnection()
     return pickBestCandidate(false)
 end
 
-function GlobalMarket:handleClientExeStatus(connection, isExeRunning, hasBackendConnection, marketName, isPrivateMarket, contractsSupported, vehiclesSupported, animalsSupported)
+function GlobalMarket:handleClientExeStatus(connection, isExeRunning, hasBackendConnection, marketName, isPrivateMarket, contractsSupported, vehiclesSupported, animalsSupported, animalAuctionsSupported)
     if not g_currentMission:getIsServer() or connection == nil then return end
 
     self.clientExeStates = self.clientExeStates or {}
@@ -327,6 +334,7 @@ function GlobalMarket:handleClientExeStatus(connection, isExeRunning, hasBackend
         contractsSupported = (contractsSupported == true),
         vehiclesSupported = (vehiclesSupported == true),
         animalsSupported = (animalsSupported == true),
+        animalAuctionsSupported = (animalAuctionsSupported == true),
         readySeq = (prevState ~= nil) and prevState.readySeq or nil
     }
     local eligible = (self.isClientEligibleForSessionMarket == nil) or self:isClientEligibleForSessionMarket(state)
@@ -394,7 +402,8 @@ function GlobalMarket:applyDataHostBranding(hostState)
         self:setOnlineVehiclesSupported(hostState ~= nil and hostState.vehiclesSupported == true)
     end
     if self.setOnlineAnimalsSupported ~= nil then
-        self:setOnlineAnimalsSupported(hostState ~= nil and hostState.animalsSupported == true)
+        self:setOnlineAnimalsSupported(hostState ~= nil and hostState.animalsSupported == true,
+            hostState ~= nil and hostState.animalAuctionsSupported == true)
     end
 end
 
@@ -435,7 +444,7 @@ function GlobalMarket:updateActiveDataHostBranding(connection)
         self:setOnlineVehiclesSupported(hostState.vehiclesSupported == true)
     end
     if self.setOnlineAnimalsSupported ~= nil then
-        self:setOnlineAnimalsSupported(hostState.animalsSupported == true)
+        self:setOnlineAnimalsSupported(hostState.animalsSupported == true, hostState.animalAuctionsSupported == true)
     end
 
     local newPrivName = GlobalMarketBranding.getStatePrivateMarketName(hostState)
@@ -538,7 +547,7 @@ function GlobalMarket:clearOnlineMarketBranding()
         self:setOnlineVehiclesSupported(false)
     end
     if self.setOnlineAnimalsSupported ~= nil then
-        self:setOnlineAnimalsSupported(false)
+        self:setOnlineAnimalsSupported(false, false)
     end
 end
 

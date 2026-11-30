@@ -47,6 +47,14 @@ function GlobalMarket:readAnimalSyncXml(xmlFile)
                 priceFactor = xmlFile:getFloat(key .. "#priceFactor", 1),
                 remainingSeconds = math.max(0, xmlFile:getInt(key .. "#remainingSeconds", 0)),
                 status = string.upper(xmlFile:getString(key .. "#status", "OPEN")),
+                -- Auction fields (spec 3.8); the highest bidder is only named on its own server
+                startFactor = xmlFile:getFloat(key .. "#startFactor", 0),
+                buyNowFactor = xmlFile:getFloat(key .. "#buyNowFactor", 0),
+                buyNowAvailable = xmlFile:getBool(key .. "#buyNowAvailable", false),
+                highFactor = xmlFile:getFloat(key .. "#highFactor", 0),
+                bidCount = math.max(0, xmlFile:getInt(key .. "#bidCount", 0)),
+                highBidServerId = xmlFile:getString(key .. "#highBidServerId", ""),
+                highBidFarmId = math.max(0, xmlFile:getInt(key .. "#highBidFarmId", 0)),
                 snapshot = snapshot
             })
         end
@@ -93,6 +101,8 @@ function GlobalMarket:readAnimalSyncXml(xmlFile)
                 buyActionId = xmlFile:getString(key .. "#buyActionId", ""),
                 priceFactor = xmlFile:getFloat(key .. "#priceFactor", 1),
                 otherName = xmlFile:getString(key .. "#buyerName", xmlFile:getString(key .. "#sellerName", "")),
+                bidActionId = xmlFile:getString(key .. "#bidActionId", ""),
+                reason = string.upper(xmlFile:getString(key .. "#reason", "")),
                 subTypeName = subTypeName or "",
                 snapshot = snapshot
             })
@@ -169,10 +179,23 @@ function GlobalMarket:findOnlineAnimalListingByAction(actionId)
     return nil, nil
 end
 
+-- Auction rejections (spec 3.8) that have a local text already
+local AUCTION_REJECT_CODES = {
+    BID_TOO_LOW = "bidTooLow",
+    AUCTION_HAS_BIDS = "auctionHasBids",
+    BUY_NOW_UNAVAILABLE = "buyNowUnavailable",
+    NOT_AN_AUCTION = "notAuction",
+    OWN_LISTING = "ownListing",
+    LISTING_NOT_FOUND = "listingNotFound"
+}
+
 ---Returns the notice code of a backend rejection (a text of its own if the farm can act on the reason)
 ---@param reason string|nil
 ---@return string code
 function GlobalMarketAnimalOnline.getRejectCode(reason)
+    if AUCTION_REJECT_CODES[reason] ~= nil then
+        return AUCTION_REJECT_CODES[reason]
+    end
     if reason == "LIMIT_REACHED" or reason == "EXPIRED" or reason == "RATE_LIMITED" or reason == "CONTENT_NOT_SUPPORTED" then
         return "online_" .. reason
     end
@@ -193,7 +216,7 @@ GlobalMarketAnimalOnline.notifyResult = notifyResult
 ---@param result table
 ---@return boolean handled
 function GlobalMarket:applyAnimalIdentityRejection(result)
-    local buy = (self.pendingAnimalBuys or {})[result.actionId]
+    local buy = (self.pendingAnimalBuys or {})[result.actionId] or (self.animalBids or {})[result.actionId]
     local listing = self:findOnlineAnimalListingByAction(result.actionId)
     local farmId = (buy ~= nil and buy.farmId) or (listing ~= nil and listing.sellerFarmId) or nil
     -- Repeated requests for the same listing only raise the rate-limited savegame-wide notice
@@ -213,6 +236,10 @@ end
 function GlobalMarket:applyAnimalActionResult(result)
     if result.status ~= "ACCEPTED" and result.reason == GlobalMarketServerIdentity.REASON_SECRET_INVALID then
         return self:applyAnimalIdentityRejection(result)
+    end
+    -- Bids and buy-now on online auctions (spec 3.8)
+    if (result.subAction == "PLACE_BID" or result.subAction == "BUY_LISTING") and (self.animalBids or {})[result.actionId] ~= nil then
+        return self:applyAnimalBidResult(result)
     end
     if result.subAction == "BUY_LISTING" and self.applyAnimalBuyResult ~= nil then
         return self:applyAnimalBuyResult(result)
@@ -333,6 +360,7 @@ local function storeRemoteListings(gm, remote)
         local known = current[i]
         isSame = isSame and known.remoteId == entry.remoteId and known.status == entry.status
             and known.priceFactor == entry.priceFactor and known.sellerName == entry.sellerName
+            and GlobalMarketAnimalOnline.getAuctionKey(known) == GlobalMarketAnimalOnline.getAuctionKey(entry)
     end
     if not isSame then
         gm.onlineAnimalListings = remote
@@ -351,6 +379,7 @@ function GlobalMarket:applyAnimalListingSnapshot(entries)
     local S = GlobalMarket.ANIMAL_LISTING_STATUS
     local cfg = GlobalMarket.ANIMAL_MARKET
     local ownServerId = self:ensureServerInstanceId()
+    local auctionsAvailable = self:getAreOnlineAnimalAuctionsAvailable()
     local ownByRemote, ownByCreate = {}, {}
     local remote = {}
     local changed = false
@@ -364,9 +393,10 @@ function GlobalMarket:applyAnimalListingSnapshot(entries)
             if entry.createActionId ~= "" then
                 ownByCreate[entry.createActionId] = entry
             end
-        elseif entry.sellerServerId == "" and entry.status == "OPEN" and entry.saleMode == "FIXED" and entry.snapshot ~= nil then
+        elseif entry.sellerServerId == "" and entry.status == "OPEN" and entry.snapshot ~= nil
+            and (entry.saleMode == "FIXED" or (entry.saleMode == "AUCTION" and auctionsAvailable)) then
             -- Only breeds that exist on this server (readAnimalsXml)
-            table.insert(remote, {
+            local listing = {
                 id = 0,
                 uid = entry.remoteId,
                 remoteId = entry.remoteId,
@@ -382,7 +412,13 @@ function GlobalMarket:applyAnimalListingSnapshot(entries)
                 monthsRemaining = 0,
                 remainingSeconds = entry.remainingSeconds,
                 snapshot = entry.snapshot
-            })
+            }
+            if entry.saleMode == "AUCTION" then
+                listing.saleMode = "AUCTION"
+                listing.auction = GlobalMarketAnimalOnline.buildAuctionState(self, entry, nil)
+                listing.priceFactor = GlobalMarketAuction.getCurrentFactor(listing.auction)
+            end
+            table.insert(remote, listing)
         end
     end
 
@@ -403,6 +439,13 @@ function GlobalMarket:applyAnimalListingSnapshot(entries)
             elseif listing.status == S.OPEN and entry ~= nil then
                 listing.remainingSeconds = entry.remainingSeconds
             end
+            -- Own online auction: bids come from the backend
+            if entry ~= nil and GlobalMarket.getIsAnimalAuction(listing) then
+                local before = GlobalMarketAnimalOnline.getAuctionKey(listing)
+                listing.auction = GlobalMarketAnimalOnline.buildAuctionState(self, entry, listing.auction)
+                listing.priceFactor = GlobalMarketAuction.getCurrentFactor(listing.auction)
+                changed = changed or before ~= GlobalMarketAnimalOnline.getAuctionKey(listing)
+            end
         end
     end
 
@@ -410,6 +453,46 @@ function GlobalMarket:applyAnimalListingSnapshot(entries)
 
     -- Admin switch off or offline: own listings are still reconciled, foreign ones are not shown
     return storeRemoteListings(self, self:getAreOnlineAnimalsAvailable() and remote or {}) or changed
+end
+
+---Builds the auction state of an online auction listing from a board entry (spec 3.8). Uses the
+---fields of GlobalMarketAuction, so dialog, list and clients work as with local auctions.
+---@param gm table
+---@param entry table Parsed board entry
+---@param auction table|nil Existing state of an own listing (start and buy-now are kept)
+---@return table auction
+function GlobalMarketAnimalOnline.buildAuctionState(gm, entry, auction)
+    local cfg = GlobalMarketAuction.CONFIG
+    auction = auction or {}
+    local startFactor = (entry.startFactor or 0) > 0 and entry.startFactor or (auction.startFactor or entry.priceFactor or 1)
+    auction.startFactor = math.max(cfg.START_FACTOR_MIN, math.min(cfg.START_FACTOR_MAX, startFactor))
+    auction.buyNowFactor = ((entry.buyNowFactor or 0) > 0 and entry.buyNowAvailable) and entry.buyNowFactor or nil
+    auction.highFactor = (entry.highFactor or 0) > 0 and entry.highFactor or nil
+    auction.bidCount = entry.bidCount or 0
+    auction.hoursRemaining = (entry.remainingSeconds or 0) / 3600
+    local isOwnHigh = entry.highBidServerId ~= "" and entry.highBidServerId == gm:ensureServerInstanceId()
+    auction.highFarmId = isOwnHigh and entry.highBidFarmId or nil
+    auction.highIsNpc = false
+    auction.highReserved = 0
+    auction.bidders = gm:getOnlineAnimalBidFarms(entry.remoteId)
+    return auction
+end
+
+---Returns a comparable key of the auction state of a listing ("" for fixed prices)
+---@param listing table
+---@return string
+function GlobalMarketAnimalOnline.getAuctionKey(listing)
+    local auction = listing.auction
+    if auction == nil then
+        return ""
+    end
+    local bidders = {}
+    for farmId in pairs(auction.bidders or {}) do
+        table.insert(bidders, farmId)
+    end
+    table.sort(bidders)
+    return string.format("%s|%s|%d|%s|%s", tostring(auction.highFactor), tostring(auction.buyNowFactor), auction.bidCount or 0,
+        tostring(auction.highFarmId), table.concat(bidders, ","))
 end
 
 ---Server: drops the foreign online listings (offline, admin switch off)

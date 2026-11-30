@@ -22,19 +22,24 @@ GlobalMarket.ANIMAL_ONLINE = {
 -- CAPABILITY & ADMIN SWITCH
 -- =========================================================================
 
----Server: stores the animalsSupported capability of the active Data-Host and informs clients on change
+---Server: stores the animalsSupported / animalAuctionsSupported capabilities of the active Data-Host
+---and informs clients on change
 ---@param supported boolean
-function GlobalMarket:setOnlineAnimalsSupported(supported)
+---@param auctionsSupported boolean|nil
+function GlobalMarket:setOnlineAnimalsSupported(supported, auctionsSupported)
     if g_server == nil then
         return
     end
     supported = (supported == true)
-    if (self.onlineAnimalsSupported == true) == supported then
+    auctionsSupported = supported and auctionsSupported == true
+    if (self.onlineAnimalsSupported == true) == supported and (self.onlineAnimalAuctionsSupported == true) == auctionsSupported then
         return
     end
     self.onlineAnimalsSupported = supported
+    self.onlineAnimalAuctionsSupported = auctionsSupported
     if self.debugManager ~= nil then
-        self.debugManager:info("AnimalOnline: Client capability animalsSupported=%s.", tostring(supported))
+        self.debugManager:info("AnimalOnline: Client capability animalsSupported=%s, animalAuctionsSupported=%s.",
+            tostring(supported), tostring(auctionsSupported))
     end
     if self.broadcastAnimalMarketState ~= nil then
         self:broadcastAnimalMarketState()
@@ -52,10 +57,21 @@ function GlobalMarket:getAreOnlineAnimalsAvailable()
         and self:getIsMarketOnline() and self.onlineAnimalsSupported == true
 end
 
----Client: applies the availability flag received with the animal market state
+---Returns true when animals may also be auctioned across servers right now (spec 3.8)
+---@return boolean
+function GlobalMarket:getAreOnlineAnimalAuctionsAvailable()
+    if g_server == nil then
+        return self.onlineAnimalAuctionsAvailableSynced == true
+    end
+    return self:getAreOnlineAnimalsAvailable() and self.onlineAnimalAuctionsSupported == true
+end
+
+---Client: applies the availability flags received with the animal market state
 ---@param available boolean
-function GlobalMarket:applyOnlineAnimalsAvailable(available)
+---@param auctionsAvailable boolean|nil
+function GlobalMarket:applyOnlineAnimalsAvailable(available, auctionsAvailable)
     self.onlineAnimalsAvailableSynced = (available == true)
+    self.onlineAnimalAuctionsAvailableSynced = (auctionsAvailable == true)
 end
 
 ---Reacts to the admin setting "Online animal market" (server and clients)
@@ -157,8 +173,8 @@ end
 -- =========================================================================
 
 ---Server: sends an animalAction to the companion client of the active Data-Host
----@param payload table subAction, farmId, farmName, saleMode, priceFactor, durationHours,
----remoteId, createActionId, settlementIds, snapshot (actionId and serverId are filled in)
+---@param payload table subAction, farmId, farmName, saleMode, priceFactor, buyNowFactor, bidFactor,
+---durationHours, remoteId, createActionId, settlementIds, snapshot (actionId and serverId are filled in)
 ---@return boolean dispatched
 function GlobalMarket:dispatchAnimalAction(payload)
     if g_server == nil or payload == nil or not self:getAreOnlineAnimalsAvailable() then
@@ -208,6 +224,12 @@ function GlobalMarket:exportAnimalAction(payload)
     end
     if (payload.priceFactor or 0) > 0 then
         xmlFile:setString(key .. "#priceFactor", string.format("%.2f", payload.priceFactor))
+    end
+    if (payload.buyNowFactor or 0) > 0 then
+        xmlFile:setString(key .. "#buyNowFactor", string.format("%.2f", payload.buyNowFactor))
+    end
+    if (payload.bidFactor or 0) > 0 then
+        xmlFile:setString(key .. "#bidFactor", string.format("%.2f", payload.bidFactor))
     end
     if (payload.durationHours or 0) > 0 then
         xmlFile:setInt(key .. "#durationHours", payload.durationHours)
@@ -272,13 +294,15 @@ end
 ---@return boolean submitted
 function GlobalMarket:submitOnlineAnimalListing(listing, hours)
     local actionId = self:nextOnlineContractActionId()
+    local auction = listing.auction
     local submitted = self:dispatchAnimalAction({
         subAction = "CREATE_LISTING",
         actionId = actionId,
         farmId = listing.sellerFarmId,
         farmName = self:formatOnlineIssuerDisplayName(listing.sellerFarmId),
-        saleMode = "FIXED",
+        saleMode = (auction ~= nil) and "AUCTION" or "FIXED",
         priceFactor = listing.priceFactor,
+        buyNowFactor = (auction ~= nil) and auction.buyNowFactor or nil,
         durationHours = hours,
         snapshot = listing.snapshot
     })
@@ -379,6 +403,9 @@ function GlobalMarket:updateOnlineAnimalTimers(dt)
         for _, listing in ipairs(list) do
             if listing.isOnline and listing.status == GlobalMarket.ANIMAL_LISTING_STATUS.OPEN and (listing.remainingSeconds or 0) > 0 then
                 listing.remainingSeconds = math.max(0, listing.remainingSeconds - elapsedSec)
+                if listing.auction ~= nil then
+                    listing.auction.hoursRemaining = listing.remainingSeconds / 3600
+                end
             end
         end
     end
@@ -399,6 +426,9 @@ function GlobalMarket:updateAnimalOnline(dt)
     end
     if self.updateOnlineAnimalBuys ~= nil then
         self:updateOnlineAnimalBuys()
+    end
+    if self.updateOnlineAnimalBids ~= nil then
+        self:updateOnlineAnimalBids()
     end
     local available = self:getAreOnlineAnimalsAvailable()
     if not available and self.clearRemoteAnimalListings ~= nil then

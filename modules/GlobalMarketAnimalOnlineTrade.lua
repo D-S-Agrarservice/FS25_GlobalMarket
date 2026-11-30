@@ -51,6 +51,9 @@ function GlobalMarket:getReservedOnlineAnimalMoney(farmId)
             sum = sum + (buy.price or 0)
         end
     end
+    if self.getPendingOnlineAnimalBidMoney ~= nil then
+        sum = sum + self:getPendingOnlineAnimalBidMoney(farmId)
+    end
     return sum
 end
 
@@ -96,6 +99,9 @@ function GlobalMarket:getOnlineAnimalPurchase(remoteId, buyerFarmId, deliveryMod
     end
     if listing.status ~= GlobalMarket.ANIMAL_LISTING_STATUS.OPEN then
         return nil, "listingBusy"
+    end
+    if GlobalMarket.getIsAnimalAuction(listing) then
+        return nil, "isAuction"
     end
     if not listing.isRemote and listing.sellerFarmId == buyerFarmId then
         return nil, "ownListing"
@@ -308,13 +314,21 @@ function GlobalMarket:applyAnimalBoughtSettlement(settlement)
         return
     end
     local snapshot = settlement.snapshot
+    local auctionBid = (self.animalBids or {})[settlement.buyActionId]
     if not GlobalMarketAnimalListings.getIsResolved(snapshot) or GlobalMarketAnimalListings.getNumAnimals(snapshot) <= 0 then
-        -- Breed not on this server (any more): nothing to deliver, nothing charged
+        -- Breed not on this server (any more): nothing to deliver, nothing charged, a held bid goes back
+        if auctionBid ~= nil then
+            self:releaseOnlineAnimalBid(settlement.buyActionId)
+        end
         GlobalMarketAnimalOnline.notifyResult(self, farmId, "notAvailable")
         if self.debugManager ~= nil then
             self.debugManager:warning("AnimalOnline: LISTING_BOUGHT %s with breed '%s' not available here, dropped.",
                 settlement.settlementId, tostring(settlement.subTypeName))
         end
+        return
+    end
+    if auctionBid ~= nil then
+        self:applyOnlineAnimalAuctionWin(settlement, auctionBid)
         return
     end
 
@@ -367,6 +381,8 @@ function GlobalMarket:applyAnimalSettlements(settlements)
                     self:applyAnimalExpiredSettlement(s)
                 elseif s.type == "LISTING_BOUGHT" then
                     self:applyAnimalBoughtSettlement(s)
+                elseif s.type == "BID_REFUND" then
+                    self:applyAnimalBidRefundSettlement(s)
                 elseif self.debugManager ~= nil then
                     self.debugManager:warning("AnimalOnline: Unknown settlement type '%s' (%s) acknowledged.", s.type, s.settlementId)
                 end

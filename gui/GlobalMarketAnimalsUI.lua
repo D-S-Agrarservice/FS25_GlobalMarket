@@ -317,8 +317,8 @@ function GlobalMarketUI:applyAnimalListsFilter(allowListFocus)
                     end
                 elseif listing.status == GlobalMarket.ANIMAL_LISTING_STATUS.OPEN and self:matchesVehicleQuery(name)
                     and passesFilter(self, info, listing) then
-                    if listing.isOnline then
-                        -- Online listings (own server and other servers) carry their remaining real time
+                    if listing.isOnline and not GlobalMarket.getIsAnimalAuction(listing) then
+                        -- Online fixed-price listings carry their remaining real time (auctions show it in the price column)
                         row.name = string.format("%s %s", name, self:formatVehicleListingDuration(listing))
                     end
                     -- Auctions this farm took part in are also listed on the left ("My bids")

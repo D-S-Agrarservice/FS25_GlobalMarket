@@ -217,8 +217,22 @@ function AnimalMarketActionEvent.executeOnServer(gm, action, farmId, args, conne
     elseif action == AnimalMarketActionEvent.ACTION_AUCTION_CREATE then
         local listing
         listing, reason = gm:createAnimalAuction(args.object, args.clusterId, args.numAnimals, farmId,
-            args.priceFactor, args.months, args.durationMonths)
+            args.priceFactor, args.months, args.durationMonths, args.isOnline)
         ok = listing ~= nil
+    elseif (action == AnimalMarketActionEvent.ACTION_AUCTION_BID or action == AnimalMarketActionEvent.ACTION_AUCTION_BUY_NOW)
+        and args.isOnline then
+        -- Online auctions (spec 3.8): the backend decides, the answer follows as notice
+        local isBuyNow = (action == AnimalMarketActionEvent.ACTION_AUCTION_BUY_NOW)
+        local bid
+        bid, reason = gm:placeOnlineAnimalBid(args.remoteId, farmId, args.priceFactor, isBuyNow)
+        ok = bid ~= nil
+        if ok then
+            local listing = gm:findOnlineAnimalListingByRemoteId(args.remoteId)
+            local snapshot = (listing ~= nil) and listing.snapshot or nil
+            gm:notifyAnimalMarketRequester(connection, bid.isBuyNow and N.ONLINE_BUY_SUBMITTED or N.ONLINE_BID_SUBMITTED, "",
+                (snapshot ~= nil) and snapshot.subTypeName or "", (snapshot ~= nil) and GlobalMarketAnimalListings.getNumAnimals(snapshot) or 0,
+                bid.amount)
+        end
     elseif action == AnimalMarketActionEvent.ACTION_AUCTION_BID then
         ok, reason = gm:bidOnAnimalAuction(args.targetId, farmId, args.priceFactor)
     elseif action == AnimalMarketActionEvent.ACTION_AUCTION_BUY_NOW then
