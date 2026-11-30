@@ -319,6 +319,7 @@
         <e k="ui_gm_animals_reason_onlineUnavailable"              v="Targ zwierząt online jest obecnie niedostępny." />
         <e k="ui_gm_animals_reason_onlineRejected"                 v="Rynek online odrzucił żądanie." />
         <e k="ui_gm_animals_reason_onlineTooMany"                  v="Oferty online mają najwyżej %d zwierząt." />
+        <e k="ui_gm_animals_reason_onlineBidLimit"                 v="Twoje gospodarstwo ma już %d otwartych ofert online." />
         <e k="ui_gm_animals_notice_onlineSubmitted"                v="%s są wystawiane online." />
         <e k="ui_gm_animals_notice_onlineBuySubmitted"             v="Wysłano prośbę o zakup %s (%s). Zwierzęta pojawią się, gdy rynek online potwierdzi zakup." />
         <e k="ui_gm_animals_notice_onlineBidSubmitted"             v="Wysłano ofertę na %s (%s). Kwota zostanie zablokowana, gdy rynek online przyjmie ofertę." />
