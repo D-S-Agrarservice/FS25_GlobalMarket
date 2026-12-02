@@ -27,12 +27,12 @@ Supply contracts & direct offers:
 - Deliver on contracts from NPC buyers or other farms, or post your own purchase contracts.
 - Offer goods as direct offers, up to 10 % above or below the market price.
 - Incoming and returned goods wait in your farm's pickup inbox.
-- Cross-server contracts and direct offers via the GlobalMarketClient are not yet enabled in this beta, as the work on them is not finished yet.
+- With the GlobalMarketClient, contracts and direct offers can also be published to and accepted from other servers.
 
 Used vehicle market:
 - Offer your own vehicles and implements, mod vehicles included, at 70 to 130 % of the dealer value. Configuration, paint, operating hours, damage and wear are kept.
 - Buy offers from other farms and NPC dealers, preview them in the shop with their exact configuration and pick them up at the dealer.
-- The cross-server online vehicle market is not yet enabled in this beta either.
+- With the GlobalMarketClient, vehicles can also be offered and bought across servers.
 
 Livestock market:
 - Offer animals with age, health and pregnancy at a fixed price or as an auction with an optional buy-now price.
@@ -70,12 +70,12 @@ Lieferverträge & Direktangebote:
 - Beliefere Verträge von NPC-Abnehmern oder anderen Höfen oder schreibe eigene Kaufverträge aus.
 - Biete Ware als Direktangebot an, bis zu 10 % über oder unter dem Marktpreis.
 - Eingehende und zurückgegebene Ware wartet im Abholfach deines Hofs.
-- Serverübergreifende Verträge und Direktangebote über den GlobalMarketClient sind in dieser Beta noch nicht freigeschaltet, da die Arbeiten daran noch nicht abgeschlossen sind.
+- Mit dem GlobalMarketClient lassen sich Verträge und Direktangebote auch serverübergreifend ausschreiben und annehmen.
 
 Gebrauchtfahrzeugmarkt:
 - Biete eigene Fahrzeuge und Geräte, auch Mod-Fahrzeuge, zu 70 bis 130 % des Händlerwerts an. Konfiguration, Lackierung, Betriebsstunden, Schaden und Verschleiß bleiben dabei erhalten.
 - Kaufe Angebote anderer Höfe und NPC-Händler, sieh sie dir mit exakter Konfiguration im Shop an und hol sie beim Händler ab.
-- Auch der serverübergreifende Online-Fahrzeugmarkt ist in dieser Beta noch nicht freigeschaltet.
+- Mit dem GlobalMarketClient lassen sich Fahrzeuge auch serverübergreifend anbieten und kaufen.
 
 Tiermarkt:
 - Biete Tiere mit Alter, Gesundheit und Trächtigkeit zum Festpreis oder als Auktion mit optionalem Sofortkauf an.
@@ -113,12 +113,12 @@ Contratos de suministro y ofertas directas:
 - Cumple contratos de compradores NPC o de otras granjas, o publica tus propios contratos de compra.
 - Ofrece mercancía como oferta directa, hasta un 10 % por encima o por debajo del precio de mercado.
 - La mercancía entrante y devuelta espera en el buzón de recogida de tu granja.
-- Los contratos y ofertas directas entre servidores mediante el GlobalMarketClient aún no están habilitados en esta beta, ya que el trabajo en ellos todavía no ha terminado.
+- Con el GlobalMarketClient, los contratos y ofertas directas también se pueden publicar y aceptar entre servidores.
 
 Mercado de vehículos usados:
 - Ofrece tus propios vehículos y aperos, incluidos los de mods, entre el 70 y el 130 % del valor del concesionario. Se conservan su configuración, pintura, horas de uso, daños y desgaste.
 - Compra ofertas de otras granjas y de concesionarios NPC, revísalas en la tienda con su configuración exacta y recógelas en el concesionario.
-- El mercado de vehículos en línea entre servidores tampoco está habilitado aún en esta beta.
+- Con el GlobalMarketClient, los vehículos también se pueden ofrecer y comprar entre servidores.
 
 Mercado de animales:
 - Ofrece animales con su edad, salud y preñez a precio fijo o en subasta con precio de compra inmediata opcional.
@@ -156,12 +156,12 @@ Contrats de livraison et offres directes :
 - Honorez les contrats d'acheteurs PNJ ou d'autres fermes, ou publiez vos propres contrats d'achat.
 - Proposez des marchandises en offre directe, jusqu'à 10 % au-dessus ou en dessous du prix du marché.
 - Les marchandises entrantes et retournées attendent dans la boîte de retrait de votre ferme.
-- Les contrats et offres directes inter-serveurs via le GlobalMarketClient ne sont pas encore activés dans cette bêta, car les travaux ne sont pas encore terminés.
+- Avec le GlobalMarketClient, les contrats et offres directes peuvent aussi être publiés et acceptés entre serveurs.
 
 Marché des véhicules d'occasion :
 - Proposez vos propres véhicules et outils, y compris ceux des mods, entre 70 et 130 % de la valeur concessionnaire. Leur configuration, leur peinture, leurs heures d'utilisation, leurs dégâts et leur usure sont conservés.
 - Achetez les offres d'autres fermes et de concessionnaires PNJ, examinez-les dans la boutique avec leur configuration exacte et récupérez-les chez le concessionnaire.
-- Le marché de véhicules en ligne inter-serveurs n'est pas encore activé non plus dans cette bêta.
+- Avec le GlobalMarketClient, les véhicules peuvent aussi être proposés et achetés entre serveurs.
 
 Marché aux animaux :
 - Proposez des animaux avec leur âge, leur santé et leur gestation à prix fixe ou aux enchères avec un prix d'achat immédiat optionnel.
@@ -199,12 +199,12 @@ Kontrakty dostaw i oferty bezpośrednie:
 - Realizuj kontrakty od kupców NPC lub innych gospodarstw albo wystawiaj własne kontrakty zakupu.
 - Wystawiaj towar jako ofertę bezpośrednią, do 10 % powyżej lub poniżej ceny rynkowej.
 - Towary przychodzące i zwrócone czekają w skrytce odbiorczej twojego gospodarstwa.
-- Międzyserwerowe kontrakty i oferty bezpośrednie przez GlobalMarketClient nie są jeszcze włączone w tej becie, ponieważ prace nad nimi nie zostały jeszcze zakończone.
+- Dzięki GlobalMarketClient kontrakty i oferty bezpośrednie można też publikować i przyjmować między serwerami.
 
 Rynek używanych pojazdów:
 - Wystawiaj własne pojazdy i maszyny, również z modów, za 70 do 130 % wartości u dealera. Konfiguracja, lakier, motogodziny, uszkodzenia i zużycie zostają zachowane.
 - Kupuj oferty innych gospodarstw i dealerów NPC, oglądaj je w sklepie z dokładną konfiguracją i odbieraj u dealera.
-- Międzyserwerowy rynek pojazdów online również nie jest jeszcze włączony w tej becie.
+- Dzięki GlobalMarketClient pojazdy można też wystawiać i kupować między serwerami.
 
 Rynek zwierząt:
 - Wystawiaj zwierzęta z ich wiekiem, zdrowiem i ciążą po stałej cenie lub na aukcji z opcjonalną ceną „kup teraz”.
