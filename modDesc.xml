@@ -20,6 +20,16 @@
         <sv>Global Marknad</sv>
         <tr>Küresel Pazar</tr>
         <uk>Глобальний ринок</uk>
+        <ea>Mercado Global</ea>
+        <fc>Marché Global</fc>
+        <fi>Globaali Markkina</fi>
+        <no>Globalt Marked</no>
+        <jp>グローバルマーケット</jp>
+        <kr>글로벌 마켓</kr>
+        <cs>全球市场</cs>
+        <ct>全球市場</ct>
+        <id>Pasar Global</id>
+        <vi>Thị trường Toàn cầu</vi>
     </title>
     <description>
         <en><![CDATA[Buy and sell crops, liquids, bales, pallets, used vehicles and livestock on a dynamic Global Market – in singleplayer, multiplayer and on dedicated servers.
@@ -804,6 +814,466 @@ Notlar:
 - Моди, що змінюють систему тварин (Enhanced Animal System, RealisticLivestock), наразі вимикають ринок тварин.
 - Сумісний з Object Storage Visuals: під час купівлі на склади тюків і піддонів використовується його динамічне місце зберігання.
 - Тюками силосу, які ще бродять, можна торгувати лише після завершення бродіння.]]></uk>
+        <ea><![CDATA[Compra y vende cosechas, líquidos, pacas, palés, vehículos usados y animales en un Mercado Global dinámico, en un jugador, en multijugador y en servidores dedicados.
+
+Mercado Global añade su propia página al menú ESC (predeterminado: Alt Izq + M) y trabaja directamente con tus silos, almacenes de producción y almacenes de pacas y palés.
+
+Sin conexión o en línea:
+- Sin programas adicionales funciona un mercado simulado cuyos precios se basan en los puntos de venta de tu mapa.
+- Con el cliente opcional GlobalMarketClient comercias en un mercado en línea compartido, donde las compras y ventas de todos los jugadores determinan las existencias y las tendencias de precios.
+
+Comercio:
+- Los precios reaccionan a la oferta y la demanda, a la estación y al nivel de dificultad de la economía. Las Grandes Demandas se anuncian mediante notificaciones en el HUD.
+- Comercia con mercancía a granel, líquidos, pacas redondas y cuadradas, palés, BigBags y depósitos IBC directamente entre el mercado y tus almacenes.
+- Búsqueda en vivo, tres vistas de categorías y flechas de tendencia de precios para una visión clara.
+
+Contratos de suministro y ofertas directas:
+- Cumple contratos de compradores NPC o de otras granjas, o publica tus propios contratos de compra.
+- Ofrece mercancía como oferta directa, hasta un 10 % por encima o por debajo del precio de mercado.
+- La mercancía entrante y devuelta espera en el buzón de recogida de tu granja.
+- Con el GlobalMarketClient, los contratos y ofertas directas también se pueden publicar y aceptar entre servidores.
+
+Mercado de vehículos usados:
+- Ofrece tus propios vehículos y aperos, incluidos los de mods, entre el 70 y el 130 % del valor del concesionario. Se conservan su configuración, pintura, horas de uso, daños y desgaste.
+- Compra ofertas de otras granjas y de concesionarios NPC, revísalas en la tienda con su configuración exacta y recógelas en el concesionario.
+- Con el GlobalMarketClient, los vehículos también se pueden ofrecer y comprar entre servidores.
+
+Mercado de animales:
+- Ofrece animales con su edad, salud y preñez a precio fijo o en subasta con precio de compra inmediata opcional.
+- Compra animales a otras granjas y a tratantes de ganado NPC: entregados en tu establo o recogidos con tu propio remolque para ganado sin tasa de transporte.
+- Los tratantes NPC compran tus ofertas y venden sus propios animales. Además, buscan regularmente animales listos para el sacrificio y pagan un recargo por ellos.
+- Con el GlobalMarketClient, los animales también se pueden comerciar entre servidores, a precio fijo o en subasta, si el mercado en línea lo admite.
+
+Almacenes del Mercado Global:
+- Compatible con edificios de almacén GM de otros mods: sin gastos de envío, existencias separadas por granja en multijugador, tasas de almacenamiento mensuales y un tiempo máximo de almacenamiento configurable.
+
+Ajustes y ampliaciones:
+- Gastos de envío, margen comercial, capacidad del mercado, tiempo de almacenamiento, Grandes Demandas, actividad de NPC y límites de contratos son configurables, por separado para un jugador, multijugador y servidores dedicados.
+- Desglose detallado opcional en el resumen financiero.
+- Los productos de mapas y producciones de mods se detectan automáticamente; los modders pueden ampliar el mercado mediante XML.
+- Páginas de ayuda en el menú de ayuda ESC.
+
+Notas:
+- Por ahora, los textos del juego están disponibles en inglés, alemán, francés, español y polaco; los demás idiomas del juego muestran inglés. Las traducciones son bienvenidas a través de GitHub Issues: https://github.com/D-S-Agrarservice/FS25_GlobalMarket/issues
+- No se puede usar junto con «FS25 AgrarMarkt»: si ambos mods están activos, el juego vuelve al menú principal con un aviso al cargar.
+- Cliente en línea opcional y más información: https://github.com/D-S-Agrarservice/GlobalMarketClient
+- Los mods de sistema de animales (Enhanced Animal System, RealisticLivestock) desactivan por ahora el mercado de animales.
+- Compatible con Object Storage Visuals: al comprar para almacenes de pacas y palés se tiene en cuenta su espacio de almacenamiento dinámico.
+- Las pacas de ensilado que aún están fermentando solo se pueden comerciar cuando termina la fermentación.]]></ea>
+        <fc><![CDATA[Achetez et vendez récoltes, liquides, balles, palettes, véhicules d'occasion et animaux sur un Marché Global dynamique, en solo, en multijoueur et sur serveurs dédiés.
+
+Le Marché Global ajoute sa propre page au menu ESC (par défaut : Alt Gauche + M) et fonctionne directement avec vos silos, stockages de production et entrepôts de balles et de palettes.
+
+Hors ligne ou en ligne :
+- Sans logiciel supplémentaire, un marché simulé fonctionne avec des prix basés sur les points de vente de votre carte.
+- Avec le client optionnel GlobalMarketClient, vous commercez sur un marché en ligne partagé où les achats et ventes de tous les joueurs déterminent les stocks et les tendances de prix.
+
+Commerce :
+- Les prix réagissent à l'offre et à la demande, à la saison et au niveau de difficulté de l'économie. Les fortes demandes sont annoncées par des notifications HUD.
+- Échangez marchandises en vrac, liquides, balles rondes et carrées, palettes, BigBags et cuves IBC directement entre le marché et vos stockages.
+- Recherche en direct, trois vues par catégories et flèches de tendance des prix pour une vue d'ensemble claire.
+
+Contrats de livraison et offres directes :
+- Honorez les contrats d'acheteurs PNJ ou d'autres fermes, ou publiez vos propres contrats d'achat.
+- Proposez des marchandises en offre directe, jusqu'à 10 % au-dessus ou en dessous du prix du marché.
+- Les marchandises entrantes et retournées attendent dans la boîte de retrait de votre ferme.
+- Avec le GlobalMarketClient, les contrats et offres directes peuvent aussi être publiés et acceptés entre serveurs.
+
+Marché des véhicules d'occasion :
+- Proposez vos propres véhicules et outils, y compris ceux des mods, entre 70 et 130 % de la valeur concessionnaire. Leur configuration, leur peinture, leurs heures d'utilisation, leurs dégâts et leur usure sont conservés.
+- Achetez les offres d'autres fermes et de concessionnaires PNJ, examinez-les dans la boutique avec leur configuration exacte et récupérez-les chez le concessionnaire.
+- Avec le GlobalMarketClient, les véhicules peuvent aussi être proposés et achetés entre serveurs.
+
+Marché aux animaux :
+- Proposez des animaux avec leur âge, leur santé et leur gestation à prix fixe ou aux enchères avec un prix d'achat immédiat optionnel.
+- Achetez des animaux auprès d'autres fermes et de marchands de bétail PNJ : livrés dans votre étable ou récupérés avec votre propre bétaillère sans frais de transport.
+- Les marchands PNJ achètent vos offres et vendent leurs propres animaux. Ils recherchent aussi régulièrement des animaux prêts pour l'abattage, en payant un supplément.
+- Avec le GlobalMarketClient, les animaux peuvent aussi être échangés entre serveurs, à prix fixe ou aux enchères, si le marché en ligne le prend en charge.
+
+Stockages du Marché Global :
+- Prend en charge les bâtiments de stockage GM d'autres mods : aucun frais de livraison, stocks séparés par ferme en multijoueur, frais de stockage mensuels et durée de stockage maximale configurable.
+
+Paramètres et extensibilité :
+- Frais de livraison, marge commerciale, capacité du marché, durée de stockage, fortes demandes, activité des PNJ et limites de contrats sont configurables, séparément pour le solo, le multijoueur et les serveurs dédiés.
+- Ventilation détaillée optionnelle dans l'aperçu financier.
+- Les produits des cartes et productions moddées sont détectés automatiquement ; les moddeurs peuvent étendre le marché via XML.
+- Pages d'aide dans le menu d'aide ESC.
+
+Remarques :
+- Les textes en jeu sont pour l'instant disponibles en anglais, allemand, français, espagnol et polonais ; les autres langues du jeu affichent l'anglais. Les traductions sont les bienvenues via GitHub Issues : https://github.com/D-S-Agrarservice/FS25_GlobalMarket/issues
+- Ne peut pas être utilisé avec « FS25 AgrarMarkt » : si les deux mods sont actifs, le jeu retourne au menu principal avec un avertissement au chargement.
+- Client en ligne optionnel et informations complémentaires : https://github.com/D-S-Agrarservice/GlobalMarketClient
+- Les mods de système d'animaux (Enhanced Animal System, RealisticLivestock) désactivent pour l'instant le marché aux animaux.
+- Compatible avec Object Storage Visuals : lors des achats vers les entrepôts de balles et de palettes, son espace de stockage dynamique est pris en compte.
+- Les balles d'ensilage encore en fermentation ne peuvent être échangées qu'une fois la fermentation terminée.]]></fc>
+        <fi><![CDATA[Osta ja myy satoa, nesteitä, paaleja, lavoja, käytettyjä ajoneuvoja ja eläimiä dynaamisella Globaalilla Markkinalla – yksinpelissä, moninpelissä ja omistetuilla palvelimilla.
+
+Globaali Markkina lisää oman sivun ESC-valikkoon (oletus: vasen Alt + M) ja toimii suoraan siilojesi, tuotantolaitosten varastojen sekä paali- ja lavavarastojen kanssa.
+
+Offline tai online:
+- Ilman lisäohjelmia toimii simuloitu markkina, jonka hinnat perustuvat karttasi myyntipisteisiin.
+- Valinnaisella GlobalMarketClientilla käyt kauppaa yhteisellä verkkomarkkinalla, jossa kaikkien pelaajien ostot ja myynnit määräävät varastot ja hintakehityksen.
+
+Kaupankäynti:
+- Hinnat reagoivat kysyntään ja tarjontaan, vuodenaikaan ja talouden vaikeustasoon. Suurista kysynnöistä ilmoitetaan HUD-ilmoituksilla.
+- Käy kauppaa irtotavaralla, nesteillä, pyöreillä ja kanttipaaleilla, lavoilla, BigBageilla ja IBC-säiliöillä suoraan markkinan ja varastojesi välillä.
+- Pikahaku, kolme luokkanäkymää ja hintakehityksen nuolet pitävät kaiken selkeänä.
+
+Toimitussopimukset ja suorat tarjoukset:
+- Täytä NPC-ostajien tai muiden tilojen sopimuksia tai julkaise omia ostosopimuksia.
+- Tarjoa tavaraa suorina tarjouksina, enintään 10 % markkinahinnan ylä- tai alapuolella.
+- Saapuva ja palautettu tavara odottaa tilasi noutolokerossa.
+- GlobalMarketClientilla sopimuksia ja suoria tarjouksia voi julkaista ja hyväksyä myös palvelimien välillä.
+
+Käytettyjen ajoneuvojen markkina:
+- Tarjoa omia ajoneuvojasi ja työkoneitasi, myös modiajoneuvoja, 70–130 %:lla jälleenmyyjän arvosta. Kokoonpano, maali, käyttötunnit, vauriot ja kuluminen säilyvät.
+- Osta muiden tilojen ja NPC-jälleenmyyjien tarjouksia, katso ne kaupassa tarkalla kokoonpanolla ja nouda ne jälleenmyyjältä.
+- GlobalMarketClientilla ajoneuvoja voi tarjota ja ostaa myös palvelimien välillä.
+
+Eläinmarkkina:
+- Tarjoa eläimiä iän, terveyden ja tiineyden kanssa kiinteään hintaan tai huutokaupassa valinnaisella osta heti -hinnalla.
+- Osta eläimiä muilta tiloilta ja NPC-karjakauppiailta: toimitettuna navettaasi tai noudettuna omalla eläinperävaunullasi ilman kuljetusmaksua.
+- NPC-kauppiaat ostavat tarjouksiasi ja myyvät omia eläimiään. He etsivät myös säännöllisesti teurasvalmiita eläimiä ja maksavat niistä lisähintaa.
+- GlobalMarketClientilla eläimillä voi käydä kauppaa myös palvelimien välillä, kiinteään hintaan tai huutokaupassa, jos verkkomarkkina tukee sitä.
+
+Globaalin Markkinan varastot:
+- Tukee muiden modien GM-varastorakennuksia: ei toimitusmaksuja, oma varasto jokaiselle tilalle moninpelissä, kuukausittaiset varastointimaksut ja säädettävä enimmäisvarastointiaika.
+
+Asetukset ja laajennettavuus:
+- Toimitusmaksut, kauppiaan kate, markkinan kapasiteetti, varastointiaika, Suuret kysynnät, NPC-aktiivisuus ja sopimusrajat ovat säädettävissä erikseen yksinpelille, moninpelille ja omistetuille palvelimille.
+- Valinnainen yksityiskohtainen erittely talouskatsauksessa.
+- Modikarttojen ja tuotantojen tavarat tunnistetaan automaattisesti; modderit voivat laajentaa markkinaa XML:llä.
+- Ohjesivut ESC-ohjevalikossa.
+
+Huomautukset:
+- Pelin sisäiset tekstit ovat toistaiseksi saatavilla englanniksi, saksaksi, ranskaksi, espanjaksi ja puolaksi; muilla pelin kielillä näytetään englanti. Käännökset ovat tervetulleita GitHub Issuesin kautta: https://github.com/D-S-Agrarservice/FS25_GlobalMarket/issues
+- Ei voi käyttää yhdessä ”FS25 AgrarMarkt” -modin kanssa: jos molemmat modit ovat käytössä, peli palaa latauksen aikana päävalikkoon ilmoituksen kera.
+- Valinnainen verkkoasiakasohjelma ja lisätietoja: https://github.com/D-S-Agrarservice/GlobalMarketClient
+- Eläinjärjestelmää muuttavat modit (Enhanced Animal System, RealisticLivestock) poistavat tällä hetkellä eläinmarkkinan käytöstä.
+- Yhteensopiva Object Storage Visualsin kanssa: paali- ja lavavarastoihin ostettaessa käytetään sen dynaamista varastotilaa.
+- Vielä käymisvaiheessa olevilla säilörehupaaleilla voi käydä kauppaa vasta käymisen päätyttyä.]]></fi>
+        <no><![CDATA[Kjøp og selg avlinger, væsker, baller, paller, brukte kjøretøy og dyr på et dynamisk Globalt Marked – i enspiller, flerspiller og på dedikerte servere.
+
+Globalt Marked legger til en egen side i ESC-menyen (standard: venstre Alt + M) og jobber direkte med siloene dine, produksjonslagrene og ball- og pallelagrene.
+
+Frakoblet eller tilkoblet:
+- Uten ekstra programvare kjører et simulert marked med priser basert på salgsstedene på kartet ditt.
+- Med den valgfrie GlobalMarketClient handler du på et felles nettmarked der alle spilleres kjøp og salg bestemmer lagerbeholdning og prisutvikling.
+
+Handel:
+- Prisene reagerer på tilbud og etterspørsel, årstid og økonomiens vanskelighetsgrad. Store etterspørsler varsles med HUD-meldinger.
+- Handle løse varer, væsker, rund- og firkantballer, paller, BigBags og IBC-tanker direkte mellom markedet og lagrene dine.
+- Direktesøk, tre kategorivisninger og piler for prisutvikling gir oversikt.
+
+Leveringskontrakter og direkte tilbud:
+- Oppfyll kontrakter fra NPC-kjøpere eller andre gårder, eller legg ut dine egne innkjøpskontrakter.
+- Tilby varer som direkte tilbud, opptil 10 % over eller under markedsprisen.
+- Innkommende og returnerte varer venter i gårdens hentefag.
+- Med GlobalMarketClient kan kontrakter og direkte tilbud også legges ut og godtas på tvers av servere.
+
+Marked for brukte kjøretøy:
+- Tilby egne kjøretøy og redskaper, også mod-kjøretøy, for 70 til 130 % av forhandlerverdien. Konfigurasjon, lakk, driftstimer, skader og slitasje beholdes.
+- Kjøp tilbud fra andre gårder og NPC-forhandlere, se dem i butikken med nøyaktig konfigurasjon og hent dem hos forhandleren.
+- Med GlobalMarketClient kan kjøretøy også tilbys og kjøpes på tvers av servere.
+
+Dyremarked:
+- Tilby dyr med alder, helse og drektighet til fast pris eller på auksjon med en valgfri kjøp-nå-pris.
+- Kjøp dyr fra andre gårder og NPC-dyrehandlere: levert til fjøset ditt eller hentet med din egen dyrehenger uten transportgebyr.
+- NPC-handlere kjøper tilbudene dine og selger egne dyr. De ser også jevnlig etter slakteklare dyr og betaler et tillegg for dem.
+- Med GlobalMarketClient kan dyr også handles på tvers av servere, til fast pris eller på auksjon, hvis nettmarkedet støtter det.
+
+Lagre for Globalt Marked:
+- Støtter GM-lagerbygninger fra andre mods: ingen leveringsgebyrer, eget lager per gård i flerspiller, månedlige lagergebyrer og en justerbar maksimal lagringstid.
+
+Innstillinger og utvidbarhet:
+- Leveringsgebyrer, forhandlerpåslag, markedskapasitet, lagringstid, Store etterspørsler, NPC-aktivitet og kontraktgrenser kan stilles inn, separat for enspiller, flerspiller og dedikerte servere.
+- Valgfri detaljert oppdeling i økonomioversikten.
+- Varer fra mod-kart og produksjoner gjenkjennes automatisk; moddere kan utvide markedet via XML.
+- Hjelpesider i ESC-hjelpemenyen.
+
+Merknader:
+- Tekstene i spillet finnes foreløpig på engelsk, tysk, fransk, spansk og polsk; andre spillspråk viser engelsk. Oversettelser er velkomne via GitHub Issues: https://github.com/D-S-Agrarservice/FS25_GlobalMarket/issues
+- Kan ikke brukes sammen med «FS25 AgrarMarkt»: hvis begge modsene er aktive, går spillet under lasting tilbake til hovedmenyen med en melding.
+- Valgfri nettklient og mer informasjon: https://github.com/D-S-Agrarservice/GlobalMarketClient
+- Mods for dyresystemet (Enhanced Animal System, RealisticLivestock) slår for øyeblikket av dyremarkedet.
+- Kompatibel med Object Storage Visuals: ved kjøp til ball- og pallelagre brukes dens dynamiske lagringsplass.
+- Silopakker som fortsatt gjærer, kan først handles når gjæringen er ferdig.]]></no>
+        <jp><![CDATA[ダイナミックなグローバルマーケットで、作物、液体、ベール、パレット、中古車両、家畜を売買しましょう。シングルプレイ、マルチプレイ、専用サーバーに対応しています。
+
+グローバルマーケットはESCメニューに専用ページを追加し（初期設定：左Alt + M）、サイロ、生産施設の倉庫、ベール倉庫、パレット倉庫と直接連携します。
+
+オフラインまたはオンライン：
+- 追加ソフトなしでは、マップの販売所に基づいた価格のシミュレーション市場が動作します。
+- 任意のGlobalMarketClientを使うと、全プレイヤーの売買が在庫と価格の動向を決める共有オンライン市場で取引できます。
+
+取引：
+- 価格は需要と供給、季節、経済の難易度に反応します。大需要はHUD通知で告知されます。
+- ばら積み品、液体、ロールベール、角ベール、パレット、BigBag、IBCタンクを、市場と倉庫の間で直接取引できます。
+- ライブ検索、3つのカテゴリー表示、価格トレンドの矢印で分かりやすく表示します。
+
+納品契約とダイレクトオファー：
+- NPCの買い手や他の農場の契約に納品したり、自分の購入契約を出したりできます。
+- 商品を市場価格の上下10 %以内でダイレクトオファーとして出品できます。
+- 入荷品や返品は農場の受け取りボックスで待機します。
+- GlobalMarketClientを使うと、契約とダイレクトオファーをサーバー間でも掲載・受注できます。
+
+中古車両マーケット：
+- MOD車両を含む自分の車両や作業機を、ディーラー価格の70〜130 %で出品できます。仕様、塗装、稼働時間、損傷、摩耗はそのまま引き継がれます。
+- 他の農場やNPCディーラーの出品を購入し、ショップで正確な仕様を確認して、ディーラーで受け取れます。
+- GlobalMarketClientを使うと、車両をサーバー間でも出品・購入できます。
+
+家畜マーケット：
+- 年齢、健康状態、妊娠の情報付きで、動物を固定価格または任意の即決価格付きオークションで出品できます。
+- 他の農場やNPCの家畜商から動物を購入できます。畜舎への配送、または自分の家畜トレーラーで輸送費なしで引き取りが可能です。
+- NPC商人はあなたの出品を買い取り、自分の動物も販売します。また、出荷に適した動物を定期的に探し、割増価格で買い取ります。
+- オンライン市場が対応していれば、GlobalMarketClientを使って動物もサーバー間で固定価格またはオークションで取引できます。
+
+グローバルマーケットの倉庫：
+- 他のMODのGM倉庫建物に対応：配送料なし、マルチプレイでは農場ごとに別在庫、月ごとの保管料、設定可能な最大保管期間。
+
+設定と拡張性：
+- 配送料、商人のマージン、市場の容量、保管期間、大需要、NPCの活動、契約の上限を、シングルプレイ、マルチプレイ、専用サーバーごとに設定できます。
+- 財務概要での詳細な内訳表示（任意）。
+- MODマップや生産施設の商品は自動で検出されます。MOD製作者はXMLで市場を拡張できます。
+- ESCヘルプメニューにヘルプページがあります。
+
+注意事項：
+- ゲーム内テキストは現在、英語、ドイツ語、フランス語、スペイン語、ポーランド語に対応しています。その他のゲーム言語では英語で表示されます。翻訳はGitHub Issuesで歓迎しています： https://github.com/D-S-Agrarservice/FS25_GlobalMarket/issues
+- 「FS25 AgrarMarkt」と同時には使用できません。両方のMODが有効な場合、読み込み中に通知が表示され、メインメニューに戻ります。
+- 任意のオンラインクライアントと詳細情報：https://github.com/D-S-Agrarservice/GlobalMarketClient
+- 動物システムを変更するMOD（Enhanced Animal System、RealisticLivestock）は、現在家畜マーケットを無効にします。
+- Object Storage Visualsに対応：ベール倉庫やパレット倉庫への購入時には、その動的な保管スペースが使われます。
+- 発酵中のサイレージベールは、発酵が終わってから取引できます。]]></jp>
+        <kr><![CDATA[역동적인 글로벌 마켓에서 작물, 액체, 베일, 팔레트, 중고 차량, 가축을 사고파세요. 싱글플레이, 멀티플레이, 전용 서버를 지원합니다.
+
+글로벌 마켓은 ESC 메뉴에 자체 페이지를 추가하며(기본값: 왼쪽 Alt + M), 사일로, 생산 시설 창고, 베일 및 팔레트 창고와 직접 연동됩니다.
+
+오프라인 또는 온라인:
+- 추가 프로그램 없이도 맵의 판매처를 기준으로 가격이 정해지는 시뮬레이션 시장이 작동합니다.
+- 선택 사항인 GlobalMarketClient를 사용하면 모든 플레이어의 구매와 판매가 재고와 가격 추세를 결정하는 공유 온라인 시장에서 거래할 수 있습니다.
+
+거래:
+- 가격은 수요와 공급, 계절, 경제 난이도에 반응합니다. 대규모 수요는 HUD 알림으로 공지됩니다.
+- 벌크 상품, 액체, 원형 및 사각 베일, 팔레트, BigBag, IBC 탱크를 시장과 창고 사이에서 직접 거래하세요.
+- 실시간 검색, 세 가지 카테고리 보기, 가격 추세 화살표로 한눈에 파악할 수 있습니다.
+
+공급 계약과 직접 제안:
+- NPC 구매자나 다른 농장의 계약에 납품하거나 직접 구매 계약을 등록하세요.
+- 시장 가격보다 최대 10 % 높거나 낮은 가격으로 상품을 직접 제안할 수 있습니다.
+- 입고되거나 반품된 상품은 농장의 수령함에서 기다립니다.
+- GlobalMarketClient를 사용하면 계약과 직접 제안을 서버 간에도 등록하고 수락할 수 있습니다.
+
+중고 차량 시장:
+- 모드 차량을 포함한 자신의 차량과 작업기를 딜러 가격의 70~130 %에 판매하세요. 구성, 도색, 작동 시간, 손상, 마모가 그대로 유지됩니다.
+- 다른 농장과 NPC 딜러의 매물을 구매하고, 상점에서 정확한 구성으로 미리 본 뒤 딜러에게서 인수하세요.
+- GlobalMarketClient를 사용하면 차량을 서버 간에도 판매하고 구매할 수 있습니다.
+
+가축 시장:
+- 나이, 건강, 임신 정보와 함께 동물을 고정 가격 또는 선택적 즉시 구매가가 있는 경매로 판매하세요.
+- 다른 농장과 NPC 가축 상인에게서 동물을 구매하세요. 축사로 배송받거나 자신의 가축 트레일러로 운송비 없이 직접 가져올 수 있습니다.
+- NPC 상인은 여러분의 매물을 구매하고 자신의 동물도 판매합니다. 또한 출하 준비가 된 동물을 정기적으로 찾아 웃돈을 주고 삽니다.
+- 온라인 시장이 지원하는 경우, GlobalMarketClient로 동물도 서버 간에 고정 가격 또는 경매로 거래할 수 있습니다.
+
+글로벌 마켓 창고:
+- 다른 모드의 GM 창고 건물을 지원합니다: 배송료 없음, 멀티플레이에서 농장별 개별 재고, 월별 보관료, 설정 가능한 최대 보관 기간.
+
+설정 및 확장성:
+- 배송료, 상인 마진, 시장 용량, 보관 기간, 대규모 수요, NPC 활동, 계약 한도를 싱글플레이, 멀티플레이, 전용 서버별로 따로 설정할 수 있습니다.
+- 재무 개요에서 선택적으로 상세 내역을 볼 수 있습니다.
+- 모드 맵과 생산 시설의 상품은 자동으로 인식되며, 모더는 XML로 시장을 확장할 수 있습니다.
+- ESC 도움말 메뉴에 도움말 페이지가 있습니다.
+
+참고:
+- 게임 내 텍스트는 현재 영어, 독일어, 프랑스어, 스페인어, 폴란드어로 제공됩니다. 다른 게임 언어에서는 영어로 표시됩니다. 번역은 GitHub Issues를 통해 언제든 환영합니다: https://github.com/D-S-Agrarservice/FS25_GlobalMarket/issues
+- "FS25 AgrarMarkt"와 함께 사용할 수 없습니다. 두 모드가 모두 활성화되어 있으면 로딩 중 안내와 함께 메인 메뉴로 돌아갑니다.
+- 선택 사항인 온라인 클라이언트 및 추가 정보: https://github.com/D-S-Agrarservice/GlobalMarketClient
+- 동물 시스템 모드(Enhanced Animal System, RealisticLivestock)는 현재 가축 시장을 비활성화합니다.
+- Object Storage Visuals와 호환됩니다: 베일 및 팔레트 창고로 구매할 때 해당 모드의 동적 보관 공간을 사용합니다.
+- 아직 발효 중인 사일리지 베일은 발효가 끝난 후에만 거래할 수 있습니다.]]></kr>
+        <cs><![CDATA[在动态的全球市场中买卖作物、液体、草捆、托盘、二手车辆和牲畜——支持单人游戏、多人游戏和专用服务器。
+
+全球市场会在 ESC 菜单中添加一个独立页面（默认：左 Alt + M），并直接与你的筒仓、生产设施仓库以及草捆和托盘仓库协同工作。
+
+离线或在线：
+- 无需额外软件，即可运行一个模拟市场，价格基于你地图上的销售点。
+- 使用可选的 GlobalMarketClient，你可以在共享的在线市场中交易，所有玩家的买卖共同决定库存和价格走势。
+
+交易：
+- 价格会根据供需、季节和经济难度变化。大额需求会通过 HUD 通知公布。
+- 在市场与仓库之间直接交易散装货物、液体、圆草捆和方草捆、托盘、吨袋和 IBC 桶。
+- 即时搜索、三种分类视图和价格趋势箭头让一切一目了然。
+
+供货合同和直接报价：
+- 为 NPC 买家或其他农场的合同供货，或发布你自己的采购合同。
+- 以直接报价出售货物，价格可在市场价上下 10 % 以内。
+- 收到和退回的货物会在农场的取货箱中等待。
+- 使用 GlobalMarketClient，合同和直接报价也可以跨服务器发布和接受。
+
+二手车辆市场：
+- 以经销商价值的 70 % 至 130 % 出售自己的车辆和农具，包括模组车辆。配置、涂装、工作小时数、损坏和磨损都会保留。
+- 购买其他农场和 NPC 经销商的车辆，在商店中按精确配置预览，并到经销商处提车。
+- 使用 GlobalMarketClient，车辆也可以跨服务器出售和购买。
+
+牲畜市场：
+- 以固定价格或带可选一口价的拍卖方式出售动物，并附带年龄、健康和怀孕信息。
+- 从其他农场和 NPC 牲畜商处购买动物：送到你的畜舍，或用自己的牲畜拖车免运费自提。
+- NPC 商人会购买你的报价并出售自己的动物。他们还会定期寻找可出栏的动物，并支付溢价。
+- 如果在线市场支持，使用 GlobalMarketClient 也可以跨服务器以固定价格或拍卖方式交易动物。
+
+全球市场仓库：
+- 支持其他模组的 GM 仓库建筑：无运费，多人游戏中每个农场库存独立，按月收取仓储费，并可设置最长仓储时间。
+
+设置与扩展性：
+- 运费、商人加价、市场容量、仓储时间、大额需求、NPC 活动和合同上限均可设置，并可分别用于单人游戏、多人游戏和专用服务器。
+- 可在财务概览中显示详细明细（可选）。
+- 自动识别模组地图和生产设施中的货物；模组作者可以通过 XML 扩展市场。
+- ESC 帮助菜单中提供帮助页面。
+
+注意事项：
+- 游戏内文本目前提供英语、德语、法语、西班牙语和波兰语；其他游戏语言将显示英语。欢迎通过 GitHub Issues 提供翻译：https://github.com/D-S-Agrarservice/FS25_GlobalMarket/issues
+- 不能与“FS25 AgrarMarkt”同时使用：如果两个模组都已启用，游戏会在加载时显示提示并返回主菜单。
+- 可选在线客户端及更多信息：https://github.com/D-S-Agrarservice/GlobalMarketClient
+- 修改动物系统的模组（Enhanced Animal System、RealisticLivestock）目前会禁用牲畜市场。
+- 兼容 Object Storage Visuals：向草捆和托盘仓库购买时，会使用其动态存储空间。
+- 仍在发酵中的青贮草捆需在发酵完成后才能交易。]]></cs>
+        <ct><![CDATA[在動態的全球市場中買賣作物、液體、草捆、棧板、二手車輛和牲畜——支援單人遊戲、多人遊戲和專用伺服器。
+
+全球市場會在 ESC 選單中新增一個獨立頁面（預設：左 Alt + M），並直接與你的筒倉、生產設施倉庫以及草捆和棧板倉庫協同運作。
+
+離線或線上：
+- 無需額外軟體，即可運行一個模擬市場，價格以你地圖上的銷售點為基準。
+- 使用可選的 GlobalMarketClient，你可以在共享的線上市場中交易，所有玩家的買賣共同決定庫存和價格走勢。
+
+交易：
+- 價格會依供需、季節和經濟難度變化。大量需求會透過 HUD 通知公布。
+- 在市場與倉庫之間直接交易散裝貨物、液體、圓草捆和方草捆、棧板、太空袋和 IBC 桶。
+- 即時搜尋、三種分類檢視和價格趨勢箭頭讓一切一目了然。
+
+供貨合約與直接報價：
+- 為 NPC 買家或其他農場的合約供貨，或發布你自己的採購合約。
+- 以直接報價出售貨物，價格可在市價上下 10 % 以內。
+- 收到和退回的貨物會在農場的取貨箱中等待。
+- 使用 GlobalMarketClient，合約和直接報價也可以跨伺服器發布和接受。
+
+二手車輛市場：
+- 以經銷商價值的 70 % 至 130 % 出售自己的車輛和農機具，包括模組車輛。配置、塗裝、工作時數、損壞和磨損都會保留。
+- 購買其他農場和 NPC 經銷商的車輛，在商店中依精確配置預覽，並到經銷商處取車。
+- 使用 GlobalMarketClient，車輛也可以跨伺服器出售和購買。
+
+牲畜市場：
+- 以固定價格或附可選直購價的拍賣方式出售動物，並附帶年齡、健康和懷孕資訊。
+- 向其他農場和 NPC 牲畜商購買動物：送到你的畜舍，或用自己的牲畜拖車免運費自取。
+- NPC 商人會購買你的報價並出售自己的動物。他們也會定期尋找可出欄的動物，並支付溢價。
+- 若線上市場支援，使用 GlobalMarketClient 也可以跨伺服器以固定價格或拍賣方式交易動物。
+
+全球市場倉庫：
+- 支援其他模組的 GM 倉庫建築：免運費，多人遊戲中每個農場庫存獨立，按月收取倉儲費，並可設定最長倉儲時間。
+
+設定與擴充性：
+- 運費、商人加價、市場容量、倉儲時間、大量需求、NPC 活動和合約上限皆可設定，並可分別用於單人遊戲、多人遊戲和專用伺服器。
+- 可在財務總覽中顯示詳細明細（可選）。
+- 自動識別模組地圖和生產設施中的貨物；模組作者可以透過 XML 擴充市場。
+- ESC 說明選單中提供說明頁面。
+
+注意事項：
+- 遊戲內文字目前提供英語、德語、法語、西班牙語和波蘭語；其他遊戲語言將顯示英語。歡迎透過 GitHub Issues 提供翻譯：https://github.com/D-S-Agrarservice/FS25_GlobalMarket/issues
+- 不能與「FS25 AgrarMarkt」同時使用：如果兩個模組都已啟用，遊戲會在載入時顯示提示並返回主選單。
+- 可選線上用戶端及更多資訊：https://github.com/D-S-Agrarservice/GlobalMarketClient
+- 修改動物系統的模組（Enhanced Animal System、RealisticLivestock）目前會停用牲畜市場。
+- 相容 Object Storage Visuals：向草捆和棧板倉庫購買時，會使用其動態儲存空間。
+- 仍在發酵中的青貯草捆需在發酵完成後才能交易。]]></ct>
+        <id><![CDATA[Beli dan jual hasil panen, cairan, bal, palet, kendaraan bekas, dan ternak di Pasar Global yang dinamis – dalam mode pemain tunggal, multipemain, dan di server khusus.
+
+Pasar Global menambahkan halaman sendiri ke menu ESC (bawaan: Alt kiri + M) dan bekerja langsung dengan silo, gudang produksi, serta gudang bal dan palet milikmu.
+
+Offline atau online:
+- Tanpa perangkat lunak tambahan, pasar simulasi berjalan dengan harga berdasarkan titik penjualan di petamu.
+- Dengan GlobalMarketClient opsional, kamu berdagang di pasar online bersama, tempat pembelian dan penjualan semua pemain menentukan stok dan tren harga.
+
+Perdagangan:
+- Harga bereaksi terhadap penawaran dan permintaan, musim, serta tingkat kesulitan ekonomi. Permintaan Besar diumumkan melalui notifikasi HUD.
+- Perdagangkan barang curah, cairan, bal bulat dan kotak, palet, BigBag, dan tangki IBC langsung antara pasar dan gudangmu.
+- Pencarian langsung, tiga tampilan kategori, dan panah tren harga membuat semuanya jelas.
+
+Kontrak pasokan & penawaran langsung:
+- Penuhi kontrak dari pembeli NPC atau peternakan lain, atau pasang kontrak pembelianmu sendiri.
+- Tawarkan barang sebagai penawaran langsung, hingga 10 % di atas atau di bawah harga pasar.
+- Barang masuk dan barang yang dikembalikan menunggu di kotak pengambilan peternakanmu.
+- Dengan GlobalMarketClient, kontrak dan penawaran langsung juga dapat dipasang dan diterima antarserver.
+
+Pasar kendaraan bekas:
+- Tawarkan kendaraan dan alatmu sendiri, termasuk kendaraan mod, seharga 70 hingga 130 % dari nilai dealer. Konfigurasi, cat, jam operasi, kerusakan, dan keausan tetap dipertahankan.
+- Beli penawaran dari peternakan lain dan dealer NPC, lihat di toko dengan konfigurasi yang tepat, lalu ambil di dealer.
+- Dengan GlobalMarketClient, kendaraan juga dapat ditawarkan dan dibeli antarserver.
+
+Pasar ternak:
+- Tawarkan hewan dengan usia, kesehatan, dan kebuntingan dengan harga tetap atau melalui lelang dengan harga beli langsung opsional.
+- Beli hewan dari peternakan lain dan pedagang ternak NPC: dikirim ke kandangmu atau diambil dengan trailer ternakmu sendiri tanpa biaya angkut.
+- Pedagang NPC membeli penawaranmu dan menjual hewan mereka sendiri. Mereka juga rutin mencari hewan yang siap potong dan membayar harga lebih untuknya.
+- Dengan GlobalMarketClient, hewan juga dapat diperdagangkan antarserver, dengan harga tetap atau melalui lelang, jika pasar online mendukungnya.
+
+Gudang Pasar Global:
+- Mendukung bangunan gudang GM dari mod lain: tanpa biaya pengiriman, stok terpisah per peternakan dalam multipemain, biaya penyimpanan bulanan, dan waktu penyimpanan maksimum yang dapat diatur.
+
+Pengaturan & kemampuan perluasan:
+- Biaya pengiriman, margin pedagang, kapasitas pasar, waktu penyimpanan, Permintaan Besar, aktivitas NPC, dan batas kontrak dapat diatur, terpisah untuk pemain tunggal, multipemain, dan server khusus.
+- Rincian terperinci opsional di ringkasan keuangan.
+- Barang dari peta dan produksi mod dikenali secara otomatis; modder dapat memperluas pasar melalui XML.
+- Halaman bantuan di menu bantuan ESC.
+
+Catatan:
+- Untuk saat ini, teks dalam game tersedia dalam bahasa Inggris, Jerman, Prancis, Spanyol, dan Polandia; bahasa game lainnya menampilkan bahasa Inggris. Terjemahan sangat diterima melalui GitHub Issues: https://github.com/D-S-Agrarservice/FS25_GlobalMarket/issues
+- Tidak dapat digunakan bersama “FS25 AgrarMarkt”: jika kedua mod aktif, game kembali ke menu utama dengan pemberitahuan saat memuat.
+- Klien online opsional & informasi lebih lanjut: https://github.com/D-S-Agrarservice/GlobalMarketClient
+- Mod sistem hewan (Enhanced Animal System, RealisticLivestock) saat ini menonaktifkan pasar ternak.
+- Kompatibel dengan Object Storage Visuals: saat membeli ke gudang bal dan palet, ruang penyimpanan dinamisnya digunakan.
+- Bal silase yang masih berfermentasi baru dapat diperdagangkan setelah fermentasi selesai.]]></id>
+        <vi><![CDATA[Mua bán nông sản, chất lỏng, kiện rơm, pallet, xe đã qua sử dụng và vật nuôi trên một Thị trường Toàn cầu năng động – trong chế độ chơi đơn, nhiều người chơi và trên máy chủ riêng.
+
+Thị trường Toàn cầu thêm một trang riêng vào menu ESC (mặc định: Alt trái + M) và làm việc trực tiếp với silo, kho của cơ sở sản xuất cũng như kho kiện rơm và pallet của bạn.
+
+Ngoại tuyến hoặc trực tuyến:
+- Không cần phần mềm bổ sung, một thị trường mô phỏng sẽ hoạt động với giá dựa trên các điểm bán trên bản đồ của bạn.
+- Với GlobalMarketClient tùy chọn, bạn giao dịch trên một thị trường trực tuyến chung, nơi việc mua bán của mọi người chơi quyết định tồn kho và xu hướng giá.
+
+Giao dịch:
+- Giá phản ứng theo cung cầu, mùa và độ khó kinh tế. Các Nhu cầu Lớn được thông báo qua HUD.
+- Giao dịch hàng rời, chất lỏng, kiện tròn và kiện vuông, pallet, BigBag và bồn IBC trực tiếp giữa thị trường và kho của bạn.
+- Tìm kiếm tức thì, ba chế độ xem theo danh mục và mũi tên xu hướng giá giúp mọi thứ rõ ràng.
+
+Hợp đồng cung ứng & chào bán trực tiếp:
+- Giao hàng theo hợp đồng của người mua NPC hoặc nông trại khác, hoặc đăng hợp đồng mua của riêng bạn.
+- Chào bán hàng hóa trực tiếp, cao hơn hoặc thấp hơn giá thị trường tối đa 10 %.
+- Hàng nhận và hàng trả lại chờ trong hộp nhận hàng của nông trại bạn.
+- Với GlobalMarketClient, hợp đồng và chào bán trực tiếp cũng có thể được đăng và chấp nhận giữa các máy chủ.
+
+Chợ xe đã qua sử dụng:
+- Rao bán xe và nông cụ của bạn, kể cả xe mod, với giá từ 70 đến 130 % giá trị đại lý. Cấu hình, màu sơn, giờ hoạt động, hư hỏng và hao mòn được giữ nguyên.
+- Mua hàng của nông trại khác và đại lý NPC, xem trước trong cửa hàng với đúng cấu hình và nhận xe tại đại lý.
+- Với GlobalMarketClient, xe cũng có thể được rao bán và mua giữa các máy chủ.
+
+Chợ vật nuôi:
+- Rao bán động vật kèm tuổi, sức khỏe và tình trạng mang thai với giá cố định hoặc qua đấu giá có giá mua ngay tùy chọn.
+- Mua động vật từ nông trại khác và thương lái gia súc NPC: giao đến chuồng của bạn hoặc tự chở bằng rơ-moóc chở gia súc của bạn mà không mất phí vận chuyển.
+- Thương lái NPC mua hàng bạn rao bán và bán động vật của chính họ. Họ cũng thường xuyên tìm động vật đủ tiêu chuẩn xuất chuồng và trả thêm tiền cho chúng.
+- Với GlobalMarketClient, động vật cũng có thể được giao dịch giữa các máy chủ, với giá cố định hoặc qua đấu giá, nếu thị trường trực tuyến hỗ trợ.
+
+Kho của Thị trường Toàn cầu:
+- Hỗ trợ các công trình kho GM từ mod khác: không phí giao hàng, tồn kho riêng cho từng nông trại khi chơi nhiều người, phí lưu kho hằng tháng và thời gian lưu kho tối đa có thể điều chỉnh.
+
+Cài đặt & khả năng mở rộng:
+- Phí giao hàng, mức chênh của thương lái, sức chứa thị trường, thời gian lưu kho, Nhu cầu Lớn, hoạt động NPC và giới hạn hợp đồng đều có thể điều chỉnh, riêng cho chơi đơn, nhiều người chơi và máy chủ riêng.
+- Bảng chi tiết tùy chọn trong phần tổng quan tài chính.
+- Hàng hóa từ bản đồ và cơ sở sản xuất mod được nhận diện tự động; người làm mod có thể mở rộng thị trường bằng XML.
+- Các trang trợ giúp trong menu trợ giúp ESC.
+
+Lưu ý:
+- Hiện tại, văn bản trong game có sẵn bằng tiếng Anh, Đức, Pháp, Tây Ban Nha và Ba Lan; các ngôn ngữ game khác hiển thị tiếng Anh. Rất hoan nghênh các bản dịch qua GitHub Issues: https://github.com/D-S-Agrarservice/FS25_GlobalMarket/issues
+- Không thể dùng cùng “FS25 AgrarMarkt”: nếu cả hai mod đều được bật, game sẽ quay về menu chính kèm thông báo khi đang tải.
+- Ứng dụng trực tuyến tùy chọn & thêm thông tin: https://github.com/D-S-Agrarservice/GlobalMarketClient
+- Các mod hệ thống động vật (Enhanced Animal System, RealisticLivestock) hiện đang tắt chợ vật nuôi.
+- Tương thích với Object Storage Visuals: khi mua vào kho kiện rơm và pallet, không gian lưu trữ động của mod này sẽ được sử dụng.
+- Kiện ủ chua còn đang lên men chỉ có thể giao dịch sau khi quá trình lên men kết thúc.]]></vi>
     </description>
     <iconFilename>icon_GM.dds</iconFilename>
     <l10n filenamePrefix="translations/l10n"/>
