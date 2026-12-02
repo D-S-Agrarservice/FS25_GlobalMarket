@@ -44,9 +44,9 @@ function InitOfflineMarketEvent:run(connection)
     if not connection:getIsServer() then
         if g_currentMission.globalMarket ~= nil then
             if self.triggerGreatDemandFillType ~= nil then
-                local isMaster = (g_currentMission.userManager ~= nil and g_currentMission.userManager.getIsConnectionMasterUser ~= nil)
-                    and g_currentMission.userManager:getIsConnectionMasterUser(connection)
-                    or true
+                local userManager = g_currentMission.userManager
+                local isMaster = userManager ~= nil and userManager.getIsConnectionMasterUser ~= nil
+                    and userManager:getIsConnectionMasterUser(connection)
                 if isMaster and g_currentMission.globalMarket.consoleCommandTriggerGreatDemand ~= nil then
                     local arg = (self.triggerGreatDemandFillType ~= "*") and self.triggerGreatDemandFillType or nil
                     g_currentMission.globalMarket:consoleCommandTriggerGreatDemand(arg)

@@ -653,6 +653,9 @@ function GlobalMarketUI:onButtonAction(list, section, index)
         local isSelling = (self.currentListFocus == "storage")
         local actionType = isSelling and "SELL" or "BUY"
         local farmId = g_currentMission:getFarmId()
+        if not GlobalMarket.checkMarketPermission(isSelling and Farm.PERMISSION.SELL_VEHICLE or Farm.PERMISSION.BUY_VEHICLE) then
+            return
+        end
 
         if GlobalMarket.debugManager ~= nil then
             GlobalMarket.debugManager:debug("UI Action triggered: %s for %s", actionType, tostring(data.fillType))

@@ -327,7 +327,6 @@ FS25_GlobalMarket/
 │   ├── GlobalMarketVehicleMarket.lua         # Vehicle listing store, returns to seller & savegame
 │   ├── GlobalMarketVehicleNpc.lua            # NPC dealers buying and listing used vehicles
 │   ├── GlobalMarketVehicleOnline.lua         # Online vehicle market: capability, escrow, vehicleAction export
-│   ├── GlobalMarketVehicleOnlineMock.lua     # Debug mock backend for the online vehicle market
 │   ├── GlobalMarketVehicleOnlineSync.lua     # Incoming vehicleData: results, snapshot reconcile, foreign listings
 │   ├── GlobalMarketVehicleOnlineTrade.lua    # Online purchases, settlements & later deliveries
 │   └── GlobalMarketVehicleTrade.lua          # Vehicle purchases, hourly expiry, sync & HUD notices

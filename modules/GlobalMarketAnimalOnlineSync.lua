@@ -186,7 +186,9 @@ local AUCTION_REJECT_CODES = {
     BUY_NOW_UNAVAILABLE = "buyNowUnavailable",
     NOT_AN_AUCTION = "notAuction",
     OWN_LISTING = "ownListing",
-    LISTING_NOT_FOUND = "listingNotFound"
+    LISTING_NOT_FOUND = "listingNotFound",
+    -- A bid or buy-now on an auction that has already been sold
+    LISTING_SOLD = "listingNotFound"
 }
 
 ---Returns the notice code of a backend rejection (a text of its own if the farm can act on the reason)
