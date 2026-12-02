@@ -143,6 +143,29 @@ function SellBuyOfflineMarketEvent:readStream(streamId, connection)
     self:run(connection)
 end
 
+---Server: true if the sending user belongs to the farm the request trades for
+---@param connection table
+---@param farmId number
+---@return boolean
+function SellBuyOfflineMarketEvent.getIsSenderOfFarm(connection, farmId)
+    if farmId == nil or farmId <= 0 or farmId == FarmManager.SPECTATOR_FARM_ID then
+        return false
+    end
+    local user = g_currentMission.userManager:getUserByConnection(connection)
+    if user == nil then
+        return false
+    end
+    local senderFarm = g_farmManager:getFarmByUserId(user:getId())
+    if senderFarm == nil or senderFarm.farmId ~= farmId then
+        if GlobalMarket.debugManager ~= nil then
+            GlobalMarket.debugManager:warning("Network (Server): Blocked trade for farm %d from user %s of another farm.",
+                farmId, tostring(user:getNickname()))
+        end
+        return false
+    end
+    return true
+end
+
 -- Executes the core transaction logic (Server only)
 function SellBuyOfflineMarketEvent:run(connection)
     -- Only execute on the server. Clients do not need to process this event locally,
@@ -156,6 +179,18 @@ function SellBuyOfflineMarketEvent:run(connection)
 
             -- Detailed payload trace to ensure stream data is not corrupted
             GlobalMarket.debugManager:trace("Payload -> Level: %d, Storage: %s, Format: %s, Cap: %d", self.level, tostring(self.storageObject), tostring(self.formatXml), self.capacityPerObject)
+        end
+
+        if not SellBuyOfflineMarketEvent.getIsSenderOfFarm(connection, self.playerFarmId) then
+            return
+        end
+        -- Same farm roles as the shop: buying needs "buy vehicles", selling "sell vehicles"
+        local permission = (self.mode == 1) and Farm.PERMISSION.SELL_VEHICLE or Farm.PERMISSION.BUY_VEHICLE
+        if not g_currentMission:getHasPlayerPermission(permission, connection, self.playerFarmId) then
+            if GlobalMarket.debugManager ~= nil then
+                GlobalMarket.debugManager:warning("Network (Server): Blocked trade for farm %d without the farm permission.", self.playerFarmId)
+            end
+            return
         end
 
         if g_currentMission.globalMarket ~= nil then

@@ -103,28 +103,23 @@ function GlobalMarket:initStatusHudHooks()
             return
         end
 
+        -- Live HUD icon visibility toggle from Mod Settings (defaults to true)
+        local settings = (GlobalMarketSettings ~= nil) and GlobalMarketSettings.current or nil
+        if settings ~= nil and settings.showStatusIcon == false then
+            return
+        end
+
         if self.gmStatusBg == nil then
             -- Create background overlay using the vanilla white circle slice
             self.gmStatusBg = g_overlayManager:createOverlay("gui.whiteCircleFilled", 0, 0, 0, 0)
-
             local iconPath = Utils.getFilename("images/menuIcon.dds", GlobalMarket.dir)
             self.gmStatusIcon = Overlay.new(iconPath, 0, 0, 0, 0)
+            self.gmStatusLayout = {}
         end
 
-        -- Calculate dynamic scaling based on UI scale settings
+        -- Size, position and colors only change with the UI scale, the HUD layout or the status
         local bgSizeX, bgSizeY = self:scalePixelValuesToScreenVector(50, 50)
         local iconSizeX, iconSizeY = self:scalePixelValuesToScreenVector(35, 35)
-
-        self.gmStatusBg:setDimension(bgSizeX, bgSizeY)
-        self.gmStatusIcon:setDimension(iconSizeX, iconSizeY)
-
-        -- Set background color to native HUD background color (semi-transparent black)
-        local bgColor = HUD.COLOR.BACKGROUND
-        if bgColor ~= nil then
-            self.gmStatusBg:setColor(bgColor[1], bgColor[2], bgColor[3], bgColor[4])
-        else
-            self.gmStatusBg:setColor(0, 0, 0, 0.8) -- Fallback
-        end
 
         -- Anchor strictly to the left edge of the HUD background box (infoBgLeft), including mod offsets (e.g. eGID)
         local anchorX = 0
@@ -133,43 +128,48 @@ function GlobalMarket:initStatusHudHooks()
         elseif self.weatherIcon ~= nil then
             anchorX = (self.weatherIcon.x or 0) + (self.weatherIcon.offsetX or 0)
         end
-
-        local paddingX = self:scalePixelToScreenWidth(15)
-        local targetBgX = anchorX - bgSizeX - paddingX
+        local targetBgX = anchorX - bgSizeX - self:scalePixelToScreenWidth(15)
 
         -- Center vertically relative to the base posY of the GameInfoDisplay
         local _, posY = self:getPosition()
-        posY = posY - self.moneyBgRight.height -- Adjust for the HUD box height
+        posY = posY - self.moneyBgRight.height
         local targetBgY = posY + (self.infoBgLeft.height * 0.5) - (bgSizeY * 0.5)
 
-        self.gmStatusBg:setPosition(targetBgX, targetBgY)
+        local layout = self.gmStatusLayout
+        if layout.bgX ~= targetBgX or layout.bgY ~= targetBgY or layout.bgW ~= bgSizeX or layout.bgH ~= bgSizeY
+            or layout.iconW ~= iconSizeX or layout.iconH ~= iconSizeY then
+            layout.bgX, layout.bgY, layout.bgW, layout.bgH = targetBgX, targetBgY, bgSizeX, bgSizeY
+            layout.iconW, layout.iconH = iconSizeX, iconSizeY
+            self.gmStatusBg:setDimension(bgSizeX, bgSizeY)
+            self.gmStatusIcon:setDimension(iconSizeX, iconSizeY)
+            self.gmStatusBg:setPosition(targetBgX, targetBgY)
+            self.gmStatusIcon:setPosition(targetBgX + (bgSizeX - iconSizeX) * 0.5, targetBgY + (bgSizeY - iconSizeY) * 0.5)
+        end
 
-        local targetIconX = targetBgX + (bgSizeX * 0.5) - (iconSizeX * 0.5)
-        local targetIconY = targetBgY + (bgSizeY * 0.5) - (iconSizeY * 0.5)
-
-        self.gmStatusIcon:setPosition(targetIconX, targetIconY)
-
-        local alpha = 1.0
-        if GlobalMarketSettings ~= nil and GlobalMarketSettings.current ~= nil and GlobalMarketSettings.current.isIconPulseActive then
-            if syncModule.syncPulseTimer ~= nil and syncModule.syncPulseTimer > g_time then
-                -- Calculate fading effect using sine wave between 0.2 and 1.0
-                alpha = 0.2 + 0.8 * math.abs(math.sin(g_time / 150))
+        -- Background in the native HUD background color (semi-transparent black)
+        local bgColor = HUD.COLOR.BACKGROUND
+        if layout.bgColor ~= bgColor then
+            layout.bgColor = bgColor
+            if bgColor ~= nil then
+                self.gmStatusBg:setColor(bgColor[1], bgColor[2], bgColor[3], bgColor[4])
+            else
+                self.gmStatusBg:setColor(0, 0, 0, 0.8)
             end
         end
 
-        self.gmStatusIcon:setColor(syncModule.iconColorR, syncModule.iconColorG, syncModule.iconColorB, alpha)
-
-        -- Live HUD icon visibility toggle from Mod Settings (defaults to true)
-        local isVisible = true
-        if GlobalMarketSettings ~= nil and GlobalMarketSettings.current ~= nil and type(GlobalMarketSettings.current.showStatusIcon) == "boolean" then
-            isVisible = GlobalMarketSettings.current.showStatusIcon
+        local alpha = 1.0
+        if settings ~= nil and settings.isIconPulseActive and syncModule.syncPulseTimer ~= nil and syncModule.syncPulseTimer > g_time then
+            -- Fading effect using a sine wave between 0.2 and 1.0
+            alpha = 0.2 + 0.8 * math.abs(math.sin(g_time / 150))
+        end
+        local r, g, b = syncModule.iconColorR, syncModule.iconColorG, syncModule.iconColorB
+        if layout.r ~= r or layout.g ~= g or layout.b ~= b or layout.a ~= alpha then
+            layout.r, layout.g, layout.b, layout.a = r, g, b, alpha
+            self.gmStatusIcon:setColor(r, g, b, alpha)
         end
 
-        -- Render the overlays (background first, then icon) only if permitted
-        if isVisible then
-            self.gmStatusBg:render()
-            self.gmStatusIcon:render()
-        end
+        self.gmStatusBg:render()
+        self.gmStatusIcon:render()
     end)
 
     -- Hook into the delete method to prevent memory leaks

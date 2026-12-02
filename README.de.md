@@ -317,7 +317,6 @@ FS25_GlobalMarket/
 │   ├── GlobalMarketVehicleMarket.lua         # Fahrzeugangebote, Rückgabe an Verkäufer & Spielstand
 │   ├── GlobalMarketVehicleNpc.lua            # NPC-Händler: kaufen und bieten Gebrauchtfahrzeuge an
 │   ├── GlobalMarketVehicleOnline.lua         # Online-Fahrzeugmarkt: Freischaltung, Treuhand, vehicleAction-Export
-│   ├── GlobalMarketVehicleOnlineMock.lua     # Debug-Mock-Backend für den Online-Fahrzeugmarkt
 │   ├── GlobalMarketVehicleOnlineSync.lua     # Eingehende vehicleData: Ergebnisse, Abgleich, fremde Angebote
 │   ├── GlobalMarketVehicleOnlineTrade.lua    # Online-Käufe, Abrechnungen & Nachlieferung
 │   └── GlobalMarketVehicleTrade.lua          # Fahrzeugkäufe, stündlicher Ablauf, Sync & HUD-Meldungen

@@ -38,9 +38,7 @@ function GlobalMarket:getAreOnlineVehiclesAvailable()
     if g_server == nil then
         return self.onlineVehiclesAvailableSynced == true
     end
-    -- The debug mock (gmTestOnlineVehicles) works without client and online market
-    return GlobalMarket.VEHICLE_ONLINE_ENABLED == true
-        and (self.debugForceOnlineVehicles == true or (self:getIsMarketOnline() and self.onlineVehiclesSupported == true))
+    return GlobalMarket.VEHICLE_ONLINE_ENABLED == true and self:getIsMarketOnline() and self.onlineVehiclesSupported == true
 end
 
 ---Client: applies the availability flag received with the vehicle market state
@@ -165,11 +163,6 @@ function GlobalMarket:dispatchVehicleAction(payload)
     payload.serverId = payload.serverId or self:ensureServerInstanceId()
     -- Same savegame credential as the contracts; only the Data-Host receives it
     payload.serverSecret = self:getServerSecret()
-    -- Debug mock backend (gmTestOnlineVehicles) answers instead of the companion client
-    if self.vehicleMock ~= nil then
-        table.insert(self.vehicleMock.outbox, payload)
-        return true
-    end
     if self.isDataHost then
         return self:exportVehicleAction(payload)
     elseif type(self.dataHostConnection) == "table" and VehicleOnlineBridgeEvent ~= nil then
@@ -382,9 +375,6 @@ function GlobalMarket:updateVehicleOnline(dt)
     local isFullSecond = self:updateOnlineVehicleTimers(dt)
     if g_server == nil then
         return
-    end
-    if self.updateVehicleOnlineMock ~= nil then
-        self:updateVehicleOnlineMock(dt)
     end
     if self.updateOnlineVehicleBuys ~= nil then
         self:updateOnlineVehicleBuys()
