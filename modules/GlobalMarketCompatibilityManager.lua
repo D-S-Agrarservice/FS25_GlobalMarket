@@ -293,15 +293,19 @@ function GMCompatibilityManager:installFirewalls()
             end
         end
 
+        -- Class hooks below are installed once; checkActiveMods runs again on every settings change
+        local installClassHooks = not GMCompatibilityManager.ideClassHooksInstalled
+        GMCompatibilityManager.ideClassHooksInstalled = true
+
         -- Catch newly placed buildings during the session
-        if Placeable ~= nil and Placeable.finalizePlacement ~= nil then
+        if installClassHooks and Placeable ~= nil and Placeable.finalizePlacement ~= nil then
             Placeable.finalizePlacement = Utils.appendedFunction(Placeable.finalizePlacement, function(placeable)
                 applyInstanceFirewall(placeable)
             end)
         end
 
         -- 2. Protect ProductionPoint
-        if ProductionPoint ~= nil and type(ProductionPoint.updateInfo) == "function" then
+        if installClassHooks and ProductionPoint ~= nil and type(ProductionPoint.updateInfo) == "function" then
             local function gmProdUpdateInfo(self, superFunc, infoTable)
                 if self.isGmMarket then
                     return

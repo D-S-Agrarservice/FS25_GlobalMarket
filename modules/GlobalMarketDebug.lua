@@ -18,7 +18,8 @@ function GlobalMarketDebug.new(modName, baseDir)
     self.baseDir = baseDir
     self.logDir = getUserProfileAppPath() .. "modSettings/" .. modName .. "/logs/"
 
-    self.isActive = true
+    -- Silent until the saved debug setting is applied during map load (default off)
+    self.isActive = false
     self.deepLogActive = false
     self.deepLogEndTime = 0
     self.currentLogFile = nil

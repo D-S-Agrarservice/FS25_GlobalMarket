@@ -117,10 +117,17 @@ setupFinanceSystemEarly()
 -- FRONTEND UI HOOKS (Separating data structure from visibility)
 -- =========================================================================
 
---- Helper: Returns a list of statNames that should currently be visible.
+--- Helper: Returns a list of statNames that should currently be visible (read-only, cached).
+--- Rebuilt only when the finance mode or the number of stat names changes (other mods may add stats).
 function GlobalMarketFinance.getVisibleFinanceStats()
+    local isDetailed = GlobalMarketFinance.isDetailedCached == true
+    local numStatNames = #FinanceStats.statNames
+    local cache = GlobalMarketFinance.visibleStatsCache
+    if cache ~= nil and cache.isDetailed == isDetailed and cache.numStatNames == numStatNames then
+        return cache.stats
+    end
+
     local visibleStats = {}
-    local isDetailed = GlobalMarketFinance.isDetailedCached
 
     for _, statName in ipairs(FinanceStats.statNames) do
         local keep = true
@@ -144,6 +151,7 @@ function GlobalMarketFinance.getVisibleFinanceStats()
         end
     end
 
+    GlobalMarketFinance.visibleStatsCache = { isDetailed = isDetailed, numStatNames = numStatNames, stats = visibleStats }
     return visibleStats
 end
 

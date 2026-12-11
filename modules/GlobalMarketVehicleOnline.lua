@@ -373,7 +373,8 @@ end
 ---@param dt number
 function GlobalMarket:updateVehicleOnline(dt)
     local isFullSecond = self:updateOnlineVehicleTimers(dt)
-    if g_server == nil then
+    -- Server only, once per second: timeouts are minutes long and trades check availability themselves
+    if g_server == nil or not isFullSecond then
         return
     end
     if self.updateOnlineVehicleBuys ~= nil then
@@ -382,9 +383,6 @@ function GlobalMarket:updateVehicleOnline(dt)
     local available = self:getAreOnlineVehiclesAvailable()
     if not available and self.clearRemoteVehicleListings ~= nil then
         self:clearRemoteVehicleListings()
-    end
-    if not isFullSecond then
-        return
     end
     if not available then
         self.vehicleOnlineWasAvailable = false

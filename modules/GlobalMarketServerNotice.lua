@@ -33,6 +33,27 @@ GlobalMarketServerNotice.DISPLAY_MS = 15000
 -- NOTICE DATA
 -- =========================================================================
 
+---Removes the bytes of an incomplete UTF-8 character at the end of a cut text, complete characters stay
+---@param text string
+---@return string
+local function trimIncompleteUtf8(text)
+    local len = string.len(text)
+    for i = len, math.max(1, len - 3), -1 do
+        local byte = string.byte(text, i)
+        if byte < 128 then
+            return text
+        end
+        if byte >= 192 then
+            local needed = (byte >= 240 and 4) or (byte >= 224 and 3) or 2
+            if len - i + 1 < needed then
+                return string.sub(text, 1, i - 1)
+            end
+            return text
+        end
+    end
+    return text
+end
+
 ---Cleans a text of the backend: no control characters, limited, never cut inside a character
 ---@param rawText string|nil
 ---@param maxBytes number
@@ -45,7 +66,7 @@ local function sanitizeText(rawText, maxBytes)
     clean = string.gsub(clean, "%s+", " ")
     if string.len(clean) > maxBytes then
         clean = string.sub(clean, 1, maxBytes)
-        clean = string.gsub(clean, "[\192-\255][\128-\191]*$", "")
+        clean = trimIncompleteUtf8(clean)
     end
     clean = string.gsub(clean, "^%s+", "")
     clean = string.gsub(clean, "%s+$", "")

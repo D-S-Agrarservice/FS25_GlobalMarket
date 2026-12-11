@@ -196,6 +196,26 @@ function GlobalMarketUI:refreshSubTabBadge()
     self.btnSubTabContracts:setText(badge > 0 and string.format("%s (%d)", baseLabel, badge) or baseLabel)
 end
 
+---True if an own listing may be cancelled now: not yet in cancellation, and an online create
+---only after the backend answered or the wait timed out. Shared by the cancel button and the double-click.
+---@param row table|nil
+---@return boolean
+function GlobalMarketUI:getCanCancelContractRow(row)
+    if row == nil or row.data == nil or (row.kind ~= "OWN_CONTRACT" and row.kind ~= "OWN_OFFER") then
+        return false
+    end
+    local d = row.data
+    local gm = g_currentMission ~= nil and g_currentMission.globalMarket or nil
+    local timeoutMs = (GlobalMarketContracts ~= nil and GlobalMarketContracts.PENDING_ACTION_TIMEOUT_MS) or 30000
+    local isPendingTimedOut = d.isOnline == true and d.status == "PENDING_CREATE"
+        and (d.remoteId == nil or d.remoteId == "")
+        and (gm == nil or not gm:getAreOnlineContractsSupported() or ((g_time or 0) - (d.pendingSinceMs or 0)) >= timeoutMs)
+    if row.kind == "OWN_CONTRACT" then
+        return d.status == "OPEN" or isPendingTimedOut
+    end
+    return d.status ~= "PENDING_CANCEL" and (d.status ~= "PENDING_CREATE" or isPendingTimedOut)
+end
+
 function GlobalMarketUI:updateActiveSubTabMenuButtons()
     if self.activeSubTab == GlobalMarketUI.SUBTAB_VEHICLES and self.updateVehiclesMenuButtons ~= nil then
         self:updateVehiclesMenuButtons()
@@ -231,20 +251,8 @@ function GlobalMarketUI:updateActiveSubTabMenuButtons()
             elseif row.kind == "INBOX" then
                 actionLabel = self.i18n:getText("ui_gm_action_claimInbox")
                 canPrimary = true
-            elseif row.kind == "OWN_CONTRACT" then
-                local d = row.data
-                local isPendingTimedOut = (d ~= nil and d.isOnline == true and d.status == "PENDING_CREATE"
-                    and (d.remoteId == nil or d.remoteId == "")
-                    and (gm == nil or not gm:getAreOnlineContractsSupported()
-                        or ((g_time or 0) - (d.pendingSinceMs or 0)) >= ((GlobalMarketContracts and GlobalMarketContracts.PENDING_ACTION_TIMEOUT_MS) or 30000)))
-                canCancel = (d ~= nil and (d.status == "OPEN" or isPendingTimedOut))
-            elseif row.kind == "OWN_OFFER" then
-                local d = row.data
-                local isPendingTimedOut = (d ~= nil and d.isOnline == true and d.status == "PENDING_CREATE"
-                    and (d.remoteId == nil or d.remoteId == "")
-                    and (gm == nil or not gm:getAreOnlineContractsSupported()
-                        or ((g_time or 0) - (d.pendingSinceMs or 0)) >= ((GlobalMarketContracts and GlobalMarketContracts.PENDING_ACTION_TIMEOUT_MS) or 30000)))
-                canCancel = (d ~= nil and d.status ~= "PENDING_CANCEL" and (d.status ~= "PENDING_CREATE" or isPendingTimedOut))
+            elseif row.kind == "OWN_CONTRACT" or row.kind == "OWN_OFFER" then
+                canCancel = self:getCanCancelContractRow(row)
             elseif row.kind == "BOARD_CONTRACT" then
                 actionLabel = self.i18n:getText("ui_gm_action_acceptContract")
                 local activeCnt = (gm ~= nil and gm.getActiveAcceptedContractCount ~= nil)

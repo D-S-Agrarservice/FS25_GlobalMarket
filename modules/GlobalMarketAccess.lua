@@ -53,8 +53,8 @@ function GlobalMarketAccess.init()
     -- Forces PlaceableObjectStorage to create separate objectInfos per farm
     -- =========================================================================
 
+    -- Packed bales derive from the bale class and inherit every bale hook below, so they get no hooks of their own
     local AbstractBaleObject = PlaceableObjectStorage.ABSTRACT_OBJECTS_BY_CLASS_NAME["Bale"]
-    local AbstractPackedBaleObject = PlaceableObjectStorage.ABSTRACT_OBJECTS_BY_CLASS_NAME["PackedBale"]
     local AbstractPalletObject = PlaceableObjectStorage.ABSTRACT_OBJECTS_BY_CLASS_NAME["Vehicle"]
 
     -- Prevent merging of Bales
@@ -76,9 +76,6 @@ function GlobalMarketAccess.init()
 
     if AbstractBaleObject ~= nil then
         AbstractBaleObject.getIsIdentical = Utils.overwrittenFunction(AbstractBaleObject.getIsIdentical, baleGetIsIdenticalHook)
-    end
-    if AbstractPackedBaleObject ~= nil then
-        AbstractPackedBaleObject.getIsIdentical = Utils.overwrittenFunction(AbstractPackedBaleObject.getIsIdentical, baleGetIsIdenticalHook)
     end
 
     -- Prevent merging of Pallets
@@ -119,10 +116,6 @@ function GlobalMarketAccess.init()
     if AbstractBaleObject ~= nil then
         AbstractBaleObject.writeStream = Utils.overwrittenFunction(AbstractBaleObject.writeStream, baleWriteStreamHook)
         AbstractBaleObject.readStream = Utils.overwrittenFunction(AbstractBaleObject.readStream, baleReadStreamHook)
-    end
-    if AbstractPackedBaleObject ~= nil then
-        AbstractPackedBaleObject.writeStream = Utils.overwrittenFunction(AbstractPackedBaleObject.writeStream, baleWriteStreamHook)
-        AbstractPackedBaleObject.readStream = Utils.overwrittenFunction(AbstractPackedBaleObject.readStream, baleReadStreamHook)
     end
 
     -- Pallet Stream Hook Write (Object Method: obj:writeStream)

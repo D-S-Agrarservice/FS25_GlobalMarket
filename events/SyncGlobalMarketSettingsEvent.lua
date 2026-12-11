@@ -8,6 +8,28 @@ SyncGlobalMarketSettingsEvent = {}
 local SyncGlobalMarketSettingsEvent_mt = Class(SyncGlobalMarketSettingsEvent, Event)
 InitEventClass(SyncGlobalMarketSettingsEvent, "SyncGlobalMarketSettingsEvent")
 
+-- Event field -> key in GlobalMarketSettings.current for every index setting
+SyncGlobalMarketSettingsEvent.INDEX_FIELDS = {
+    baseIndex = "deliveryBaseIndex",
+    literIndex = "deliveryLiterIndex",
+    debugLevel = "debugLevelIndex",
+    debugDur = "debugDurationIndex",
+    compatModeIndex = "compatModeIndex",
+    dealerMarkupIndex = "dealerMarkupIndex",
+    capacityIndex = "capacityIndex",
+    storageDecayIndex = "storageDecayIndex",
+    greatDemandModeIndex = "greatDemandModeIndex",
+    npcActivityModeIndex = "npcActivityModeIndex",
+    onlineContractsModeIndex = "onlineContractsModeIndex",
+    maxFarmContractsIndex = "maxFarmContractsIndex",
+    npcContractsTargetIndex = "npcContractsTargetIndex",
+    npcOffersTargetIndex = "npcOffersTargetIndex",
+    vehicleNpcModeIndex = "vehicleNpcModeIndex",
+    animalNpcModeIndex = "animalNpcModeIndex",
+    vehicleOnlineModeIndex = "vehicleOnlineModeIndex",
+    animalOnlineModeIndex = "animalOnlineModeIndex"
+}
+
 function SyncGlobalMarketSettingsEvent.emptyNew()
     return Event.new(SyncGlobalMarketSettingsEvent_mt)
 end
@@ -106,6 +128,12 @@ function SyncGlobalMarketSettingsEvent:run(connection)
             end
             return
         end
+    end
+
+    -- Indices outside their option lists keep the active setting
+    local currentSettings = GlobalMarketSettings.current
+    for eventField, settingsField in pairs(SyncGlobalMarketSettingsEvent.INDEX_FIELDS) do
+        self[eventField] = GlobalMarketSettings.getValidIndex(settingsField, self[eventField], currentSettings[settingsField])
     end
 
     -- 1. DETECT CHANGES BEFORE APPLYING

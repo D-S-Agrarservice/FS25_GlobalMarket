@@ -40,7 +40,7 @@ end
 ---@param gm table
 ---@return string
 function SyncContractsStateEvent.getFingerprint(gm)
-    local parts = { tostring(gm.onlineContractsSupported == true or gm.debugForceOnlineContracts == true) }
+    local parts = { tostring(gm.serverInstanceId or ""), tostring(gm.onlineContractsSupported == true or gm.debugForceOnlineContracts == true) }
     local function add(...)
         for i = 1, select("#", ...) do
             local value = select(i, ...)

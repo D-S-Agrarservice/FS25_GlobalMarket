@@ -107,7 +107,7 @@ end
 
 function GlobalMarketUI:onContractCancelAction(overrideSection, overrideIndex)
     local row = self:getSelectedContractRow(overrideSection, overrideIndex)
-    if row == nil or row.data == nil then return end
+    if not self:getCanCancelContractRow(row) then return end
     local farmId = g_currentMission:getFarmId()
     if farmId == nil or farmId <= 0 or (FarmManager ~= nil and farmId == FarmManager.SPECTATOR_FARM_ID) then
         return
@@ -118,7 +118,7 @@ function GlobalMarketUI:onContractCancelAction(overrideSection, overrideIndex)
     local desc = g_fillTypeManager ~= nil and g_fillTypeManager:getFillTypeByName(row.fillType) or nil
     local ftTitle = (desc ~= nil and desc.title) or row.fillType
 
-    if row.kind == "OWN_CONTRACT" and (row.data.status == "OPEN" or row.data.status == "PENDING_CREATE") then
+    if row.kind == "OWN_CONTRACT" then
         local cId = row.data.id
         local function doCancel(yes)
             if yes == true and ContractActionEvent ~= nil then
@@ -133,7 +133,7 @@ function GlobalMarketUI:onContractCancelAction(overrideSection, overrideIndex)
         else
             doCancel(true)
         end
-    elseif row.kind == "OWN_OFFER" and row.data.status ~= "PENDING_CANCEL" then
+    elseif row.kind == "OWN_OFFER" then
         local oId = row.data.id
         local function doCancel(yes)
             if yes == true and ContractActionEvent ~= nil then

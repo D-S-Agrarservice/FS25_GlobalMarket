@@ -201,7 +201,7 @@ function GlobalMarket:applyAnimalBuyResult(result)
     return true
 end
 
----Releases purchase reservations without backend answer (called every frame on the server)
+---Releases purchase reservations without backend answer (called once per second on the server)
 function GlobalMarket:updateOnlineAnimalBuys()
     if self.pendingAnimalBuys == nil or next(self.pendingAnimalBuys) == nil then
         return
