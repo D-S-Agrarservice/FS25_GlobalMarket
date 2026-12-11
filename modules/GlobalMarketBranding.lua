@@ -210,7 +210,11 @@ function GlobalMarket:readMarketSyncBranding(xmlFile)
     local rawLogo = xmlFile:getString("gmDataSync#logoFile") or xmlFile:getString("gmDataSync.logoFile")
 
     if rawName ~= nil or rawPrivAttr ~= nil or rawTier ~= nil then
-        local cleanName = (rawTier == 1 or rawTier == 0) and nil or GlobalMarketBranding.sanitizeMarketName(rawName)
+        -- Tiers 0 and 1 are the public market and never carry a market name
+        local cleanName = nil
+        if rawTier ~= 1 and rawTier ~= 0 then
+            cleanName = GlobalMarketBranding.sanitizeMarketName(rawName)
+        end
         local isPriv = (rawTier ~= 1 and rawTier ~= 0) and ((rawPrivAttr == true) or (rawTier == 2 or rawTier == 3) or (cleanName ~= nil))
         self.localExeMarketName = cleanName
         self.localExeIsPrivateMarket = isPriv

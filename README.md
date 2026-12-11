@@ -11,8 +11,6 @@
 
 🌐 **English** · [**🇩🇪 Deutsch**](./README.de.md)
 
-[**🔌 GlobalMarketClient**](https://github.com/D-S-Agrarservice/GlobalMarketClient) · [**📄 Interface Spec**](https://github.com/D-S-Agrarservice/GlobalMarketClient/blob/main/docs/External_Interface_Specification_FS25_GlobalMarket_Mod2EXE.md)
-
 Developed by **D-S-Agrarservice [Floowy]** | Original concept & inspiration by **kevink98**
 
 </div>
@@ -44,7 +42,7 @@ Developed by **D-S-Agrarservice [Floowy]** | Original concept & inspiration by *
 3. **Used Vehicle Market:** List your own vehicles and implements at your own asking price, and buy used vehicles from other farms and NPC dealers right in the basegame shop screen.
 4. **Animal Market:** Sell and buy livestock between farms and NPC animal dealers with their full state — age, health and pregnancy — delivered to your barn or picked up with your own livestock trailer at the animal dealer; at a fixed price or as an auction.
 
-Everything works **out of the box** with a simulated offline market — no external software required. With the optional companion app **[GlobalMarketClient](https://github.com/D-S-Agrarservice/GlobalMarketClient)** running alongside the game, your session joins a shared worldwide market where real player trades drive global supply, price trends and Great Demand events across servers.
+Everything works **out of the box** with a simulated offline market — no external software required. With the optional companion app **GlobalMarketClient** (available on GitHub or in the D-S-Agrarservice Discord) running alongside the game, your session joins a shared worldwide market where real player trades drive global supply, price trends and Great Demand events across servers.
 
 ---
 
@@ -161,7 +159,9 @@ When enabled in the settings, a compact status icon next to the top-right HUD in
 
 #### Installation
 1. Download the latest `FS25_GlobalMarket.zip` from the official release channel (GIANTS ModHub / GitHub Releases) and place it into your Farming Simulator 25 `mods` folder.
-2. *(Optional – online mode)* Download and launch the **[GlobalMarketClient](https://github.com/D-S-Agrarservice/GlobalMarketClient)** (available via GitHub / **D-S-Agrarservice Discord**). Once it runs, GlobalMarket detects its heartbeat automatically and switches your session to the live online market.
+2. *(Optional – online mode)* If you want to trade worldwide, download and launch the **GlobalMarketClient** (available on GitHub or in the **D-S-Agrarservice Discord**). Once it runs, GlobalMarket detects its heartbeat automatically and switches your session to the live online market.
+
+> **Note on the GlobalMarketClient:** The GlobalMarketClient is a separate desktop application by D-S-Agrarservice and not part of this mod. It is external code that is not developed, tested or approved by GIANTS Software. Installing and running it is optional and entirely at your own risk; GIANTS Software provides no support for it. The mod works fully without it on the simulated offline market.
 
 #### Default Controls
 
@@ -359,7 +359,7 @@ Full transparency: this project exists out of passion for the game and community
 
 * **Bug Reports & Feature Requests:** Please open an Issue in this GitHub repository and attach your FS25 `log.txt` (plus steps to reproduce in Singleplayer vs. Multiplayer/Dedicated Server; not required for pure feature requests).
 * **Pull Requests:** Clean, focused Pull Requests are welcome! Please keep individual Lua modules modular, keep code comments in English, and ensure full multiplayer stream symmetry.
-* **Community & GlobalMarketClient:** Check out the **[GlobalMarketClient repository](https://github.com/D-S-Agrarservice/GlobalMarketClient)** and join the **D-S-Agrarservice Discord** for news, online market events and support.
+* **Community & GlobalMarketClient:** Join the **D-S-Agrarservice Discord** for news, online market events and support. The GlobalMarketClient is available there and on GitHub (external code, see the note under [Installation](#installation)).
 
 ---
 

@@ -69,6 +69,48 @@ GlobalMarketSettings.current = {
     showStatusIcon = true    -- Default: On (Controls HUD icon visibility)
 }
 
+-- Option list of every index setting, used to reject indices from the network or a hand-edited settings.xml
+GlobalMarketSettings.INDEX_OPTIONS = {
+    deliveryBaseIndex = "DELIVERY_BASE",
+    deliveryLiterIndex = "DELIVERY_LITER",
+    dealerMarkupIndex = "DEALER_MARKUP",
+    capacityIndex = "MARKET_CAPACITY",
+    storageDecayIndex = "STORAGE_DECAY",
+    greatDemandModeIndex = "GREAT_DEMAND_MODE",
+    npcActivityModeIndex = "NPC_ACTIVITY_MODE",
+    onlineContractsModeIndex = "ONLINE_CONTRACTS_MODE",
+    maxFarmContractsIndex = "MAX_FARM_CONTRACTS",
+    npcContractsTargetIndex = "NPC_CONTRACTS_TARGET",
+    npcOffersTargetIndex = "NPC_OFFERS_TARGET",
+    vehicleNpcModeIndex = "VEHICLE_NPC_MODE",
+    vehicleOnlineModeIndex = "VEHICLE_ONLINE_MODE",
+    animalNpcModeIndex = "ANIMAL_NPC_MODE",
+    animalOnlineModeIndex = "ANIMAL_ONLINE_MODE",
+    debugLevelIndex = "DEBUG_LEVEL",
+    debugDurationIndex = "DEBUG_DURATION",
+    compatModeIndex = "COMPAT_MODE"
+}
+
+-- Static defaults of the index settings (the difficulty-based ones come from getDefaultIndices)
+GlobalMarketSettings.DEFAULT_INDICES = {}
+for field in pairs(GlobalMarketSettings.INDEX_OPTIONS) do
+    GlobalMarketSettings.DEFAULT_INDICES[field] = GlobalMarketSettings.current[field]
+end
+
+---Returns index if it points into the option list of a setting, otherwise fallback
+---@param field string Key in GlobalMarketSettings.current, e.g. "deliveryBaseIndex"
+---@param index number|nil
+---@param fallback number
+---@return number
+function GlobalMarketSettings.getValidIndex(field, index, fallback)
+    local options = GlobalMarketSettings.OPTIONS[GlobalMarketSettings.INDEX_OPTIONS[field] or ""]
+    index = tonumber(index)
+    if options ~= nil and index ~= nil and index == math.floor(index) and index >= 1 and index <= #options then
+        return index
+    end
+    return fallback
+end
+
 -- Gets default indices based on the game's economic difficulty
 -- 1 = Easy, 2 = Normal, 3 = Hard
 -- Returns: deliveryBaseIndex, deliveryLiterIndex, dealerMarkupIndex, capacityIndex
@@ -84,6 +126,21 @@ function GlobalMarketSettings:getDefaultIndices()
         return 6, 5, 5, 2 -- Hard: Base=100, Liter=0.10, Markup=15%, Capacity=1M (Index 2)
     else
         return 4, 4, 3, 3 -- Normal: Base=50, Liter=0.05, Markup=5%, Capacity=2M (Index 3)
+    end
+end
+
+---Replaces invalid indices in the current settings with their defaults
+function GlobalMarketSettings:sanitizeCurrentIndices()
+    local defaultBase, defaultLiter, defaultMarkup, defaultCapacity = self:getDefaultIndices()
+    local defaults = {
+        deliveryBaseIndex = defaultBase,
+        deliveryLiterIndex = defaultLiter,
+        dealerMarkupIndex = defaultMarkup,
+        capacityIndex = defaultCapacity
+    }
+    for field in pairs(GlobalMarketSettings.INDEX_OPTIONS) do
+        local fallback = defaults[field] or GlobalMarketSettings.DEFAULT_INDICES[field]
+        self.current[field] = GlobalMarketSettings.getValidIndex(field, self.current[field], fallback)
     end
 end
 
@@ -177,7 +234,16 @@ function GlobalMarketSettings:loadFromXML()
     -- Fetch dynamic defaults based on game difficulty
     local defaultBase, defaultLiter, defaultMarkup, defaultCapacity = self:getDefaultIndices()
 
-    if not fileExists(savePath) then
+    local xmlFile = nil
+    if fileExists(savePath) then
+        xmlFile = XMLFile.load("GlobalMarketSettingsXML", savePath)
+        if xmlFile == nil then
+            Logging.warning("[%s] settings.xml could not be read, default settings restored.", tostring(self.MOD_NAME))
+        end
+    end
+
+    -- No settings file yet or an unreadable one: apply the defaults and write a fresh file
+    if xmlFile == nil then
         self.current.deliveryBaseIndex = defaultBase
         self.current.deliveryLiterIndex = defaultLiter
         self.current.dealerMarkupIndex = defaultMarkup
@@ -224,69 +290,67 @@ function GlobalMarketSettings:loadFromXML()
         return
     end
 
-    local xmlFile = XMLFile.load("GlobalMarketSettingsXML", savePath)
-    local profileExisted = (xmlFile ~= nil) and xmlFile:hasProperty(prefix) or false
-    if xmlFile ~= nil then
-        -- Load Delivery & Markup Costs
-        self.current.deliveryBaseIndex = xmlFile:getInt(prefix .. "#deliveryBaseIndex", defaultBase)
-        self.current.deliveryLiterIndex = xmlFile:getInt(prefix .. "#deliveryLiterIndex", defaultLiter)
-        self.current.dealerMarkupIndex = xmlFile:getInt(prefix .. "#dealerMarkupIndex", defaultMarkup)
-        self.current.capacityIndex = xmlFile:getInt(prefix .. "#capacityIndex", defaultCapacity)
-        self.current.storageDecayIndex = xmlFile:getInt(prefix .. "#storageDecayIndex", 3)
-        self.current.greatDemandModeIndex = xmlFile:getInt(prefix .. "#greatDemandModeIndex", 1)
-        self.current.npcActivityModeIndex = xmlFile:getInt(prefix .. "#npcActivityModeIndex", 1)
-        self.current.onlineContractsModeIndex = xmlFile:getInt(prefix .. "#onlineContractsModeIndex", 1)
-        self.current.maxFarmContractsIndex = xmlFile:getInt(prefix .. ".contractLimits#maxFarmContractsIndex", 3)
-        self.current.npcContractsTargetIndex = xmlFile:getInt(prefix .. ".contractLimits#npcContractsTargetIndex", 3)
-        self.current.npcOffersTargetIndex = xmlFile:getInt(prefix .. ".contractLimits#npcOffersTargetIndex", 3)
-        self.current.vehicleNpcModeIndex = xmlFile:getInt(prefix .. ".vehicleMarket#npcModeIndex", 3)
-        self.current.vehicleOnlineModeIndex = xmlFile:getInt(prefix .. ".vehicleMarket#onlineModeIndex", 2)
-        self.current.animalNpcModeIndex = xmlFile:getInt(prefix .. ".animalMarket#npcModeIndex", 3)
-        self.current.animalOnlineModeIndex = xmlFile:getInt(prefix .. ".animalMarket#onlineModeIndex", 2)
-        self.current.showVehicleNotices = xmlFile:getBool(prefix .. ".vehicleMarket#showNotices", true)
+    local profileExisted = xmlFile:hasProperty(prefix)
+    -- Load Delivery & Markup Costs
+    self.current.deliveryBaseIndex = xmlFile:getInt(prefix .. "#deliveryBaseIndex", defaultBase)
+    self.current.deliveryLiterIndex = xmlFile:getInt(prefix .. "#deliveryLiterIndex", defaultLiter)
+    self.current.dealerMarkupIndex = xmlFile:getInt(prefix .. "#dealerMarkupIndex", defaultMarkup)
+    self.current.capacityIndex = xmlFile:getInt(prefix .. "#capacityIndex", defaultCapacity)
+    self.current.storageDecayIndex = xmlFile:getInt(prefix .. "#storageDecayIndex", 3)
+    self.current.greatDemandModeIndex = xmlFile:getInt(prefix .. "#greatDemandModeIndex", 1)
+    self.current.npcActivityModeIndex = xmlFile:getInt(prefix .. "#npcActivityModeIndex", 1)
+    self.current.onlineContractsModeIndex = xmlFile:getInt(prefix .. "#onlineContractsModeIndex", 1)
+    self.current.maxFarmContractsIndex = xmlFile:getInt(prefix .. ".contractLimits#maxFarmContractsIndex", 3)
+    self.current.npcContractsTargetIndex = xmlFile:getInt(prefix .. ".contractLimits#npcContractsTargetIndex", 3)
+    self.current.npcOffersTargetIndex = xmlFile:getInt(prefix .. ".contractLimits#npcOffersTargetIndex", 3)
+    self.current.vehicleNpcModeIndex = xmlFile:getInt(prefix .. ".vehicleMarket#npcModeIndex", 3)
+    self.current.vehicleOnlineModeIndex = xmlFile:getInt(prefix .. ".vehicleMarket#onlineModeIndex", 2)
+    self.current.animalNpcModeIndex = xmlFile:getInt(prefix .. ".animalMarket#npcModeIndex", 3)
+    self.current.animalOnlineModeIndex = xmlFile:getInt(prefix .. ".animalMarket#onlineModeIndex", 2)
+    self.current.showVehicleNotices = xmlFile:getBool(prefix .. ".vehicleMarket#showNotices", true)
 
-        -- Load Detailed Finance Setting
-        self.current.isDetailedFinance = xmlFile:getBool(prefix .. "#isDetailedFinance", false)
-        if GlobalMarketFinance ~= nil then
-            GlobalMarketFinance.isDetailedCached = (self.current.isDetailedFinance == true)
-        end
+    -- Load Detailed Finance Setting
+    self.current.isDetailedFinance = xmlFile:getBool(prefix .. "#isDetailedFinance", false)
+    if GlobalMarketFinance ~= nil then
+        GlobalMarketFinance.isDetailedCached = (self.current.isDetailedFinance == true)
+    end
 
-        -- Load Debug Settings
-        self.current.isDebugActive = xmlFile:getBool(prefix .. ".debug#isActive", false)
-        self.current.debugLevelIndex = xmlFile:getInt(prefix .. ".debug#levelIndex", 1)
-        self.current.debugDurationIndex = xmlFile:getInt(prefix .. ".debug#durationIndex", 1)
+    -- Load Debug Settings
+    self.current.isDebugActive = xmlFile:getBool(prefix .. ".debug#isActive", false)
+    self.current.debugLevelIndex = xmlFile:getInt(prefix .. ".debug#levelIndex", 1)
+    self.current.debugDurationIndex = xmlFile:getInt(prefix .. ".debug#durationIndex", 1)
 
-        -- Load Compatibility Setting
-        self.current.compatModeIndex = xmlFile:getInt(prefix .. ".compatibility#modeIndex", 3)
-        self.current.isIconPulseActive = xmlFile:getBool(prefix .. "#isIconPulseActive", true)
-        self.current.showStatusIcon = xmlFile:getBool(prefix .. "#showStatusIcon", true)
+    -- Load Compatibility Setting
+    self.current.compatModeIndex = xmlFile:getInt(prefix .. ".compatibility#modeIndex", 3)
+    self.current.isIconPulseActive = xmlFile:getBool(prefix .. "#isIconPulseActive", true)
+    self.current.showStatusIcon = xmlFile:getBool(prefix .. "#showStatusIcon", true)
+    self:sanitizeCurrentIndices()
 
-        -- Apply loaded values to active global variables
-        GlobalMarket.DELIVER_COST = self.OPTIONS.DELIVERY_BASE[self.current.deliveryBaseIndex]
-        GlobalMarket.DELIVER_COST_PERLITER = self.OPTIONS.DELIVERY_LITER[self.current.deliveryLiterIndex]
-        GlobalMarket.DEALER_MARKUP = self.OPTIONS.DEALER_MARKUP[self.current.dealerMarkupIndex]
-        GlobalMarket.MARKET_CAPACITY = self.OPTIONS.MARKET_CAPACITY[self.current.capacityIndex]
-        GlobalMarket.STORAGE_DECAY_MONTHS = self.OPTIONS.STORAGE_DECAY[self.current.storageDecayIndex] or 6
-        GlobalMarket.GREAT_DEMAND_MODE = self.OPTIONS.GREAT_DEMAND_MODE[self.current.greatDemandModeIndex] or 1
-        GlobalMarket.NPC_ACTIVITY_MODE = self.OPTIONS.NPC_ACTIVITY_MODE[self.current.npcActivityModeIndex] or 1
-        GlobalMarket.ONLINE_CONTRACTS_MODE = self.OPTIONS.ONLINE_CONTRACTS_MODE[self.current.onlineContractsModeIndex] or 1
-        GlobalMarket.VEHICLE_NPC_LEVEL = self.OPTIONS.VEHICLE_NPC_MODE[self.current.vehicleNpcModeIndex] or 2
-        GlobalMarket.VEHICLE_ONLINE_ENABLED = self.OPTIONS.VEHICLE_ONLINE_MODE[self.current.vehicleOnlineModeIndex] ~= false
-        GlobalMarket.ANIMAL_NPC_LEVEL = self.OPTIONS.ANIMAL_NPC_MODE[self.current.animalNpcModeIndex] or 2
-        GlobalMarket.ANIMAL_ONLINE_ENABLED = self.OPTIONS.ANIMAL_ONLINE_MODE[self.current.animalOnlineModeIndex] ~= false
-        self:applyContractLimits()
+    -- Apply loaded values to active global variables
+    GlobalMarket.DELIVER_COST = self.OPTIONS.DELIVERY_BASE[self.current.deliveryBaseIndex]
+    GlobalMarket.DELIVER_COST_PERLITER = self.OPTIONS.DELIVERY_LITER[self.current.deliveryLiterIndex]
+    GlobalMarket.DEALER_MARKUP = self.OPTIONS.DEALER_MARKUP[self.current.dealerMarkupIndex]
+    GlobalMarket.MARKET_CAPACITY = self.OPTIONS.MARKET_CAPACITY[self.current.capacityIndex]
+    GlobalMarket.STORAGE_DECAY_MONTHS = self.OPTIONS.STORAGE_DECAY[self.current.storageDecayIndex] or 6
+    GlobalMarket.GREAT_DEMAND_MODE = self.OPTIONS.GREAT_DEMAND_MODE[self.current.greatDemandModeIndex] or 1
+    GlobalMarket.NPC_ACTIVITY_MODE = self.OPTIONS.NPC_ACTIVITY_MODE[self.current.npcActivityModeIndex] or 1
+    GlobalMarket.ONLINE_CONTRACTS_MODE = self.OPTIONS.ONLINE_CONTRACTS_MODE[self.current.onlineContractsModeIndex] or 1
+    GlobalMarket.VEHICLE_NPC_LEVEL = self.OPTIONS.VEHICLE_NPC_MODE[self.current.vehicleNpcModeIndex] or 2
+    GlobalMarket.VEHICLE_ONLINE_ENABLED = self.OPTIONS.VEHICLE_ONLINE_MODE[self.current.vehicleOnlineModeIndex] ~= false
+    GlobalMarket.ANIMAL_NPC_LEVEL = self.OPTIONS.ANIMAL_NPC_MODE[self.current.animalNpcModeIndex] or 2
+    GlobalMarket.ANIMAL_ONLINE_ENABLED = self.OPTIONS.ANIMAL_ONLINE_MODE[self.current.animalOnlineModeIndex] ~= false
+    self:applyContractLimits()
 
-        self:applyDebugSettings()
-        xmlFile:delete()
+    self:applyDebugSettings()
+    xmlFile:delete()
 
-        if GlobalMarket.debugManager ~= nil then
-            GlobalMarket.debugManager:info("Settings: Loaded profile '%s' from XML.", prefix)
-        end
+    if GlobalMarket.debugManager ~= nil then
+        GlobalMarket.debugManager:info("Settings: Loaded profile '%s' from XML.", prefix)
+    end
 
-        -- Persist the environment profile (sp/mp/dedi) if it did not exist in settings.xml yet
-        if not profileExisted then
-            self:saveToXML()
-        end
+    -- Persist the environment profile (sp/mp/dedi) if it did not exist in settings.xml yet
+    if not profileExisted then
+        self:saveToXML()
     end
 end
 
@@ -298,7 +362,9 @@ function GlobalMarketSettings:saveToXML()
     local xmlFile
     if fileExists(savePath) then
         xmlFile = XMLFile.load("GlobalMarketSettingsXML", savePath)
-    else
+    end
+    -- New file, or replace an unreadable one
+    if xmlFile == nil then
         xmlFile = XMLFile.create("GlobalMarketSettingsXML", savePath, "globalMarketSettings")
     end
 

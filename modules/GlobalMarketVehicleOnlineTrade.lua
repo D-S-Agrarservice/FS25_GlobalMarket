@@ -151,7 +151,7 @@ function GlobalMarket:applyVehicleBuyResult(result)
     return true
 end
 
----Releases purchase reservations without backend answer (called every frame on the server)
+---Releases purchase reservations without backend answer (called once per second on the server)
 function GlobalMarket:updateOnlineVehicleBuys()
     local now = g_time or 0
     for actionId, buy in pairs(self.pendingVehicleBuys or {}) do

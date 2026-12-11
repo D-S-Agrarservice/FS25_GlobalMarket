@@ -421,7 +421,8 @@ end
 ---@param dt number
 function GlobalMarket:updateAnimalOnline(dt)
     local isFullSecond = self:updateOnlineAnimalTimers(dt)
-    if g_server == nil then
+    -- Server only, once per second: timeouts are minutes long and trades check availability themselves
+    if g_server == nil or not isFullSecond then
         return
     end
     if self.updateOnlineAnimalBuys ~= nil then
@@ -433,9 +434,6 @@ function GlobalMarket:updateAnimalOnline(dt)
     local available = self:getAreOnlineAnimalsAvailable()
     if not available and self.clearRemoteAnimalListings ~= nil then
         self:clearRemoteAnimalListings()
-    end
-    if not isFullSecond then
-        return
     end
     if not available then
         self.animalOnlineWasAvailable = false

@@ -193,18 +193,18 @@ function GlobalMarketMarketSwitch.updateButton(frame)
         return
     end
 
-    local remainingMs = gm:getMarketSwitchCooldownMs()
-    local text
-    if remainingMs > 0 then
-        text = string.format(g_i18n:getText("ui_gm_marketSwitch_buttonCooldown"), math.ceil(remainingMs / 1000))
+    -- Whole seconds left (0 = ready): the text is only rebuilt when this value changes
+    local remainingSec = math.max(0, math.ceil(gm:getMarketSwitchCooldownMs() / 1000))
+    if frame.marketSwitchButtonSeconds == remainingSec then
+        return
+    end
+    frame.marketSwitchButtonSeconds = remainingSec
+    if remainingSec > 0 then
+        button:setText(string.format(g_i18n:getText("ui_gm_marketSwitch_buttonCooldown"), remainingSec))
     else
-        text = g_i18n:getText("ui_gm_marketSwitch_button")
+        button:setText(g_i18n:getText("ui_gm_marketSwitch_button"))
     end
-    if frame.marketSwitchButtonText ~= text then
-        frame.marketSwitchButtonText = text
-        button:setText(text)
-        button:setDisabled(remainingMs > 0)
-    end
+    button:setDisabled(remainingSec > 0)
 end
 
 ---Toolbar button: opens the market selection

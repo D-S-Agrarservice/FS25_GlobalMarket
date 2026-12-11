@@ -325,19 +325,27 @@ function GlobalMarketAnimalDialog:setupCountOptions(keepCount)
     self:setOptions(1, counts, countTexts, index)
 end
 
+---LIST: true if the online market offers the selected sale mode (auction or fixed price)
+---@return boolean
+function GlobalMarketAnimalDialog:getIsOnlineOfferedForSaleMode()
+    if self:getIsAuctionSelected() then
+        return self.isOnlineAuctionAvailable == true
+    end
+    return self.isOnlineAvailable == true
+end
+
 ---LIST: true if the listing goes to the online market
 ---@return boolean
 function GlobalMarketAnimalDialog:getIsOnlineSelected()
     if self.mode ~= GlobalMarketAnimalDialog.MODE_LIST then
         return false
     end
-    local isAvailable = self:getIsAuctionSelected() and self.isOnlineAuctionAvailable or self.isOnlineAvailable
-    return isAvailable == true and self:getValue(self:getListSlots().scope, false) == true
+    return self:getIsOnlineOfferedForSaleMode() and self:getValue(self:getListSlots().scope, false) == true
 end
 
 ---LIST: scope selector (Local / Online); Online only while the online market offers the sale mode
 function GlobalMarketAnimalDialog:setupScopeOptions()
-    local isAvailable = self:getIsAuctionSelected() and self.isOnlineAuctionAvailable or self.isOnlineAvailable
+    local isAvailable = self:getIsOnlineOfferedForSaleMode()
     local scopes = { false }
     local scopeTexts = { g_i18n:getText("ui_gm_scope_local") }
     if isAvailable then

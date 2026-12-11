@@ -4,6 +4,10 @@
 -- Author: D-S-Agrarservice
 -- =========================================================================================
 
+-- Failed load attempts (one per second) before an unreadable packet in the read folder is deleted.
+-- A packet still being written may fail once, so it is not deleted on the first failure.
+GlobalMarket.SYNC_READ_FAIL_LIMIT = 5
+
 function GlobalMarket:initFileSystem()
     if self.debugManager ~= nil then
         self.debugManager:info("Sync: Initializing FileSystem Paths & Directories...")
@@ -464,6 +468,19 @@ function GlobalMarket:runSyncUpdateLogic(dt)
                         end
                         xmlFile:delete()
                         deleteFile(fullPath)
+                        if self.readFailCounts ~= nil then
+                            self.readFailCounts[filename] = nil
+                        end
+                    else
+                        self.readFailCounts = self.readFailCounts or {}
+                        local failCount = (self.readFailCounts[filename] or 0) + 1
+                        if failCount >= GlobalMarket.SYNC_READ_FAIL_LIMIT then
+                            self.readFailCounts[filename] = nil
+                            deleteFile(fullPath)
+                            Logging.warning("[%s] Deleted unreadable sync packet '%s'.", tostring(GlobalMarket.modName), filename)
+                        else
+                            self.readFailCounts[filename] = failCount
+                        end
                     end
                 end
                 if hasMarketDataPacket then
@@ -873,6 +890,9 @@ function GlobalMarket:consoleCommandTestStatus(val)
     end
 
     local state = tonumber(val)
+    if state ~= 0 and state ~= 1 and state ~= 2 and state ~= 3 then
+        return "Usage: gmTestStatus <0-3> (0=Off, 1=EXE, 2=Host, 3=EXE without backend)"
+    end
     if state == 0 then
         self.isExeRunningLocal = false
         self.isDataHost = false
