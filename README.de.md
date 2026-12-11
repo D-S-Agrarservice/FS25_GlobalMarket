@@ -11,8 +11,6 @@
 
 🌐 [**🇬🇧 English**](./README.md) · **Deutsch**
 
-[**🔌 GlobalMarketClient**](https://github.com/D-S-Agrarservice/GlobalMarketClient) · [**📄 Schnittstellen-Doku**](https://github.com/D-S-Agrarservice/GlobalMarketClient/blob/main/docs/External_Interface_Specification_FS25_GlobalMarket_Mod2EXE.md)
-
 Entwickelt von **D-S-Agrarservice [Floowy]** | Ursprüngliches Konzept & Inspiration von **kevink98**
 
 </div>
@@ -44,7 +42,7 @@ Entwickelt von **D-S-Agrarservice [Floowy]** | Ursprüngliches Konzept & Inspira
 3. **Gebrauchtfahrzeugmarkt:** Eigene Fahrzeuge und Geräte zum Wunschpreis anbieten und Gebrauchte von anderen Höfen und NPC-Händlern direkt im Shop-Bildschirm des Spiels kaufen.
 4. **Tiermarkt:** Tiere zwischen Höfen und NPC-Viehhändlern handeln, mit ihrem vollen Zustand — Alter, Gesundheit und Trächtigkeit — geliefert in den Stall oder mit dem eigenen Viehanhänger beim Viehhändler abgeholt; zum Festpreis oder als Auktion.
 
-Alles funktioniert **sofort** mit einem simulierten Offline-Markt — ohne externe Zusatzprogramme. Läuft parallel zum Spiel die optionale Begleit-App **[GlobalMarketClient](https://github.com/D-S-Agrarservice/GlobalMarketClient)**, verbindet sich deine Sitzung mit dem gemeinsamen Online-Markt, auf dem echte Käufe und Verkäufe anderer Spieler serverübergreifend Angebot, Preistrends und Große Nachfragen beeinflussen.
+Alles funktioniert **sofort** mit einem simulierten Offline-Markt — ohne externe Zusatzprogramme. Läuft parallel zum Spiel die optionale Begleit-App **GlobalMarketClient** (erhältlich auf GitHub oder im D-S-Agrarservice Discord), verbindet sich deine Sitzung mit dem gemeinsamen Online-Markt, auf dem echte Käufe und Verkäufe anderer Spieler serverübergreifend Angebot, Preistrends und Große Nachfragen beeinflussen.
 
 ---
 
@@ -160,7 +158,9 @@ Ist die Statusanzeige in den Einstellungen aktiviert, zeigt ein kompaktes Icon o
 
 #### Installation
 1. Lade die aktuelle `FS25_GlobalMarket.zip` über die offiziellen Kanäle (GIANTS ModHub / GitHub Releases) herunter und lege sie in deinen LS25-`mods`-Ordner.
-2. *(Optional – Online-Modus)* Lade den **[GlobalMarketClient](https://github.com/D-S-Agrarservice/GlobalMarketClient)** herunter (über GitHub / **D-S-Agrarservice Discord**) und starte ihn parallel zum Spiel. Der Mod erkennt das Lebenszeichen automatisch und schaltet deine Sitzung auf den Live-Online-Markt um.
+2. *(Optional – Online-Modus)* Wenn du weltweit handeln möchtest, lade den **GlobalMarketClient** herunter (erhältlich auf GitHub oder im **D-S-Agrarservice Discord**) und starte ihn parallel zum Spiel. Der Mod erkennt das Lebenszeichen automatisch und schaltet deine Sitzung auf den Live-Online-Markt um.
+
+> **Hinweis zum GlobalMarketClient:** Der GlobalMarketClient ist eine eigenständige Desktop-Anwendung von D-S-Agrarservice und nicht Teil dieses Mods. Es handelt sich um externen Code, der nicht von GIANTS Software entwickelt, geprüft oder freigegeben wurde. Installation und Nutzung sind freiwillig und erfolgen auf eigenes Risiko; GIANTS Software leistet dafür keinen Support. Der Mod funktioniert ohne ihn vollständig mit dem simulierten Offline-Markt.
 
 #### Standard-Tastenbelegung
 
@@ -349,7 +349,7 @@ Ganz offen und ehrlich: Hier will sich niemand als unfehlbarer „Überscripter�
 
 * **Fehlermeldungen & Feature-Wünsche:** Erstelle gerne ein Issue hier im GitHub-Repository und hänge bei Fehlern bitte immer deine vollständige LS25-`log.txt` sowie kurze Schritte zum Nachstellen (Singleplayer vs. Multiplayer / Dedi) an.
 * **Pull Requests:** Saubere, fokussierte Pull Requests sind herzlich willkommen! Bitte halte einzelne Lua-Module übersichtlich, belasse Code-Kommentare auf Englisch und achte auf strikte Stream-Symmetrie bei Multiplayer-Events.
-* **Community & GlobalMarketClient:** Schau im **[GlobalMarketClient-Repository](https://github.com/D-S-Agrarservice/GlobalMarketClient)** sowie auf dem **D-S-Agrarservice Discord** vorbei für Updates, Online-Markt-Infos und Support.
+* **Community & GlobalMarketClient:** Schau auf dem **D-S-Agrarservice Discord** vorbei für Updates, Online-Markt-Infos und Support. Den GlobalMarketClient gibt es dort und auf GitHub (externer Code, siehe Hinweis unter [Installation](#installation)).
 
 ---
 
