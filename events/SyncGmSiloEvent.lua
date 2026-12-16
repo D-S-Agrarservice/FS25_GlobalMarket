@@ -80,7 +80,7 @@ function SyncGmSiloEvent:readStream(streamId, connection)
     end
 
     self.farmId = streamReadUIntN(streamId, FarmManager.FARM_ID_SEND_NUM_BITS)
-    self.fillTypeIndex = streamReadUIntN(streamId, 10)
+    self.fillTypeIndex = streamReadUIntN(streamId, FillTypeManager.SEND_NUM_BITS)
 
     local hasNotify = streamReadBool(streamId)
     if hasNotify then
@@ -111,7 +111,7 @@ function SyncGmSiloEvent:writeStream(streamId, connection)
     end
 
     streamWriteUIntN(streamId, self.farmId, FarmManager.FARM_ID_SEND_NUM_BITS)
-    streamWriteUIntN(streamId, self.fillTypeIndex, 10)
+    streamWriteUIntN(streamId, self.fillTypeIndex, FillTypeManager.SEND_NUM_BITS)
 
     local hasNotify = (self.notifyType ~= nil and self.notifyType > 0)
     streamWriteBool(streamId, hasNotify)

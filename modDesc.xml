@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <modDesc descVersion="117">
     <author>D-S-Agrarservice</author>
-    <version>0.11.0.68</version>
+    <version>0.11.0.69</version>
     <title>
         <en>Global Market</en>
         <de>Globaler Markt</de>
@@ -36,11 +36,8 @@
 
 Global Market adds its own page to the ESC menu (default: Left Alt + M) and works directly with your silos, production storages, and bale and pallet storages.
 
-Offline or online:
-- Without any extra software, a simulated market runs with prices based on the selling points of your map.
-- With the optional GlobalMarketClient, you trade on a shared online market where every player's purchases and sales drive stock levels and price trends.
-
 Trading:
+- Without any extra software, a simulated market runs with prices based on the selling points of your map.
 - Prices react to supply and demand, season and the economy difficulty setting. Great Demands are announced via HUD notifications.
 - Trade loose goods, liquids, round and square bales, pallets, BigBags and IBC tanks directly between the market and your storages.
 - Live search, three category views and price trend arrows keep things clear.
@@ -49,12 +46,10 @@ Supply contracts & direct offers:
 - Deliver on contracts from NPC buyers or other farms, or post your own purchase contracts.
 - Offer goods as direct offers, up to 10 % above or below the market price.
 - Incoming and returned goods wait in your farm's pickup inbox.
-- With the GlobalMarketClient, contracts and direct offers can also be published to and accepted from other servers.
 
 Used vehicle market:
 - Offer your own vehicles and implements, mod vehicles included, at 70 to 130 % of the dealer value. Configuration, paint, operating hours, damage and wear are kept.
 - Buy offers from other farms and NPC dealers, preview them in the shop with their exact configuration and pick them up at the dealer.
-- With the GlobalMarketClient, vehicles can also be offered and bought across servers.
 
 Livestock market:
 - Offer animals with age, health and pregnancy at a fixed price or as an auction with an optional buy-now price.
@@ -79,11 +74,8 @@ Notes:
 
 Der Globale Markt erscheint als eigene Seite im ESC-Menü (Standard: linke Alt-Taste + M) und arbeitet direkt mit deinen Silos, Produktionslagern sowie Ballen- und Palettenlagern zusammen.
 
-Offline oder online:
-- Ohne Zusatzprogramm läuft ein simulierter Markt, dessen Preise sich an den Verkaufsstellen deiner Karte orientieren.
-- Mit dem optionalen GlobalMarketClient handelst du auf einem gemeinsamen Online-Markt, auf dem die Käufe und Verkäufe aller Spieler Bestände und Preistrends bestimmen.
-
 Handel:
+- Ohne Zusatzprogramm läuft ein simulierter Markt, dessen Preise sich an den Verkaufsstellen deiner Karte orientieren.
 - Preise reagieren auf Angebot und Nachfrage, Jahreszeit und Schwierigkeitsgrad der Wirtschaft. Große Nachfragen werden per HUD-Meldung angekündigt.
 - Handle lose Ware, Flüssigkeiten, Rund- und Quaderballen, Paletten, BigBags und IBC-Tanks direkt zwischen dem Markt und deinen Lagern.
 - Live-Suche, drei Kategorie-Ansichten und Preistrend-Pfeile sorgen für Übersicht.
@@ -92,12 +84,10 @@ Lieferverträge & Direktangebote:
 - Beliefere Verträge von NPC-Abnehmern oder anderen Höfen oder schreibe eigene Kaufverträge aus.
 - Biete Ware als Direktangebot an, bis zu 10 % über oder unter dem Marktpreis.
 - Eingehende und zurückgegebene Ware wartet im Abholfach deines Hofs.
-- Mit dem GlobalMarketClient lassen sich Verträge und Direktangebote auch serverübergreifend ausschreiben und annehmen.
 
 Gebrauchtfahrzeugmarkt:
 - Biete eigene Fahrzeuge und Geräte, auch Mod-Fahrzeuge, zu 70 bis 130 % des Händlerwerts an. Konfiguration, Lackierung, Betriebsstunden, Schaden und Verschleiß bleiben dabei erhalten.
 - Kaufe Angebote anderer Höfe und NPC-Händler, sieh sie dir mit exakter Konfiguration im Shop an und hol sie beim Händler ab.
-- Mit dem GlobalMarketClient lassen sich Fahrzeuge auch serverübergreifend anbieten und kaufen.
 
 Tiermarkt:
 - Biete Tiere mit Alter, Gesundheit und Trächtigkeit zum Festpreis oder als Auktion mit optionalem Sofortkauf an.
@@ -122,11 +112,8 @@ Hinweise:
 
 Mercado Global añade su propia página al menú ESC (predeterminado: Alt Izq + M) y trabaja directamente con tus silos, almacenes de producción y almacenes de pacas y palés.
 
-Sin conexión o en línea:
-- Sin programas adicionales funciona un mercado simulado cuyos precios se basan en los puntos de venta de tu mapa.
-- Con el cliente opcional GlobalMarketClient comercias en un mercado en línea compartido, donde las compras y ventas de todos los jugadores determinan las existencias y las tendencias de precios.
-
 Comercio:
+- Sin programas adicionales funciona un mercado simulado cuyos precios se basan en los puntos de venta de tu mapa.
 - Los precios reaccionan a la oferta y la demanda, a la estación y al nivel de dificultad de la economía. Las Grandes Demandas se anuncian mediante notificaciones en el HUD.
 - Comercia con mercancía a granel, líquidos, pacas redondas y cuadradas, palés, BigBags y depósitos IBC directamente entre el mercado y tus almacenes.
 - Búsqueda en vivo, tres vistas de categorías y flechas de tendencia de precios para una visión clara.
@@ -135,12 +122,10 @@ Contratos de suministro y ofertas directas:
 - Cumple contratos de compradores NPC o de otras granjas, o publica tus propios contratos de compra.
 - Ofrece mercancía como oferta directa, hasta un 10 % por encima o por debajo del precio de mercado.
 - La mercancía entrante y devuelta espera en el buzón de recogida de tu granja.
-- Con el GlobalMarketClient, los contratos y ofertas directas también se pueden publicar y aceptar entre servidores.
 
 Mercado de vehículos usados:
 - Ofrece tus propios vehículos y aperos, incluidos los de mods, entre el 70 y el 130 % del valor del concesionario. Se conservan su configuración, pintura, horas de uso, daños y desgaste.
 - Compra ofertas de otras granjas y de concesionarios NPC, revísalas en la tienda con su configuración exacta y recógelas en el concesionario.
-- Con el GlobalMarketClient, los vehículos también se pueden ofrecer y comprar entre servidores.
 
 Mercado de animales:
 - Ofrece animales con su edad, salud y preñez a precio fijo o en subasta con precio de compra inmediata opcional.
@@ -165,11 +150,8 @@ Notas:
 
 Le Marché Global ajoute sa propre page au menu ESC (par défaut : Alt Gauche + M) et fonctionne directement avec vos silos, stockages de production et entrepôts de balles et de palettes.
 
-Hors ligne ou en ligne :
-- Sans logiciel supplémentaire, un marché simulé fonctionne avec des prix basés sur les points de vente de votre carte.
-- Avec le client optionnel GlobalMarketClient, vous commercez sur un marché en ligne partagé où les achats et ventes de tous les joueurs déterminent les stocks et les tendances de prix.
-
 Commerce :
+- Sans logiciel supplémentaire, un marché simulé fonctionne avec des prix basés sur les points de vente de votre carte.
 - Les prix réagissent à l'offre et à la demande, à la saison et au niveau de difficulté de l'économie. Les fortes demandes sont annoncées par des notifications HUD.
 - Échangez marchandises en vrac, liquides, balles rondes et carrées, palettes, BigBags et cuves IBC directement entre le marché et vos stockages.
 - Recherche en direct, trois vues par catégories et flèches de tendance des prix pour une vue d'ensemble claire.
@@ -178,12 +160,10 @@ Contrats de livraison et offres directes :
 - Honorez les contrats d'acheteurs PNJ ou d'autres fermes, ou publiez vos propres contrats d'achat.
 - Proposez des marchandises en offre directe, jusqu'à 10 % au-dessus ou en dessous du prix du marché.
 - Les marchandises entrantes et retournées attendent dans la boîte de retrait de votre ferme.
-- Avec le GlobalMarketClient, les contrats et offres directes peuvent aussi être publiés et acceptés entre serveurs.
 
 Marché des véhicules d'occasion :
 - Proposez vos propres véhicules et outils, y compris ceux des mods, entre 70 et 130 % de la valeur concessionnaire. Leur configuration, leur peinture, leurs heures d'utilisation, leurs dégâts et leur usure sont conservés.
 - Achetez les offres d'autres fermes et de concessionnaires PNJ, examinez-les dans la boutique avec leur configuration exacte et récupérez-les chez le concessionnaire.
-- Avec le GlobalMarketClient, les véhicules peuvent aussi être proposés et achetés entre serveurs.
 
 Marché aux animaux :
 - Proposez des animaux avec leur âge, leur santé et leur gestation à prix fixe ou aux enchères avec un prix d'achat immédiat optionnel.
@@ -208,11 +188,8 @@ Remarques :
 
 Rynek Globalny dodaje własną stronę do menu ESC (domyślnie: Lewy Alt + M) i współpracuje bezpośrednio z twoimi silosami, magazynami produkcyjnymi oraz magazynami bel i palet.
 
-Offline lub online:
-- Bez dodatkowego oprogramowania działa symulowany rynek, którego ceny opierają się na punktach sprzedaży na twojej mapie.
-- Z opcjonalnym klientem GlobalMarketClient handlujesz na wspólnym rynku online, na którym zakupy i sprzedaż wszystkich graczy kształtują zapasy i trendy cenowe.
-
 Handel:
+- Bez dodatkowego oprogramowania działa symulowany rynek, którego ceny opierają się na punktach sprzedaży na twojej mapie.
 - Ceny reagują na podaż i popyt, porę roku oraz poziom trudności gospodarki. Duży popyt jest ogłaszany powiadomieniami w HUD.
 - Handluj towarami luzem, cieczami, belami okrągłymi i kostkami, paletami, BigBagami i zbiornikami IBC bezpośrednio między rynkiem a swoimi magazynami.
 - Wyszukiwanie na żywo, trzy widoki kategorii i strzałki trendów cenowych zapewniają przejrzystość.
@@ -221,12 +198,10 @@ Kontrakty dostaw i oferty bezpośrednie:
 - Realizuj kontrakty od kupców NPC lub innych gospodarstw albo wystawiaj własne kontrakty zakupu.
 - Wystawiaj towar jako ofertę bezpośrednią, do 10 % powyżej lub poniżej ceny rynkowej.
 - Towary przychodzące i zwrócone czekają w skrytce odbiorczej twojego gospodarstwa.
-- Dzięki GlobalMarketClient kontrakty i oferty bezpośrednie można też publikować i przyjmować między serwerami.
 
 Rynek używanych pojazdów:
 - Wystawiaj własne pojazdy i maszyny, również z modów, za 70 do 130 % wartości u dealera. Konfiguracja, lakier, motogodziny, uszkodzenia i zużycie zostają zachowane.
 - Kupuj oferty innych gospodarstw i dealerów NPC, oglądaj je w sklepie z dokładną konfiguracją i odbieraj u dealera.
-- Dzięki GlobalMarketClient pojazdy można też wystawiać i kupować między serwerami.
 
 Rynek zwierząt:
 - Wystawiaj zwierzęta z ich wiekiem, zdrowiem i ciążą po stałej cenie lub na aukcji z opcjonalną ceną „kup teraz”.
@@ -251,11 +226,8 @@ Uwagi:
 
 Il Mercato Globale aggiunge una propria pagina al menu ESC (predefinito: Alt sinistro + M) e lavora direttamente con i tuoi silos, i magazzini delle produzioni e i magazzini di balle e pallet.
 
-Offline o online:
-- Senza software aggiuntivo funziona un mercato simulato con prezzi basati sui punti vendita della tua mappa.
-- Con il GlobalMarketClient opzionale commerci su un mercato online condiviso, dove gli acquisti e le vendite di tutti i giocatori determinano scorte e andamento dei prezzi.
-
 Commercio:
+- Senza software aggiuntivo funziona un mercato simulato con prezzi basati sui punti vendita della tua mappa.
 - I prezzi reagiscono a domanda e offerta, stagione e difficoltà economica. Le Grandi Richieste vengono annunciate con notifiche HUD.
 - Scambia merci sfuse, liquidi, balle tonde e quadrate, pallet, BigBag e cisterne IBC direttamente tra il mercato e i tuoi magazzini.
 - Ricerca istantanea, tre viste per categoria e frecce dell'andamento dei prezzi rendono tutto chiaro.
@@ -264,12 +236,10 @@ Contratti di fornitura e offerte dirette:
 - Rifornisci contratti di acquirenti NPC o di altre fattorie, oppure pubblica i tuoi contratti di acquisto.
 - Offri merci come offerte dirette, fino al 10 % sopra o sotto il prezzo di mercato.
 - Le merci in arrivo e restituite ti aspettano nella casella di ritiro della tua fattoria.
-- Con il GlobalMarketClient, contratti e offerte dirette possono essere pubblicati e accettati anche tra server diversi.
 
 Mercato dei veicoli usati:
 - Offri i tuoi veicoli e attrezzi, anche quelli delle mod, dal 70 al 130 % del valore del concessionario. Configurazione, verniciatura, ore di lavoro, danni e usura vengono mantenuti.
 - Acquista offerte di altre fattorie e di concessionari NPC, guardale nel negozio con la configurazione esatta e ritirale dal concessionario.
-- Con il GlobalMarketClient, i veicoli possono essere offerti e acquistati anche tra server diversi.
 
 Mercato del bestiame:
 - Offri animali con età, salute e gravidanza a prezzo fisso o all'asta con un prezzo di acquisto immediato opzionale.
@@ -294,11 +264,8 @@ Note:
 
 Globální trh přidává vlastní stránku do menu ESC (výchozí: levý Alt + M) a pracuje přímo s tvými sily, sklady výroben a sklady balíků a palet.
 
-Offline nebo online:
-- Bez dalšího softwaru běží simulovaný trh s cenami podle prodejních míst tvé mapy.
-- S volitelným GlobalMarketClientem obchoduješ na společném online trhu, kde nákupy a prodeje všech hráčů určují zásoby a vývoj cen.
-
 Obchodování:
+- Bez dalšího softwaru běží simulovaný trh s cenami podle prodejních míst tvé mapy.
 - Ceny reagují na nabídku a poptávku, roční období a obtížnost ekonomiky. Velké poptávky se ohlašují oznámením v HUD.
 - Obchoduj se sypkým zbožím, kapalinami, kulatými i hranatými balíky, paletami, BigBagy a IBC nádržemi přímo mezi trhem a svými sklady.
 - Okamžité vyhledávání, tři pohledy podle kategorií a šipky vývoje cen udržují přehled.
@@ -307,12 +274,10 @@ Dodací smlouvy a přímé nabídky:
 - Plň smlouvy NPC odběratelů nebo jiných farem, nebo vypiš vlastní nákupní smlouvy.
 - Nabízej zboží jako přímé nabídky, až o 10 % nad nebo pod tržní cenou.
 - Příchozí a vrácené zboží čeká ve schránce k vyzvednutí tvé farmy.
-- S GlobalMarketClientem lze smlouvy a přímé nabídky vypisovat a přijímat i mezi servery.
 
 Trh ojetých vozidel:
 - Nabízej svá vozidla a nářadí, včetně módových, za 70 až 130 % hodnoty u prodejce. Konfigurace, lak, motohodiny, poškození a opotřebení zůstávají zachovány.
 - Kupuj nabídky jiných farem a NPC prodejců, prohlédni si je v obchodě s přesnou konfigurací a vyzvedni je u prodejce.
-- S GlobalMarketClientem lze vozidla nabízet a kupovat i mezi servery.
 
 Trh se zvířaty:
 - Nabízej zvířata s věkem, zdravím a březostí za pevnou cenu nebo v aukci s volitelnou cenou „Koupit hned“.
@@ -337,11 +302,8 @@ Poznámky:
 
 Globalt Marked tilføjer sin egen side i ESC-menuen (standard: venstre Alt + M) og arbejder direkte med dine siloer, produktionslagre samt balle- og pallelagre.
 
-Offline eller online:
-- Uden ekstra software kører et simuleret marked med priser baseret på salgsstederne på dit kort.
-- Med den valgfrie GlobalMarketClient handler du på et fælles onlinemarked, hvor alle spilleres køb og salg bestemmer lagerbeholdning og prisudvikling.
-
 Handel:
+- Uden ekstra software kører et simuleret marked med priser baseret på salgsstederne på dit kort.
 - Priserne reagerer på udbud og efterspørgsel, årstid og økonomiens sværhedsgrad. Store efterspørgsler annonceres med HUD-meddelelser.
 - Handl løse varer, væsker, rund- og firkantballer, paller, BigBags og IBC-tanke direkte mellem markedet og dine lagre.
 - Live-søgning, tre kategorivisninger og pilene for prisudvikling giver overblik.
@@ -350,12 +312,10 @@ Leveringskontrakter og direkte tilbud:
 - Opfyld kontrakter fra NPC-købere eller andre gårde, eller opret dine egne købskontrakter.
 - Tilbyd varer som direkte tilbud, op til 10 % over eller under markedsprisen.
 - Indgående og returnerede varer venter i din gårds afhentningsboks.
-- Med GlobalMarketClient kan kontrakter og direkte tilbud også udbydes og accepteres på tværs af servere.
 
 Marked for brugte køretøjer:
 - Tilbyd dine egne køretøjer og redskaber, også mod-køretøjer, til 70 til 130 % af forhandlerværdien. Konfiguration, lak, driftstimer, skader og slid bevares.
 - Køb tilbud fra andre gårde og NPC-forhandlere, se dem i butikken med den nøjagtige konfiguration, og hent dem hos forhandleren.
-- Med GlobalMarketClient kan køretøjer også tilbydes og købes på tværs af servere.
 
 Dyremarked:
 - Tilbyd dyr med alder, sundhed og drægtighed til fast pris eller på auktion med en valgfri køb-nu-pris.
@@ -380,11 +340,8 @@ Bemærkninger:
 
 A Globális Piac saját oldalt kap az ESC menüben (alapértelmezés: bal Alt + M), és közvetlenül a silóiddal, a termelőüzemek raktáraival, valamint a bála- és raklapraktárakkal dolgozik.
 
-Offline vagy online:
-- Kiegészítő szoftver nélkül egy szimulált piac fut, amelynek árai a térképed értékesítési pontjain alapulnak.
-- Az opcionális GlobalMarketClienttel egy közös online piacon kereskedsz, ahol minden játékos vásárlásai és eladásai határozzák meg a készleteket és az árak alakulását.
-
 Kereskedés:
+- Kiegészítő szoftver nélkül egy szimulált piac fut, amelynek árai a térképed értékesítési pontjain alapulnak.
 - Az árak reagálnak a kínálatra és keresletre, az évszakra és a gazdaság nehézségi szintjére. A Nagy keresleteket HUD-értesítések jelzik.
 - Kereskedj ömlesztett áruval, folyadékkal, körbálával és szögletes bálával, raklappal, BigBaggel és IBC-tartállyal közvetlenül a piac és a raktáraid között.
 - Élő keresés, három kategórianézet és ártrendnyilak teszik áttekinthetővé.
@@ -393,12 +350,10 @@ Szállítási szerződések és közvetlen ajánlatok:
 - Teljesíts NPC-vevők vagy más gazdaságok szerződéseit, vagy írj ki saját vételi szerződéseket.
 - Kínálj árut közvetlen ajánlatként, akár 10 %-kal a piaci ár felett vagy alatt.
 - A beérkező és visszaküldött áru a gazdaságod átvételi rekeszében vár.
-- A GlobalMarketClienttel a szerződések és közvetlen ajánlatok szerverek között is kiírhatók és elfogadhatók.
 
 Használtjármű-piac:
 - Kínáld saját járműveidet és munkagépeidet, a modos járműveket is, a kereskedői érték 70–130 %-áért. A konfiguráció, a fényezés, az üzemórák, a sérülés és a kopás megmarad.
 - Vásárolj más gazdaságok és NPC-kereskedők ajánlataiból, nézd meg őket a boltban pontos konfigurációval, és vedd át őket a kereskedőnél.
-- A GlobalMarketClienttel a járművek szerverek között is kínálhatók és megvásárolhatók.
 
 Állatpiac:
 - Kínálj állatokat korral, egészséggel és vemhességgel fix áron vagy árverésen, opcionális azonnali vételárral.
@@ -423,11 +378,8 @@ Megjegyzések:
 
 De Globale Markt voegt een eigen pagina toe aan het ESC-menu (standaard: linker Alt + M) en werkt rechtstreeks met je silo's, productieopslagen en balen- en palletopslagen.
 
-Offline of online:
-- Zonder extra software draait een gesimuleerde markt met prijzen op basis van de verkooppunten op je kaart.
-- Met de optionele GlobalMarketClient handel je op een gedeelde onlinemarkt, waar de aankopen en verkopen van alle spelers de voorraden en prijstrends bepalen.
-
 Handel:
+- Zonder extra software draait een gesimuleerde markt met prijzen op basis van de verkooppunten op je kaart.
 - Prijzen reageren op vraag en aanbod, seizoen en de moeilijkheidsgraad van de economie. Grote vraag wordt aangekondigd met HUD-meldingen.
 - Verhandel losse goederen, vloeistoffen, ronde en vierkante balen, pallets, BigBags en IBC-tanks rechtstreeks tussen de markt en je opslagen.
 - Live zoeken, drie categorieweergaven en prijstrendpijlen houden alles overzichtelijk.
@@ -436,12 +388,10 @@ Leveringscontracten en directe aanbiedingen:
 - Vervul contracten van NPC-afnemers of andere boerderijen, of plaats je eigen inkoopcontracten.
 - Bied goederen aan als directe aanbieding, tot 10 % boven of onder de marktprijs.
 - Inkomende en teruggestuurde goederen wachten in het ophaalvak van je boerderij.
-- Met de GlobalMarketClient kunnen contracten en directe aanbiedingen ook tussen servers worden geplaatst en aangenomen.
 
 Markt voor gebruikte voertuigen:
 - Bied je eigen voertuigen en werktuigen aan, ook modvoertuigen, voor 70 tot 130 % van de dealerwaarde. Configuratie, lak, draaiuren, schade en slijtage blijven behouden.
 - Koop aanbiedingen van andere boerderijen en NPC-dealers, bekijk ze in de winkel met de exacte configuratie en haal ze op bij de dealer.
-- Met de GlobalMarketClient kunnen voertuigen ook tussen servers worden aangeboden en gekocht.
 
 Veemarkt:
 - Bied dieren aan met leeftijd, gezondheid en dracht tegen een vaste prijs of op een veiling met een optionele direct-kopenprijs.
@@ -466,11 +416,8 @@ Opmerkingen:
 
 O Mercado Global adiciona uma página própria ao menu ESC (padrão: Alt esquerdo + M) e trabalha diretamente com seus silos, armazéns de produção e armazéns de fardos e paletes.
 
-Offline ou online:
-- Sem software adicional, funciona um mercado simulado com preços baseados nos pontos de venda do seu mapa.
-- Com o GlobalMarketClient opcional, você negocia em um mercado online compartilhado, onde as compras e vendas de todos os jogadores definem os estoques e a tendência dos preços.
-
 Comércio:
+- Sem software adicional, funciona um mercado simulado com preços baseados nos pontos de venda do seu mapa.
 - Os preços reagem à oferta e à procura, à estação e à dificuldade da economia. As Grandes Demandas são anunciadas por notificações no HUD.
 - Negocie produtos a granel, líquidos, fardos redondos e quadrados, paletes, BigBags e tanques IBC diretamente entre o mercado e seus armazéns.
 - Busca instantânea, três visualizações por categoria e setas de tendência de preço deixam tudo claro.
@@ -479,12 +426,10 @@ Contratos de fornecimento e ofertas diretas:
 - Cumpra contratos de compradores NPC ou de outras fazendas, ou publique seus próprios contratos de compra.
 - Ofereça produtos como ofertas diretas, até 10 % acima ou abaixo do preço de mercado.
 - Produtos recebidos e devolvidos aguardam na caixa de retirada da sua fazenda.
-- Com o GlobalMarketClient, contratos e ofertas diretas também podem ser publicados e aceitos entre servidores.
 
 Mercado de veículos usados:
 - Ofereça seus próprios veículos e implementos, incluindo veículos de mods, por 70 a 130 % do valor da concessionária. Configuração, pintura, horas de uso, danos e desgaste são mantidos.
 - Compre ofertas de outras fazendas e de concessionárias NPC, veja-as na loja com a configuração exata e retire-as na concessionária.
-- Com o GlobalMarketClient, veículos também podem ser oferecidos e comprados entre servidores.
 
 Mercado de animais:
 - Ofereça animais com idade, saúde e gestação a preço fixo ou em leilão, com um preço opcional de compra imediata.
@@ -509,11 +454,8 @@ Observações:
 
 O Mercado Global adiciona uma página própria ao menu ESC (padrão: Alt esquerdo + M) e trabalha diretamente com seus silos, armazéns de produção e armazéns de fardos e paletes.
 
-Offline ou online:
-- Sem software adicional, funciona um mercado simulado com preços baseados nos pontos de venda do seu mapa.
-- Com o GlobalMarketClient opcional, você negocia em um mercado online compartilhado, onde as compras e vendas de todos os jogadores definem os estoques e a tendência dos preços.
-
 Comércio:
+- Sem software adicional, funciona um mercado simulado com preços baseados nos pontos de venda do seu mapa.
 - Os preços reagem à oferta e à procura, à estação e à dificuldade da economia. As Grandes Demandas são anunciadas por notificações no HUD.
 - Negocie produtos a granel, líquidos, fardos redondos e quadrados, paletes, BigBags e tanques IBC diretamente entre o mercado e seus armazéns.
 - Busca instantânea, três visualizações por categoria e setas de tendência de preço deixam tudo claro.
@@ -522,12 +464,10 @@ Contratos de fornecimento e ofertas diretas:
 - Cumpra contratos de compradores NPC ou de outras fazendas, ou publique seus próprios contratos de compra.
 - Ofereça produtos como ofertas diretas, até 10 % acima ou abaixo do preço de mercado.
 - Produtos recebidos e devolvidos aguardam na caixa de retirada da sua fazenda.
-- Com o GlobalMarketClient, contratos e ofertas diretas também podem ser publicados e aceitos entre servidores.
 
 Mercado de veículos usados:
 - Ofereça seus próprios veículos e implementos, incluindo veículos de mods, por 70 a 130 % do valor da concessionária. Configuração, pintura, horas de uso, danos e desgaste são mantidos.
 - Compre ofertas de outras fazendas e de concessionárias NPC, veja-as na loja com a configuração exata e retire-as na concessionária.
-- Com o GlobalMarketClient, veículos também podem ser oferecidos e comprados entre servidores.
 
 Mercado de animais:
 - Ofereça animais com idade, saúde e gestação a preço fixo ou em leilão, com um preço opcional de compra imediata.
@@ -552,11 +492,8 @@ Observações:
 
 Piața Globală adaugă o pagină proprie în meniul ESC (implicit: Alt stânga + M) și lucrează direct cu silozurile, depozitele producțiilor și depozitele de baloți și paleți.
 
-Offline sau online:
-- Fără software suplimentar rulează o piață simulată, cu prețuri bazate pe punctele de vânzare ale hărții tale.
-- Cu GlobalMarketClient opțional faci comerț pe o piață online comună, unde cumpărările și vânzările tuturor jucătorilor stabilesc stocurile și tendințele de preț.
-
 Comerț:
+- Fără software suplimentar rulează o piață simulată, cu prețuri bazate pe punctele de vânzare ale hărții tale.
 - Prețurile reacționează la cerere și ofertă, anotimp și dificultatea economiei. Cererile Mari sunt anunțate prin notificări în HUD.
 - Tranzacționează mărfuri în vrac, lichide, baloți rotunzi și paralelipipedici, paleți, BigBag-uri și rezervoare IBC direct între piață și depozitele tale.
 - Căutarea instantanee, trei vizualizări pe categorii și săgețile de tendință a prețului oferă o imagine clară.
@@ -565,12 +502,10 @@ Contracte de livrare și oferte directe:
 - Onorează contracte de la cumpărători NPC sau de la alte ferme ori publică propriile contracte de cumpărare.
 - Oferă mărfuri ca oferte directe, cu până la 10 % peste sau sub prețul pieței.
 - Mărfurile primite și returnate te așteaptă în căsuța de ridicare a fermei tale.
-- Cu GlobalMarketClient, contractele și ofertele directe pot fi publicate și acceptate și între servere.
 
 Piața de vehicule second-hand:
 - Oferă propriile vehicule și utilaje, inclusiv vehicule din moduri, la 70–130 % din valoarea dealerului. Configurația, vopseaua, orele de funcționare, avariile și uzura se păstrează.
 - Cumpără oferte de la alte ferme și dealeri NPC, vezi-le în magazin cu configurația exactă și ridică-le de la dealer.
-- Cu GlobalMarketClient, vehiculele pot fi oferite și cumpărate și între servere.
 
 Piața de animale:
 - Oferă animale cu vârstă, sănătate și gestație la preț fix sau la licitație, cu un preț opțional de cumpărare imediată.
@@ -595,11 +530,8 @@ Note:
 
 Глобальный рынок добавляет собственную страницу в меню ESC (по умолчанию: левый Alt + M) и работает напрямую с вашими силосами, складами производств, а также складами тюков и поддонов.
 
-Офлайн или онлайн:
-- Без дополнительных программ работает симулированный рынок с ценами на основе точек продажи вашей карты.
-- С необязательным GlobalMarketClient вы торгуете на общем онлайн-рынке, где покупки и продажи всех игроков определяют запасы и динамику цен.
-
 Торговля:
+- Без дополнительных программ работает симулированный рынок с ценами на основе точек продажи вашей карты.
 - Цены зависят от спроса и предложения, сезона и сложности экономики. О Большом спросе сообщают уведомления в HUD.
 - Торгуйте сыпучими товарами, жидкостями, круглыми и прямоугольными тюками, поддонами, биг-бэгами и IBC-ёмкостями напрямую между рынком и вашими складами.
 - Мгновенный поиск, три вида по категориям и стрелки динамики цен помогают сохранить обзор.
@@ -608,12 +540,10 @@ Note:
 - Выполняйте контракты NPC-покупателей или других ферм либо размещайте собственные контракты на покупку.
 - Предлагайте товары как прямые предложения – до 10 % выше или ниже рыночной цены.
 - Поступившие и возвращённые товары ждут в ящике выдачи вашей фермы.
-- С GlobalMarketClient контракты и прямые предложения можно также размещать и принимать между серверами.
 
 Рынок подержанной техники:
 - Предлагайте свою технику и орудия, включая технику из модов, за 70–130 % от стоимости у дилера. Конфигурация, окраска, моточасы, повреждения и износ сохраняются.
 - Покупайте предложения других ферм и NPC-дилеров, смотрите их в магазине с точной конфигурацией и забирайте у дилера.
-- С GlobalMarketClient технику можно также предлагать и покупать между серверами.
 
 Рынок животных:
 - Предлагайте животных с возрастом, здоровьем и беременностью по фиксированной цене или на аукционе с необязательной ценой мгновенной покупки.
@@ -638,11 +568,8 @@ Note:
 
 Global Marknad lägger till en egen sida i ESC-menyn (standard: vänster Alt + M) och arbetar direkt med dina silor, produktionslager samt bal- och pallager.
 
-Offline eller online:
-- Utan extra programvara körs en simulerad marknad med priser baserade på försäljningsställena på din karta.
-- Med den valfria GlobalMarketClient handlar du på en gemensam onlinemarknad där alla spelares köp och försäljningar styr lagernivåer och pristrender.
-
 Handel:
+- Utan extra programvara körs en simulerad marknad med priser baserade på försäljningsställena på din karta.
 - Priserna reagerar på utbud och efterfrågan, årstid och ekonomins svårighetsgrad. Stora efterfrågor meddelas via HUD-aviseringar.
 - Handla med lösvaror, vätskor, rund- och fyrkantsbalar, pallar, BigBags och IBC-tankar direkt mellan marknaden och dina lager.
 - Direktsökning, tre kategorivyer och pilar för pristrender ger överblick.
@@ -651,12 +578,10 @@ Leveranskontrakt och direkta erbjudanden:
 - Leverera på kontrakt från NPC-köpare eller andra gårdar, eller lägg ut egna inköpskontrakt.
 - Erbjud varor som direkta erbjudanden, upp till 10 % över eller under marknadspriset.
 - Inkommande och returnerade varor väntar i din gårds upphämtningsfack.
-- Med GlobalMarketClient kan kontrakt och direkta erbjudanden även läggas ut och accepteras mellan servrar.
 
 Marknad för begagnade fordon:
 - Erbjud dina egna fordon och redskap, även mod-fordon, för 70 till 130 % av återförsäljarvärdet. Konfiguration, lack, drifttimmar, skador och slitage behålls.
 - Köp erbjudanden från andra gårdar och NPC-återförsäljare, titta på dem i butiken med exakt konfiguration och hämta dem hos återförsäljaren.
-- Med GlobalMarketClient kan fordon även erbjudas och köpas mellan servrar.
 
 Djurmarknad:
 - Erbjud djur med ålder, hälsa och dräktighet till fast pris eller på auktion med ett valfritt köp-nu-pris.
@@ -681,11 +606,8 @@ Anmärkningar:
 
 Küresel Pazar, ESC menüsüne kendi sayfasını ekler (varsayılan: sol Alt + M) ve silolarınız, üretim depolarınız ile balya ve palet depolarınızla doğrudan çalışır.
 
-Çevrimdışı veya çevrimiçi:
-- Ek yazılım olmadan, fiyatları haritanızdaki satış noktalarına dayanan simüle edilmiş bir pazar çalışır.
-- İsteğe bağlı GlobalMarketClient ile, tüm oyuncuların alım ve satımlarının stokları ve fiyat eğilimlerini belirlediği ortak bir çevrimiçi pazarda ticaret yaparsınız.
-
 Ticaret:
+- Ek yazılım olmadan, fiyatları haritanızdaki satış noktalarına dayanan simüle edilmiş bir pazar çalışır.
 - Fiyatlar arz ve talebe, mevsime ve ekonomi zorluğuna tepki verir. Büyük Talepler HUD bildirimleriyle duyurulur.
 - Dökme ürünleri, sıvıları, yuvarlak ve kare balyaları, paletleri, BigBag'leri ve IBC tanklarını doğrudan pazar ile depolarınız arasında alıp satın.
 - Anlık arama, üç kategori görünümü ve fiyat eğilimi okları her şeyi anlaşılır kılar.
@@ -694,12 +616,10 @@ Tedarik sözleşmeleri ve doğrudan teklifler:
 - NPC alıcıların veya diğer çiftliklerin sözleşmelerini yerine getirin ya da kendi alım sözleşmelerinizi yayınlayın.
 - Ürünleri piyasa fiyatının %10'a kadar üstünde veya altında doğrudan teklif olarak sunun.
 - Gelen ve iade edilen ürünler çiftliğinizin teslim alma kutusunda bekler.
-- GlobalMarketClient ile sözleşmeler ve doğrudan teklifler sunucular arasında da yayınlanabilir ve kabul edilebilir.
 
 İkinci el araç pazarı:
 - Mod araçları dahil kendi araçlarınızı ve ekipmanlarınızı bayi değerinin %70 ila %130'u arasında bir fiyata sunun. Yapılandırma, boya, çalışma saatleri, hasar ve aşınma korunur.
 - Diğer çiftliklerin ve NPC bayilerin tekliflerini satın alın, bunları mağazada tam yapılandırmalarıyla inceleyin ve bayiden teslim alın.
-- GlobalMarketClient ile araçlar sunucular arasında da sunulabilir ve satın alınabilir.
 
 Hayvan pazarı:
 - Hayvanları yaş, sağlık ve gebelik bilgileriyle sabit fiyata veya isteğe bağlı hemen al fiyatlı bir açık artırmayla sunun.
@@ -724,11 +644,8 @@ Notlar:
 
 Глобальний ринок додає власну сторінку в меню ESC (за замовчуванням: лівий Alt + M) і працює безпосередньо з вашими силосами, складами виробництв, а також складами тюків і піддонів.
 
-Офлайн або онлайн:
-- Без додаткових програм працює симульований ринок із цінами на основі точок продажу вашої мапи.
-- З необов'язковим GlobalMarketClient ви торгуєте на спільному онлайн-ринку, де купівлі та продажі всіх гравців визначають запаси й динаміку цін.
-
 Торгівля:
+- Без додаткових програм працює симульований ринок із цінами на основі точок продажу вашої мапи.
 - Ціни реагують на попит і пропозицію, сезон і складність економіки. Про Великий попит повідомляють сповіщення в HUD.
 - Торгуйте сипкими товарами, рідинами, круглими та прямокутними тюками, піддонами, біг-бегами й IBC-ємностями безпосередньо між ринком і вашими складами.
 - Миттєвий пошук, три види за категоріями та стрілки динаміки цін допомагають зберігати огляд.
@@ -737,12 +654,10 @@ Notlar:
 - Виконуйте контракти NPC-покупців або інших ферм чи розміщуйте власні контракти на купівлю.
 - Пропонуйте товари як прямі пропозиції – до 10 % вище або нижче ринкової ціни.
 - Отримані та повернені товари чекають у скриньці видачі вашої ферми.
-- З GlobalMarketClient контракти та прямі пропозиції можна також розміщувати й приймати між серверами.
 
 Ринок вживаної техніки:
 - Пропонуйте власну техніку та знаряддя, зокрема техніку з модів, за 70–130 % від вартості в дилера. Конфігурація, фарбування, мотогодини, пошкодження та знос зберігаються.
 - Купуйте пропозиції інших ферм і NPC-дилерів, переглядайте їх у магазині з точною конфігурацією та забирайте в дилера.
-- З GlobalMarketClient техніку можна також пропонувати й купувати між серверами.
 
 Ринок тварин:
 - Пропонуйте тварин із віком, здоров'ям і вагітністю за фіксованою ціною або на аукціоні з необов'язковою ціною миттєвої купівлі.
@@ -767,11 +682,8 @@ Notlar:
 
 Mercado Global añade su propia página al menú ESC (predeterminado: Alt Izq + M) y trabaja directamente con tus silos, almacenes de producción y almacenes de pacas y palés.
 
-Sin conexión o en línea:
-- Sin programas adicionales funciona un mercado simulado cuyos precios se basan en los puntos de venta de tu mapa.
-- Con el cliente opcional GlobalMarketClient comercias en un mercado en línea compartido, donde las compras y ventas de todos los jugadores determinan las existencias y las tendencias de precios.
-
 Comercio:
+- Sin programas adicionales funciona un mercado simulado cuyos precios se basan en los puntos de venta de tu mapa.
 - Los precios reaccionan a la oferta y la demanda, a la estación y al nivel de dificultad de la economía. Las Grandes Demandas se anuncian mediante notificaciones en el HUD.
 - Comercia con mercancía a granel, líquidos, pacas redondas y cuadradas, palés, BigBags y depósitos IBC directamente entre el mercado y tus almacenes.
 - Búsqueda en vivo, tres vistas de categorías y flechas de tendencia de precios para una visión clara.
@@ -780,12 +692,10 @@ Contratos de suministro y ofertas directas:
 - Cumple contratos de compradores NPC o de otras granjas, o publica tus propios contratos de compra.
 - Ofrece mercancía como oferta directa, hasta un 10 % por encima o por debajo del precio de mercado.
 - La mercancía entrante y devuelta espera en el buzón de recogida de tu granja.
-- Con el GlobalMarketClient, los contratos y ofertas directas también se pueden publicar y aceptar entre servidores.
 
 Mercado de vehículos usados:
 - Ofrece tus propios vehículos y aperos, incluidos los de mods, entre el 70 y el 130 % del valor del concesionario. Se conservan su configuración, pintura, horas de uso, daños y desgaste.
 - Compra ofertas de otras granjas y de concesionarios NPC, revísalas en la tienda con su configuración exacta y recógelas en el concesionario.
-- Con el GlobalMarketClient, los vehículos también se pueden ofrecer y comprar entre servidores.
 
 Mercado de animales:
 - Ofrece animales con su edad, salud y preñez a precio fijo o en subasta con precio de compra inmediata opcional.
@@ -810,11 +720,8 @@ Notas:
 
 Le Marché Global ajoute sa propre page au menu ESC (par défaut : Alt Gauche + M) et fonctionne directement avec vos silos, stockages de production et entrepôts de balles et de palettes.
 
-Hors ligne ou en ligne :
-- Sans logiciel supplémentaire, un marché simulé fonctionne avec des prix basés sur les points de vente de votre carte.
-- Avec le client optionnel GlobalMarketClient, vous commercez sur un marché en ligne partagé où les achats et ventes de tous les joueurs déterminent les stocks et les tendances de prix.
-
 Commerce :
+- Sans logiciel supplémentaire, un marché simulé fonctionne avec des prix basés sur les points de vente de votre carte.
 - Les prix réagissent à l'offre et à la demande, à la saison et au niveau de difficulté de l'économie. Les fortes demandes sont annoncées par des notifications HUD.
 - Échangez marchandises en vrac, liquides, balles rondes et carrées, palettes, BigBags et cuves IBC directement entre le marché et vos stockages.
 - Recherche en direct, trois vues par catégories et flèches de tendance des prix pour une vue d'ensemble claire.
@@ -823,12 +730,10 @@ Contrats de livraison et offres directes :
 - Honorez les contrats d'acheteurs PNJ ou d'autres fermes, ou publiez vos propres contrats d'achat.
 - Proposez des marchandises en offre directe, jusqu'à 10 % au-dessus ou en dessous du prix du marché.
 - Les marchandises entrantes et retournées attendent dans la boîte de retrait de votre ferme.
-- Avec le GlobalMarketClient, les contrats et offres directes peuvent aussi être publiés et acceptés entre serveurs.
 
 Marché des véhicules d'occasion :
 - Proposez vos propres véhicules et outils, y compris ceux des mods, entre 70 et 130 % de la valeur concessionnaire. Leur configuration, leur peinture, leurs heures d'utilisation, leurs dégâts et leur usure sont conservés.
 - Achetez les offres d'autres fermes et de concessionnaires PNJ, examinez-les dans la boutique avec leur configuration exacte et récupérez-les chez le concessionnaire.
-- Avec le GlobalMarketClient, les véhicules peuvent aussi être proposés et achetés entre serveurs.
 
 Marché aux animaux :
 - Proposez des animaux avec leur âge, leur santé et leur gestation à prix fixe ou aux enchères avec un prix d'achat immédiat optionnel.
@@ -853,11 +758,8 @@ Remarques :
 
 Globaali Markkina lisää oman sivun ESC-valikkoon (oletus: vasen Alt + M) ja toimii suoraan siilojesi, tuotantolaitosten varastojen sekä paali- ja lavavarastojen kanssa.
 
-Offline tai online:
-- Ilman lisäohjelmia toimii simuloitu markkina, jonka hinnat perustuvat karttasi myyntipisteisiin.
-- Valinnaisella GlobalMarketClientilla käyt kauppaa yhteisellä verkkomarkkinalla, jossa kaikkien pelaajien ostot ja myynnit määräävät varastot ja hintakehityksen.
-
 Kaupankäynti:
+- Ilman lisäohjelmia toimii simuloitu markkina, jonka hinnat perustuvat karttasi myyntipisteisiin.
 - Hinnat reagoivat kysyntään ja tarjontaan, vuodenaikaan ja talouden vaikeustasoon. Suurista kysynnöistä ilmoitetaan HUD-ilmoituksilla.
 - Käy kauppaa irtotavaralla, nesteillä, pyöreillä ja kanttipaaleilla, lavoilla, BigBageilla ja IBC-säiliöillä suoraan markkinan ja varastojesi välillä.
 - Pikahaku, kolme luokkanäkymää ja hintakehityksen nuolet pitävät kaiken selkeänä.
@@ -866,12 +768,10 @@ Toimitussopimukset ja suorat tarjoukset:
 - Täytä NPC-ostajien tai muiden tilojen sopimuksia tai julkaise omia ostosopimuksia.
 - Tarjoa tavaraa suorina tarjouksina, enintään 10 % markkinahinnan ylä- tai alapuolella.
 - Saapuva ja palautettu tavara odottaa tilasi noutolokerossa.
-- GlobalMarketClientilla sopimuksia ja suoria tarjouksia voi julkaista ja hyväksyä myös palvelimien välillä.
 
 Käytettyjen ajoneuvojen markkina:
 - Tarjoa omia ajoneuvojasi ja työkoneitasi, myös modiajoneuvoja, 70–130 %:lla jälleenmyyjän arvosta. Kokoonpano, maali, käyttötunnit, vauriot ja kuluminen säilyvät.
 - Osta muiden tilojen ja NPC-jälleenmyyjien tarjouksia, katso ne kaupassa tarkalla kokoonpanolla ja nouda ne jälleenmyyjältä.
-- GlobalMarketClientilla ajoneuvoja voi tarjota ja ostaa myös palvelimien välillä.
 
 Eläinmarkkina:
 - Tarjoa eläimiä iän, terveyden ja tiineyden kanssa kiinteään hintaan tai huutokaupassa valinnaisella osta heti -hinnalla.
@@ -896,11 +796,8 @@ Huomautukset:
 
 Globalt Marked legger til en egen side i ESC-menyen (standard: venstre Alt + M) og jobber direkte med siloene dine, produksjonslagrene og ball- og pallelagrene.
 
-Frakoblet eller tilkoblet:
-- Uten ekstra programvare kjører et simulert marked med priser basert på salgsstedene på kartet ditt.
-- Med den valgfrie GlobalMarketClient handler du på et felles nettmarked der alle spilleres kjøp og salg bestemmer lagerbeholdning og prisutvikling.
-
 Handel:
+- Uten ekstra programvare kjører et simulert marked med priser basert på salgsstedene på kartet ditt.
 - Prisene reagerer på tilbud og etterspørsel, årstid og økonomiens vanskelighetsgrad. Store etterspørsler varsles med HUD-meldinger.
 - Handle løse varer, væsker, rund- og firkantballer, paller, BigBags og IBC-tanker direkte mellom markedet og lagrene dine.
 - Direktesøk, tre kategorivisninger og piler for prisutvikling gir oversikt.
@@ -909,12 +806,10 @@ Leveringskontrakter og direkte tilbud:
 - Oppfyll kontrakter fra NPC-kjøpere eller andre gårder, eller legg ut dine egne innkjøpskontrakter.
 - Tilby varer som direkte tilbud, opptil 10 % over eller under markedsprisen.
 - Innkommende og returnerte varer venter i gårdens hentefag.
-- Med GlobalMarketClient kan kontrakter og direkte tilbud også legges ut og godtas på tvers av servere.
 
 Marked for brukte kjøretøy:
 - Tilby egne kjøretøy og redskaper, også mod-kjøretøy, for 70 til 130 % av forhandlerverdien. Konfigurasjon, lakk, driftstimer, skader og slitasje beholdes.
 - Kjøp tilbud fra andre gårder og NPC-forhandlere, se dem i butikken med nøyaktig konfigurasjon og hent dem hos forhandleren.
-- Med GlobalMarketClient kan kjøretøy også tilbys og kjøpes på tvers av servere.
 
 Dyremarked:
 - Tilby dyr med alder, helse og drektighet til fast pris eller på auksjon med en valgfri kjøp-nå-pris.
@@ -939,11 +834,8 @@ Merknader:
 
 グローバルマーケットはESCメニューに専用ページを追加し（初期設定：左Alt + M）、サイロ、生産施設の倉庫、ベール倉庫、パレット倉庫と直接連携します。
 
-オフラインまたはオンライン：
-- 追加ソフトなしでは、マップの販売所に基づいた価格のシミュレーション市場が動作します。
-- 任意のGlobalMarketClientを使うと、全プレイヤーの売買が在庫と価格の動向を決める共有オンライン市場で取引できます。
-
 取引：
+- 追加ソフトなしでは、マップの販売所に基づいた価格のシミュレーション市場が動作します。
 - 価格は需要と供給、季節、経済の難易度に反応します。大需要はHUD通知で告知されます。
 - ばら積み品、液体、ロールベール、角ベール、パレット、BigBag、IBCタンクを、市場と倉庫の間で直接取引できます。
 - ライブ検索、3つのカテゴリー表示、価格トレンドの矢印で分かりやすく表示します。
@@ -952,12 +844,10 @@ Merknader:
 - NPCの買い手や他の農場の契約に納品したり、自分の購入契約を出したりできます。
 - 商品を市場価格の上下10 %以内でダイレクトオファーとして出品できます。
 - 入荷品や返品は農場の受け取りボックスで待機します。
-- GlobalMarketClientを使うと、契約とダイレクトオファーをサーバー間でも掲載・受注できます。
 
 中古車両マーケット：
 - MOD車両を含む自分の車両や作業機を、ディーラー価格の70〜130 %で出品できます。仕様、塗装、稼働時間、損傷、摩耗はそのまま引き継がれます。
 - 他の農場やNPCディーラーの出品を購入し、ショップで正確な仕様を確認して、ディーラーで受け取れます。
-- GlobalMarketClientを使うと、車両をサーバー間でも出品・購入できます。
 
 家畜マーケット：
 - 年齢、健康状態、妊娠の情報付きで、動物を固定価格または任意の即決価格付きオークションで出品できます。
@@ -982,11 +872,8 @@ Merknader:
 
 글로벌 마켓은 ESC 메뉴에 자체 페이지를 추가하며(기본값: 왼쪽 Alt + M), 사일로, 생산 시설 창고, 베일 및 팔레트 창고와 직접 연동됩니다.
 
-오프라인 또는 온라인:
-- 추가 프로그램 없이도 맵의 판매처를 기준으로 가격이 정해지는 시뮬레이션 시장이 작동합니다.
-- 선택 사항인 GlobalMarketClient를 사용하면 모든 플레이어의 구매와 판매가 재고와 가격 추세를 결정하는 공유 온라인 시장에서 거래할 수 있습니다.
-
 거래:
+- 추가 프로그램 없이도 맵의 판매처를 기준으로 가격이 정해지는 시뮬레이션 시장이 작동합니다.
 - 가격은 수요와 공급, 계절, 경제 난이도에 반응합니다. 대규모 수요는 HUD 알림으로 공지됩니다.
 - 벌크 상품, 액체, 원형 및 사각 베일, 팔레트, BigBag, IBC 탱크를 시장과 창고 사이에서 직접 거래하세요.
 - 실시간 검색, 세 가지 카테고리 보기, 가격 추세 화살표로 한눈에 파악할 수 있습니다.
@@ -995,12 +882,10 @@ Merknader:
 - NPC 구매자나 다른 농장의 계약에 납품하거나 직접 구매 계약을 등록하세요.
 - 시장 가격보다 최대 10 % 높거나 낮은 가격으로 상품을 직접 제안할 수 있습니다.
 - 입고되거나 반품된 상품은 농장의 수령함에서 기다립니다.
-- GlobalMarketClient를 사용하면 계약과 직접 제안을 서버 간에도 등록하고 수락할 수 있습니다.
 
 중고 차량 시장:
 - 모드 차량을 포함한 자신의 차량과 작업기를 딜러 가격의 70~130 %에 판매하세요. 구성, 도색, 작동 시간, 손상, 마모가 그대로 유지됩니다.
 - 다른 농장과 NPC 딜러의 매물을 구매하고, 상점에서 정확한 구성으로 미리 본 뒤 딜러에게서 인수하세요.
-- GlobalMarketClient를 사용하면 차량을 서버 간에도 판매하고 구매할 수 있습니다.
 
 가축 시장:
 - 나이, 건강, 임신 정보와 함께 동물을 고정 가격 또는 선택적 즉시 구매가가 있는 경매로 판매하세요.
@@ -1025,11 +910,8 @@ Merknader:
 
 全球市场会在 ESC 菜单中添加一个独立页面（默认：左 Alt + M），并直接与你的筒仓、生产设施仓库以及草捆和托盘仓库协同工作。
 
-离线或在线：
-- 无需额外软件，即可运行一个模拟市场，价格基于你地图上的销售点。
-- 使用可选的 GlobalMarketClient，你可以在共享的在线市场中交易，所有玩家的买卖共同决定库存和价格走势。
-
 交易：
+- 无需额外软件，即可运行一个模拟市场，价格基于你地图上的销售点。
 - 价格会根据供需、季节和经济难度变化。大额需求会通过 HUD 通知公布。
 - 在市场与仓库之间直接交易散装货物、液体、圆草捆和方草捆、托盘、吨袋和 IBC 桶。
 - 即时搜索、三种分类视图和价格趋势箭头让一切一目了然。
@@ -1038,12 +920,10 @@ Merknader:
 - 为 NPC 买家或其他农场的合同供货，或发布你自己的采购合同。
 - 以直接报价出售货物，价格可在市场价上下 10 % 以内。
 - 收到和退回的货物会在农场的取货箱中等待。
-- 使用 GlobalMarketClient，合同和直接报价也可以跨服务器发布和接受。
 
 二手车辆市场：
 - 以经销商价值的 70 % 至 130 % 出售自己的车辆和农具，包括模组车辆。配置、涂装、工作小时数、损坏和磨损都会保留。
 - 购买其他农场和 NPC 经销商的车辆，在商店中按精确配置预览，并到经销商处提车。
-- 使用 GlobalMarketClient，车辆也可以跨服务器出售和购买。
 
 牲畜市场：
 - 以固定价格或带可选一口价的拍卖方式出售动物，并附带年龄、健康和怀孕信息。
@@ -1068,11 +948,8 @@ Merknader:
 
 全球市場會在 ESC 選單中新增一個獨立頁面（預設：左 Alt + M），並直接與你的筒倉、生產設施倉庫以及草捆和棧板倉庫協同運作。
 
-離線或線上：
-- 無需額外軟體，即可運行一個模擬市場，價格以你地圖上的銷售點為基準。
-- 使用可選的 GlobalMarketClient，你可以在共享的線上市場中交易，所有玩家的買賣共同決定庫存和價格走勢。
-
 交易：
+- 無需額外軟體，即可運行一個模擬市場，價格以你地圖上的銷售點為基準。
 - 價格會依供需、季節和經濟難度變化。大量需求會透過 HUD 通知公布。
 - 在市場與倉庫之間直接交易散裝貨物、液體、圓草捆和方草捆、棧板、太空袋和 IBC 桶。
 - 即時搜尋、三種分類檢視和價格趨勢箭頭讓一切一目了然。
@@ -1081,12 +958,10 @@ Merknader:
 - 為 NPC 買家或其他農場的合約供貨，或發布你自己的採購合約。
 - 以直接報價出售貨物，價格可在市價上下 10 % 以內。
 - 收到和退回的貨物會在農場的取貨箱中等待。
-- 使用 GlobalMarketClient，合約和直接報價也可以跨伺服器發布和接受。
 
 二手車輛市場：
 - 以經銷商價值的 70 % 至 130 % 出售自己的車輛和農機具，包括模組車輛。配置、塗裝、工作時數、損壞和磨損都會保留。
 - 購買其他農場和 NPC 經銷商的車輛，在商店中依精確配置預覽，並到經銷商處取車。
-- 使用 GlobalMarketClient，車輛也可以跨伺服器出售和購買。
 
 牲畜市場：
 - 以固定價格或附可選直購價的拍賣方式出售動物，並附帶年齡、健康和懷孕資訊。
@@ -1111,11 +986,8 @@ Merknader:
 
 Pasar Global menambahkan halaman sendiri ke menu ESC (bawaan: Alt kiri + M) dan bekerja langsung dengan silo, gudang produksi, serta gudang bal dan palet milikmu.
 
-Offline atau online:
-- Tanpa perangkat lunak tambahan, pasar simulasi berjalan dengan harga berdasarkan titik penjualan di petamu.
-- Dengan GlobalMarketClient opsional, kamu berdagang di pasar online bersama, tempat pembelian dan penjualan semua pemain menentukan stok dan tren harga.
-
 Perdagangan:
+- Tanpa perangkat lunak tambahan, pasar simulasi berjalan dengan harga berdasarkan titik penjualan di petamu.
 - Harga bereaksi terhadap penawaran dan permintaan, musim, serta tingkat kesulitan ekonomi. Permintaan Besar diumumkan melalui notifikasi HUD.
 - Perdagangkan barang curah, cairan, bal bulat dan kotak, palet, BigBag, dan tangki IBC langsung antara pasar dan gudangmu.
 - Pencarian langsung, tiga tampilan kategori, dan panah tren harga membuat semuanya jelas.
@@ -1124,12 +996,10 @@ Kontrak pasokan & penawaran langsung:
 - Penuhi kontrak dari pembeli NPC atau peternakan lain, atau pasang kontrak pembelianmu sendiri.
 - Tawarkan barang sebagai penawaran langsung, hingga 10 % di atas atau di bawah harga pasar.
 - Barang masuk dan barang yang dikembalikan menunggu di kotak pengambilan peternakanmu.
-- Dengan GlobalMarketClient, kontrak dan penawaran langsung juga dapat dipasang dan diterima antarserver.
 
 Pasar kendaraan bekas:
 - Tawarkan kendaraan dan alatmu sendiri, termasuk kendaraan mod, seharga 70 hingga 130 % dari nilai dealer. Konfigurasi, cat, jam operasi, kerusakan, dan keausan tetap dipertahankan.
 - Beli penawaran dari peternakan lain dan dealer NPC, lihat di toko dengan konfigurasi yang tepat, lalu ambil di dealer.
-- Dengan GlobalMarketClient, kendaraan juga dapat ditawarkan dan dibeli antarserver.
 
 Pasar ternak:
 - Tawarkan hewan dengan usia, kesehatan, dan kebuntingan dengan harga tetap atau melalui lelang dengan harga beli langsung opsional.
@@ -1154,11 +1024,8 @@ Catatan:
 
 Thị trường Toàn cầu thêm một trang riêng vào menu ESC (mặc định: Alt trái + M) và làm việc trực tiếp với silo, kho của cơ sở sản xuất cũng như kho kiện rơm và pallet của bạn.
 
-Ngoại tuyến hoặc trực tuyến:
-- Không cần phần mềm bổ sung, một thị trường mô phỏng sẽ hoạt động với giá dựa trên các điểm bán trên bản đồ của bạn.
-- Với GlobalMarketClient tùy chọn, bạn giao dịch trên một thị trường trực tuyến chung, nơi việc mua bán của mọi người chơi quyết định tồn kho và xu hướng giá.
-
 Giao dịch:
+- Không cần phần mềm bổ sung, một thị trường mô phỏng sẽ hoạt động với giá dựa trên các điểm bán trên bản đồ của bạn.
 - Giá phản ứng theo cung cầu, mùa và độ khó kinh tế. Các Nhu cầu Lớn được thông báo qua HUD.
 - Giao dịch hàng rời, chất lỏng, kiện tròn và kiện vuông, pallet, BigBag và bồn IBC trực tiếp giữa thị trường và kho của bạn.
 - Tìm kiếm tức thì, ba chế độ xem theo danh mục và mũi tên xu hướng giá giúp mọi thứ rõ ràng.
@@ -1167,12 +1034,10 @@ Hợp đồng cung ứng & chào bán trực tiếp:
 - Giao hàng theo hợp đồng của người mua NPC hoặc nông trại khác, hoặc đăng hợp đồng mua của riêng bạn.
 - Chào bán hàng hóa trực tiếp, cao hơn hoặc thấp hơn giá thị trường tối đa 10 %.
 - Hàng nhận và hàng trả lại chờ trong hộp nhận hàng của nông trại bạn.
-- Với GlobalMarketClient, hợp đồng và chào bán trực tiếp cũng có thể được đăng và chấp nhận giữa các máy chủ.
 
 Chợ xe đã qua sử dụng:
 - Rao bán xe và nông cụ của bạn, kể cả xe mod, với giá từ 70 đến 130 % giá trị đại lý. Cấu hình, màu sơn, giờ hoạt động, hư hỏng và hao mòn được giữ nguyên.
 - Mua hàng của nông trại khác và đại lý NPC, xem trước trong cửa hàng với đúng cấu hình và nhận xe tại đại lý.
-- Với GlobalMarketClient, xe cũng có thể được rao bán và mua giữa các máy chủ.
 
 Chợ vật nuôi:
 - Rao bán động vật kèm tuổi, sức khỏe và tình trạng mang thai với giá cố định hoặc qua đấu giá có giá mua ngay tùy chọn.
