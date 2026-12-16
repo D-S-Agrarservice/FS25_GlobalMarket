@@ -511,6 +511,9 @@ function GlobalMarket:updateHudIconState()
     elseif self.isExeRunningLocal then
         if self.hasBackendConnection == false then
             self.iconColorR, self.iconColorG, self.iconColorB = 1.0, 0.0, 0.0 -- Red (EXE running, but no backend connection)
+        elseif self:getIsLocalDataHostBlocked() then
+            self.iconColorR, self.iconColorG, self.iconColorB = 0.5, 0.5, 0.5 -- Gray (only admins may be the Data-Host here)
+            self:showDataHostBlockedNotice()
         else
             self.iconColorR, self.iconColorG, self.iconColorB = 1.0, 0.5, 0.0 -- Orange (EXE running, connected, not host)
         end
@@ -708,6 +711,7 @@ function GlobalMarket:applySyncedMarketData(marketData)
         for _, localItem in pairs(self.offlineMarketFillTypes) do
             local incomingItem = incomingByFillType[localItem.fillType]
             if incomingItem ~= nil then
+                GlobalMarket.sanitizeOnlineMarketItem(incomingItem, currentLimit)
                 local status = incomingItem.status or "APPROVED"
                 localItem.onlineStatus = status
 

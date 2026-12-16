@@ -284,7 +284,7 @@ function GlobalMarket:applyOnlineAnimalAuctionWin(settlement, bid)
     local numAnimals = GlobalMarketAnimalListings.getNumAnimals(snapshot)
     local price = bid.amount
     if bid.state ~= GlobalMarketAnimalOnline.BID_STATE.HELD then
-        local factor = (settlement.priceFactor or 0) > 0 and settlement.priceFactor or bid.factor
+        local factor = GlobalMarket.getOnlineAnimalFactor(settlement.priceFactor, bid.factor or 1)
         price = GlobalMarketAuction.getAmount(factor, GlobalMarketAnimalListings.getDealerValue(snapshot) or 0)
         g_currentMission:addMoney(-price, farmId, MoneyType.NEW_ANIMALS_COST, true, true)
     end

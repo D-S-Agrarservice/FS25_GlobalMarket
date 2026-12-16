@@ -36,6 +36,8 @@ GlobalMarketSettings.OPTIONS = {
     ANIMAL_ONLINE_MODE = {false, true},
     -- Livestock market: NPC animal trading 0=Off, 1=Low, 2=Normal
     ANIMAL_NPC_MODE = {0, 1, 2},
+    -- Online market Data-Host on a server: 1=Admins only, 2=Every player with the client
+    DATA_HOST_MODE = {1, 2},
     -- Log severity levels ordered from Info to Trace
     DEBUG_LEVEL = {"Info", "Warning", "Error", "Debug", "Trace"},
     DEBUG_DURATION = {"1 Hour", "3 Hours"},
@@ -59,6 +61,7 @@ GlobalMarketSettings.current = {
     vehicleOnlineModeIndex = 2,   -- Default: On (online vehicle market when the client supports it)
     animalNpcModeIndex = 3,       -- Default: Normal NPC animal trading
     animalOnlineModeIndex = 2,    -- Default: On (online animal market when the client supports it)
+    dataHostModeIndex = 1,        -- Default: Admins only may connect the server to the online market
     showVehicleNotices = true,    -- Default: On (personal HUD notice for new vehicle listings)
     isDebugActive = false,   -- Default: Off (Boolean for BinaryOption)
     debugLevelIndex = 1,     -- Default: Info
@@ -86,6 +89,7 @@ GlobalMarketSettings.INDEX_OPTIONS = {
     vehicleOnlineModeIndex = "VEHICLE_ONLINE_MODE",
     animalNpcModeIndex = "ANIMAL_NPC_MODE",
     animalOnlineModeIndex = "ANIMAL_ONLINE_MODE",
+    dataHostModeIndex = "DATA_HOST_MODE",
     debugLevelIndex = "DEBUG_LEVEL",
     debugDurationIndex = "DEBUG_DURATION",
     compatModeIndex = "COMPAT_MODE"
@@ -259,6 +263,7 @@ function GlobalMarketSettings:loadFromXML()
         self.current.vehicleOnlineModeIndex = 2
         self.current.animalNpcModeIndex = 3
         self.current.animalOnlineModeIndex = 2
+        self.current.dataHostModeIndex = 1
         self.current.showVehicleNotices = true
         self.current.isDetailedFinance = false
         self.current.isDebugActive = false
@@ -283,6 +288,7 @@ function GlobalMarketSettings:loadFromXML()
         GlobalMarket.VEHICLE_ONLINE_ENABLED = self.OPTIONS.VEHICLE_ONLINE_MODE[self.current.vehicleOnlineModeIndex] ~= false
         GlobalMarket.ANIMAL_NPC_LEVEL = self.OPTIONS.ANIMAL_NPC_MODE[self.current.animalNpcModeIndex] or 2
         GlobalMarket.ANIMAL_ONLINE_ENABLED = self.OPTIONS.ANIMAL_ONLINE_MODE[self.current.animalOnlineModeIndex] ~= false
+        self:applyDataHostMode()
         self:applyContractLimits()
         if GlobalMarketFinance ~= nil then
             GlobalMarketFinance.isDetailedCached = false
@@ -307,6 +313,7 @@ function GlobalMarketSettings:loadFromXML()
     self.current.vehicleOnlineModeIndex = xmlFile:getInt(prefix .. ".vehicleMarket#onlineModeIndex", 2)
     self.current.animalNpcModeIndex = xmlFile:getInt(prefix .. ".animalMarket#npcModeIndex", 3)
     self.current.animalOnlineModeIndex = xmlFile:getInt(prefix .. ".animalMarket#onlineModeIndex", 2)
+    self.current.dataHostModeIndex = xmlFile:getInt(prefix .. ".onlineMarket#dataHostModeIndex", 1)
     self.current.showVehicleNotices = xmlFile:getBool(prefix .. ".vehicleMarket#showNotices", true)
 
     -- Load Detailed Finance Setting
@@ -339,6 +346,7 @@ function GlobalMarketSettings:loadFromXML()
     GlobalMarket.VEHICLE_ONLINE_ENABLED = self.OPTIONS.VEHICLE_ONLINE_MODE[self.current.vehicleOnlineModeIndex] ~= false
     GlobalMarket.ANIMAL_NPC_LEVEL = self.OPTIONS.ANIMAL_NPC_MODE[self.current.animalNpcModeIndex] or 2
     GlobalMarket.ANIMAL_ONLINE_ENABLED = self.OPTIONS.ANIMAL_ONLINE_MODE[self.current.animalOnlineModeIndex] ~= false
+    self:applyDataHostMode()
     self:applyContractLimits()
 
     self:applyDebugSettings()
@@ -384,6 +392,7 @@ function GlobalMarketSettings:saveToXML()
         xmlFile:setInt(prefix .. ".vehicleMarket#onlineModeIndex", self.current.vehicleOnlineModeIndex or 2)
         xmlFile:setInt(prefix .. ".animalMarket#npcModeIndex", self.current.animalNpcModeIndex or 3)
         xmlFile:setInt(prefix .. ".animalMarket#onlineModeIndex", self.current.animalOnlineModeIndex or 2)
+        xmlFile:setInt(prefix .. ".onlineMarket#dataHostModeIndex", self.current.dataHostModeIndex or 1)
         xmlFile:setBool(prefix .. ".vehicleMarket#showNotices", self.current.showVehicleNotices ~= false)
 
         xmlFile:setBool(prefix .. "#isDetailedFinance", self.current.isDetailedFinance)
@@ -430,7 +439,7 @@ function GlobalMarketSettings:broadcastChanges()
             c.showStatusIcon, c.dealerMarkupIndex, c.capacityIndex, c.storageDecayIndex,
             c.greatDemandModeIndex, c.npcActivityModeIndex, c.onlineContractsModeIndex,
             c.maxFarmContractsIndex, c.npcContractsTargetIndex, c.npcOffersTargetIndex, c.vehicleNpcModeIndex,
-            c.animalNpcModeIndex, c.vehicleOnlineModeIndex, c.animalOnlineModeIndex
+            c.animalNpcModeIndex, c.vehicleOnlineModeIndex, c.animalOnlineModeIndex, c.dataHostModeIndex
         ))
     else
         -- Client admin sends the changes to the dedicated server
@@ -440,7 +449,7 @@ function GlobalMarketSettings:broadcastChanges()
             c.showStatusIcon, c.dealerMarkupIndex, c.capacityIndex, c.storageDecayIndex,
             c.greatDemandModeIndex, c.npcActivityModeIndex, c.onlineContractsModeIndex,
             c.maxFarmContractsIndex, c.npcContractsTargetIndex, c.npcOffersTargetIndex, c.vehicleNpcModeIndex,
-            c.animalNpcModeIndex, c.vehicleOnlineModeIndex, c.animalOnlineModeIndex
+            c.animalNpcModeIndex, c.vehicleOnlineModeIndex, c.animalOnlineModeIndex, c.dataHostModeIndex
         ))
     end
 end
@@ -603,6 +612,21 @@ function GlobalMarketSettings:onAnimalOnlineModeChanged(state)
     GlobalMarket.ANIMAL_ONLINE_ENABLED = self.OPTIONS.ANIMAL_ONLINE_MODE[state] ~= false
     if g_currentMission ~= nil and g_currentMission.globalMarket ~= nil and g_currentMission.globalMarket.onAnimalOnlineModeChanged ~= nil then
         g_currentMission.globalMarket:onAnimalOnlineModeChanged(GlobalMarket.ANIMAL_ONLINE_ENABLED)
+    end
+    self:broadcastChanges()
+end
+
+---Applies the Data-Host setting: true lets every player with the client become the Data-Host
+function GlobalMarketSettings:applyDataHostMode()
+    GlobalMarket.DATA_HOST_ALL_PLAYERS = self.OPTIONS.DATA_HOST_MODE[self.current.dataHostModeIndex] == 2
+end
+
+-- Online market Data-Host: who may connect a server to the online market (synced)
+function GlobalMarketSettings:onDataHostModeChanged(state)
+    self.current.dataHostModeIndex = state
+    self:applyDataHostMode()
+    if g_currentMission ~= nil and g_currentMission.globalMarket ~= nil and g_currentMission.globalMarket.onDataHostModeChanged ~= nil then
+        g_currentMission.globalMarket:onDataHostModeChanged()
     end
     self:broadcastChanges()
 end

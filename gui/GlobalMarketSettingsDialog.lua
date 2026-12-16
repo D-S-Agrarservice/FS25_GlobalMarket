@@ -202,6 +202,11 @@ function GlobalMarketSettings.buildMenu(layout)
             layout, "gmSettingsGreatDemandMode", "ui_gm_settings_greatDemandMode",
             "ui_gm_settings_greatDemandMode_desc", gdModeTexts, "onGreatDemandModeChanged"
         )
+        -- Who may connect a server to the online market
+        GlobalMarketSettings:addMultiOption(
+            layout, "gmSettingsDataHostMode", "ui_gm_settings_dataHost", "ui_gm_settings_dataHost_desc",
+            { g_i18n:getText("ui_gm_settings_dataHost_admins"), g_i18n:getText("ui_gm_settings_dataHost_all") }, "onDataHostModeChanged"
+        )
 
         GlobalMarketSettings:addSectionHeader(layout, "ui_gm_settings_sec_contracts")
         local npcModeTexts = {
@@ -359,7 +364,8 @@ function GlobalMarketSettings.refreshMenuState()
         {"gmSettingsVehicleNpcMode", "vehicleNpcModeIndex"},
         {"gmSettingsVehicleOnlineMode", "vehicleOnlineModeIndex"},
         {"gmSettingsAnimalNpcMode", "animalNpcModeIndex"},
-        {"gmSettingsAnimalOnlineMode", "animalOnlineModeIndex"}
+        {"gmSettingsAnimalOnlineMode", "animalOnlineModeIndex"},
+        {"gmSettingsDataHostMode", "dataHostModeIndex"}
     }
     for _, entry in ipairs(limitControls) do
         local limitControl = GlobalMarketSettings.CONTROLS[entry[1]]
