@@ -190,6 +190,18 @@ local function getFarmExists(farmId)
     return farmId ~= nil and farmId > 0 and g_farmManager ~= nil and g_farmManager:getFarmById(farmId) ~= nil
 end
 
+---Returns a settlement price factor limited to the asking price band of the vehicle market
+---@param factor number|nil
+---@param fallback number Used for a missing or non-positive factor
+---@return number
+function GlobalMarket.getOnlineVehicleFactor(factor, fallback)
+    local cfg = GlobalMarket.VEHICLE_MARKET
+    if (tonumber(factor) or 0) <= 0 then
+        factor = fallback
+    end
+    return GlobalMarket.clampOnlineNumber(factor, cfg.PRICE_FACTOR_MIN, cfg.PRICE_FACTOR_MAX, 1)
+end
+
 ---LISTING_SOLD: pays the seller priceFactor x the dealer value at listing time and closes the listing
 ---@param settlement table
 function GlobalMarket:applyVehicleSoldSettlement(settlement)
@@ -197,7 +209,7 @@ function GlobalMarket:applyVehicleSoldSettlement(settlement)
     if listing == nil then
         return
     end
-    local factor = (settlement.priceFactor or 0) > 0 and settlement.priceFactor or (listing.priceFactor or 1)
+    local factor = GlobalMarket.getOnlineVehicleFactor(settlement.priceFactor, listing.priceFactor or 1)
     local value = listing.listedValue or 0
     if value <= 0 then
         local resolved = GlobalMarketVehicleListings.resolveSnapshot(listing.snapshot)
@@ -261,7 +273,7 @@ function GlobalMarket:applyVehicleBoughtSettlement(settlement)
     self.pendingVehicleDeliveries = self.pendingVehicleDeliveries or {}
     table.insert(self.pendingVehicleDeliveries, {
         farmId = settlement.targetFarmId,
-        price = math.floor(value * ((settlement.priceFactor or 0) > 0 and settlement.priceFactor or 1) + 0.5),
+        price = math.floor(value * GlobalMarket.getOnlineVehicleFactor(settlement.priceFactor, 1) + 0.5),
         snapshot = settlement.snapshot,
         licensePlateData = (buy ~= nil) and buy.licensePlateData or nil
     })

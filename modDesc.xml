@@ -70,7 +70,8 @@ Notes:
 - Can't be used together with “FS25 AgrarMarkt”: if both mods are active, the game returns to the main menu with a notice while loading.
 - Animal system mods (Enhanced Animal System, RealisticLivestock) currently disable the livestock market.
 - Compatible with Object Storage Visuals: when buying into bale and pallet storages, its dynamic storage space is used.
-- Silage bales that are still fermenting can only be traded once fermentation has finished.]]></en>
+- Silage bales that are still fermenting can only be traded once fermentation has finished.
+- Due to ModHub requirements, only admins can enable the online features on dedicated servers by default; admins can allow all players in the settings.]]></en>
         <de><![CDATA[Kaufe und verkaufe Erntegüter, Flüssigkeiten, Ballen, Paletten, Gebrauchtfahrzeuge und Tiere auf einem dynamischen Globalen Markt – im Einzelspieler, im Multiplayer und auf Dedicated Servern.
 
 Der Globale Markt erscheint als eigene Seite im ESC-Menü (Standard: linke Alt-Taste + M) und arbeitet direkt mit deinen Silos, Produktionslagern sowie Ballen- und Palettenlagern zusammen.
@@ -109,7 +110,8 @@ Hinweise:
 - Nicht zusammen mit „FS25 AgrarMarkt“ nutzbar: Sind beide Mods aktiv, kehrt das Spiel beim Laden mit einem Hinweis ins Hauptmenü zurück.
 - Tiersystem-Mods (Enhanced Animal System, RealisticLivestock) schalten den Tiermarkt derzeit ab.
 - Kompatibel mit Object Storage Visuals: Beim Einkauf in Ballen- und Palettenlager zählt dessen dynamischer Lagerplatz.
-- Silageballen, die noch gären, lassen sich erst danach handeln.]]></de>
+- Silageballen, die noch gären, lassen sich erst danach handeln.
+- Auf Dedicated Servern können aufgrund der ModHub-Vorgaben standardmäßig nur Admins die Online-Funktionen aktivieren; Admins können das in den Einstellungen für alle Spieler freigeben.]]></de>
         <es><![CDATA[Compra y vende cosechas, líquidos, pacas, palés, vehículos usados y animales en un Mercado Global dinámico, en un jugador, en multijugador y en servidores dedicados.
 
 Mercado Global añade su propia página al menú ESC (predeterminado: Alt Izq + M) y trabaja directamente con tus silos, almacenes de producción y almacenes de pacas y palés.
@@ -148,7 +150,8 @@ Notas:
 - No se puede usar junto con «FS25 AgrarMarkt»: si ambos mods están activos, el juego vuelve al menú principal con un aviso al cargar.
 - Los mods de sistema de animales (Enhanced Animal System, RealisticLivestock) desactivan por ahora el mercado de animales.
 - Compatible con Object Storage Visuals: al comprar para almacenes de pacas y palés se tiene en cuenta su espacio de almacenamiento dinámico.
-- Las pacas de ensilado que aún están fermentando solo se pueden comerciar cuando termina la fermentación.]]></es>
+- Las pacas de ensilado que aún están fermentando solo se pueden comerciar cuando termina la fermentación.
+- Debido a los requisitos de ModHub, en servidores dedicados solo los administradores pueden activar las funciones online por defecto; los administradores pueden permitirlo a todos los jugadores en los ajustes.]]></es>
         <fr><![CDATA[Achetez et vendez récoltes, liquides, balles, palettes, véhicules d'occasion et animaux sur un Marché Global dynamique, en solo, en multijoueur et sur serveurs dédiés.
 
 Le Marché Global ajoute sa propre page au menu ESC (par défaut : Alt Gauche + M) et fonctionne directement avec vos silos, stockages de production et entrepôts de balles et de palettes.
@@ -187,7 +190,8 @@ Remarques :
 - Ne peut pas être utilisé avec « FS25 AgrarMarkt » : si les deux mods sont actifs, le jeu retourne au menu principal avec un avertissement au chargement.
 - Les mods de système d'animaux (Enhanced Animal System, RealisticLivestock) désactivent pour l'instant le marché aux animaux.
 - Compatible avec Object Storage Visuals : lors des achats vers les entrepôts de balles et de palettes, son espace de stockage dynamique est pris en compte.
-- Les balles d'ensilage encore en fermentation ne peuvent être échangées qu'une fois la fermentation terminée.]]></fr>
+- Les balles d'ensilage encore en fermentation ne peuvent être échangées qu'une fois la fermentation terminée.
+- En raison des exigences de ModHub, seuls les admins peuvent activer les fonctionnalités en ligne sur les serveurs dédiés par défaut ; les admins peuvent l'autoriser pour tous les joueurs dans les paramètres.]]></fr>
         <pl><![CDATA[Kupuj i sprzedawaj plony, ciecze, bele, palety, używane pojazdy i zwierzęta na dynamicznym Rynku Globalnym – w trybie jednoosobowym, wieloosobowym i na serwerach dedykowanych.
 
 Rynek Globalny dodaje własną stronę do menu ESC (domyślnie: Lewy Alt + M) i współpracuje bezpośrednio z twoimi silosami, magazynami produkcyjnymi oraz magazynami bel i palet.
@@ -226,7 +230,8 @@ Uwagi:
 - Nie można używać razem z „FS25 AgrarMarkt”: jeśli oba mody są aktywne, gra podczas wczytywania wraca z komunikatem do menu głównego.
 - Mody systemu zwierząt (Enhanced Animal System, RealisticLivestock) obecnie wyłączają rynek zwierząt.
 - Zgodność z Object Storage Visuals: przy zakupie do magazynów bel i palet uwzględniana jest jego dynamiczna przestrzeń magazynowa.
-- Bele kiszonki, które jeszcze fermentują, można sprzedawać i kupować dopiero po zakończeniu fermentacji.]]></pl>
+- Bele kiszonki, które jeszcze fermentują, można sprzedawać i kupować dopiero po zakończeniu fermentacji.
+- Ze względu na wymagania ModHub, tylko administratorzy mogą domyślnie włączać funkcje online na serwerach dedykowanych; administratorzy mogą zezwolić na to wszystkim graczom w ustawieniach.]]></pl>
         <it><![CDATA[Compra e vendi raccolti, liquidi, balle, pallet, veicoli usati e bestiame su un Mercato Globale dinamico – in giocatore singolo, in multigiocatore e sui server dedicati.
 
 Il Mercato Globale aggiunge una propria pagina al menu ESC (predefinito: Alt sinistro + M) e lavora direttamente con i tuoi silos, i magazzini delle produzioni e i magazzini di balle e pallet.
@@ -265,7 +270,8 @@ Note:
 - Non può essere usato insieme a “FS25 AgrarMarkt”: se entrambe le mod sono attive, il gioco torna al menu principale con un avviso durante il caricamento.
 - Le mod che modificano il sistema degli animali (Enhanced Animal System, RealisticLivestock) attualmente disattivano il mercato del bestiame.
 - Compatibile con Object Storage Visuals: negli acquisti verso magazzini di balle e pallet viene usato il suo spazio di stoccaggio dinamico.
-- Le balle di insilato ancora in fermentazione possono essere scambiate solo a fermentazione conclusa.]]></it>
+- Le balle di insilato ancora in fermentazione possono essere scambiate solo a fermentazione conclusa.
+- A causa dei requisiti di ModHub, solo gli admin possono abilitare le funzioni online sui server dedicati per impostazione predefinita; gli admin possono consentirlo a tutti i giocatori nelle impostazioni.]]></it>
         <cz><![CDATA[Nakupuj a prodávej plodiny, kapaliny, balíky, palety, ojetá vozidla a zvířata na dynamickém Globálním trhu – v jednom hráči, v multiplayeru i na dedikovaných serverech.
 
 Globální trh přidává vlastní stránku do menu ESC (výchozí: levý Alt + M) a pracuje přímo s tvými sily, sklady výroben a sklady balíků a palet.
@@ -304,7 +310,8 @@ Poznámky:
 - Nelze používat společně s „FS25 AgrarMarkt“: pokud jsou aktivní oba módy, hra se při načítání s upozorněním vrátí do hlavního menu.
 - Módy upravující systém zvířat (Enhanced Animal System, RealisticLivestock) v současnosti vypínají trh se zvířaty.
 - Kompatibilní s Object Storage Visuals: při nákupu do skladů balíků a palet se použije jeho dynamický skladovací prostor.
-- Balíky siláže, které ještě fermentují, lze obchodovat až po dokončení fermentace.]]></cz>
+- Balíky siláže, které ještě fermentují, lze obchodovat až po dokončení fermentace.
+- Vzhledem k požadavkům ModHub mohou v základu na dedikovaných serverech online funkce povolit pouze administrátoři; administrátoři je mohou v nastavení povolit všem hráčům.]]></cz>
         <da><![CDATA[Køb og sælg afgrøder, væsker, baller, paller, brugte køretøjer og dyr på et dynamisk Globalt Marked – i singleplayer, multiplayer og på dedikerede servere.
 
 Globalt Marked tilføjer sin egen side i ESC-menuen (standard: venstre Alt + M) og arbejder direkte med dine siloer, produktionslagre samt balle- og pallelagre.
@@ -343,7 +350,8 @@ Bemærkninger:
 - Kan ikke bruges sammen med “FS25 AgrarMarkt”: hvis begge mods er aktive, vender spillet under indlæsningen tilbage til hovedmenuen med en besked.
 - Mods til dyresystemet (Enhanced Animal System, RealisticLivestock) slår i øjeblikket dyremarkedet fra.
 - Kompatibel med Object Storage Visuals: ved køb til balle- og pallelagre bruges dets dynamiske lagerplads.
-- Ensilageballer, der stadig gærer, kan først handles, når gæringen er færdig.]]></da>
+- Ensilageballer, der stadig gærer, kan først handles, når gæringen er færdig.
+- På grund af ModHub-krav kan kun administratorer som standard aktivere online-funktionerne på dedikerede servere; administratorer kan tillade alle spillere i indstillingerne.]]></da>
         <hu><![CDATA[Vásárolj és adj el terményt, folyadékot, bálát, raklapot, használt járművet és állatot egy dinamikus Globális Piacon – egyjátékos módban, többjátékos módban és dedikált szervereken.
 
 A Globális Piac saját oldalt kap az ESC menüben (alapértelmezés: bal Alt + M), és közvetlenül a silóiddal, a termelőüzemek raktáraival, valamint a bála- és raklapraktárakkal dolgozik.
@@ -382,7 +390,8 @@ Megjegyzések:
 - Nem használható együtt az „FS25 AgrarMarkt” moddal: ha mindkét mod aktív, a játék betöltéskor egy értesítéssel visszatér a főmenübe.
 - Az állatrendszert módosító modok (Enhanced Animal System, RealisticLivestock) jelenleg kikapcsolják az állatpiacot.
 - Kompatibilis az Object Storage Visualsszal: bála- és raklapraktárakba történő vásárláskor annak dinamikus tárolóhelye számít.
-- A még erjedő szilázsbálákkal csak az erjedés befejezése után lehet kereskedni.]]></hu>
+- A még erjedő szilázsbálákkal csak az erjedés befejezése után lehet kereskedni.
+- A ModHub követelményei miatt dedikált szervereken alapértelmezetten csak adminok engedélyezhetik az online funkciókat; az adminok a beállításokban engedélyezhetik azt minden játékos számára.]]></hu>
         <nl><![CDATA[Koop en verkoop gewassen, vloeistoffen, balen, pallets, gebruikte voertuigen en vee op een dynamische Globale Markt – in singleplayer, multiplayer en op dedicated servers.
 
 De Globale Markt voegt een eigen pagina toe aan het ESC-menu (standaard: linker Alt + M) en werkt rechtstreeks met je silo's, productieopslagen en balen- en palletopslagen.
@@ -421,7 +430,8 @@ Opmerkingen:
 - Kan niet samen met “FS25 AgrarMarkt” worden gebruikt: als beide mods actief zijn, keert het spel tijdens het laden met een melding terug naar het hoofdmenu.
 - Mods voor het dierensysteem (Enhanced Animal System, RealisticLivestock) schakelen de veemarkt momenteel uit.
 - Compatibel met Object Storage Visuals: bij aankopen voor balen- en palletopslagen wordt de dynamische opslagruimte daarvan gebruikt.
-- Kuilbalen die nog fermenteren, kunnen pas worden verhandeld als de fermentatie klaar is.]]></nl>
+- Kuilbalen die nog fermenteren, kunnen pas worden verhandeld als de fermentatie klaar is.
+- Vanwege ModHub-vereisten kunnen standaard alleen admins de online functies op dedicated servers inschakelen; admins kunnen dit in de instellingen toestaan voor alle spelers.]]></nl>
         <pt><![CDATA[Compre e venda colheitas, líquidos, fardos, paletes, veículos usados e animais em um Mercado Global dinâmico – no modo individual, no multijogador e em servidores dedicados.
 
 O Mercado Global adiciona uma página própria ao menu ESC (padrão: Alt esquerdo + M) e trabalha diretamente com seus silos, armazéns de produção e armazéns de fardos e paletes.
@@ -460,7 +470,8 @@ Observações:
 - Não pode ser usado junto com “FS25 AgrarMarkt”: se os dois mods estiverem ativos, o jogo volta ao menu principal com um aviso durante o carregamento.
 - Mods que alteram o sistema de animais (Enhanced Animal System, RealisticLivestock) atualmente desativam o mercado de animais.
 - Compatível com Object Storage Visuals: nas compras para armazéns de fardos e paletes, é usado o espaço de armazenamento dinâmico dele.
-- Fardos de silagem que ainda estão fermentando só podem ser negociados depois que a fermentação terminar.]]></pt>
+- Fardos de silagem que ainda estão fermentando só podem ser negociados depois que a fermentação terminar.
+- Devido aos requisitos do ModHub, por padrão apenas administradores podem ativar os recursos online em servidores dedicados; os administradores podem liberar isso para todos os jogadores nas configurações.]]></pt>
         <br><![CDATA[Compre e venda colheitas, líquidos, fardos, paletes, veículos usados e animais em um Mercado Global dinâmico – no modo individual, no multijogador e em servidores dedicados.
 
 O Mercado Global adiciona uma página própria ao menu ESC (padrão: Alt esquerdo + M) e trabalha diretamente com seus silos, armazéns de produção e armazéns de fardos e paletes.
@@ -499,7 +510,8 @@ Observações:
 - Não pode ser usado junto com “FS25 AgrarMarkt”: se os dois mods estiverem ativos, o jogo volta ao menu principal com um aviso durante o carregamento.
 - Mods que alteram o sistema de animais (Enhanced Animal System, RealisticLivestock) atualmente desativam o mercado de animais.
 - Compatível com Object Storage Visuals: nas compras para armazéns de fardos e paletes, é usado o espaço de armazenamento dinâmico dele.
-- Fardos de silagem que ainda estão fermentando só podem ser negociados depois que a fermentação terminar.]]></br>
+- Fardos de silagem que ainda estão fermentando só podem ser negociados depois que a fermentação terminar.
+- Devido aos requisitos do ModHub, por padrão apenas administradores podem ativar os recursos online em servidores dedicados; os administradores podem liberar isso para todos os jogadores nas configurações.]]></br>
         <ro><![CDATA[Cumpără și vinde recolte, lichide, baloți, paleți, vehicule second-hand și animale pe o Piață Globală dinamică – în single player, în multiplayer și pe servere dedicate.
 
 Piața Globală adaugă o pagină proprie în meniul ESC (implicit: Alt stânga + M) și lucrează direct cu silozurile, depozitele producțiilor și depozitele de baloți și paleți.
@@ -538,7 +550,8 @@ Note:
 - Nu poate fi folosit împreună cu „FS25 AgrarMarkt”: dacă ambele moduri sunt active, jocul revine la încărcare în meniul principal, cu un mesaj.
 - Modurile care modifică sistemul de animale (Enhanced Animal System, RealisticLivestock) dezactivează în prezent piața de animale.
 - Compatibil cu Object Storage Visuals: la cumpărăturile pentru depozitele de baloți și paleți se folosește spațiul de depozitare dinamic al acestuia.
-- Baloții de siloz care încă fermentează pot fi tranzacționați doar după încheierea fermentării.]]></ro>
+- Baloții de siloz care încă fermentează pot fi tranzacționați doar după încheierea fermentării.
+- Din cauza cerințelor ModHub, pe serverele dedicate doar administratorii pot activa implicit funcțiile online; administratorii pot permite acest lucru tuturor jucătorilor din setări.]]></ro>
         <ru><![CDATA[Покупайте и продавайте урожай, жидкости, тюки, поддоны, подержанную технику и животных на динамичном Глобальном рынке – в одиночной игре, в мультиплеере и на выделенных серверах.
 
 Глобальный рынок добавляет собственную страницу в меню ESC (по умолчанию: левый Alt + M) и работает напрямую с вашими силосами, складами производств, а также складами тюков и поддонов.
@@ -577,7 +590,8 @@ Note:
 - Нельзя использовать вместе с «FS25 AgrarMarkt»: если активны оба мода, игра при загрузке возвращается в главное меню с уведомлением.
 - Моды, изменяющие систему животных (Enhanced Animal System, RealisticLivestock), в настоящее время отключают рынок животных.
 - Совместим с Object Storage Visuals: при покупке на склады тюков и поддонов используется его динамическое место хранения.
-- Тюками силоса, которые ещё бродят, можно торговать только после окончания брожения.]]></ru>
+- Тюками силоса, которые ещё бродят, можно торговать только после окончания брожения.
+- Из-за требований ModHub по умолчанию включать онлайн-функции на выделенных серверах могут только админы; админы могут разрешить это всем игрокам в настройках.]]></ru>
         <sv><![CDATA[Köp och sälj grödor, vätskor, balar, pallar, begagnade fordon och djur på en dynamisk Global Marknad – i singleplayer, multiplayer och på dedikerade servrar.
 
 Global Marknad lägger till en egen sida i ESC-menyn (standard: vänster Alt + M) och arbetar direkt med dina silor, produktionslager samt bal- och pallager.
@@ -616,7 +630,8 @@ Anmärkningar:
 - Kan inte användas tillsammans med ”FS25 AgrarMarkt”: om båda moddarna är aktiva återvänder spelet vid laddning till huvudmenyn med ett meddelande.
 - Mods för djursystemet (Enhanced Animal System, RealisticLivestock) stänger för närvarande av djurmarknaden.
 - Kompatibel med Object Storage Visuals: vid köp till bal- och pallager används dess dynamiska lagringsutrymme.
-- Ensilagebalar som fortfarande jäser kan handlas först när jäsningen är klar.]]></sv>
+- Ensilagebalar som fortfarande jäser kan handlas först när jäsningen är klar.
+- På grund av ModHub-krav kan endast administratörer som standard aktivera onlinefunktioner på dedikerade servrar; administratörer kan tillåta alla spelare i inställningarna.]]></sv>
         <tr><![CDATA[Dinamik bir Küresel Pazar'da ürün, sıvı, balya, palet, ikinci el araç ve hayvan alıp satın – tek oyunculu, çok oyunculu ve özel sunucularda.
 
 Küresel Pazar, ESC menüsüne kendi sayfasını ekler (varsayılan: sol Alt + M) ve silolarınız, üretim depolarınız ile balya ve palet depolarınızla doğrudan çalışır.
@@ -655,7 +670,8 @@ Notlar:
 - “FS25 AgrarMarkt” ile birlikte kullanılamaz: iki mod da etkinse oyun yükleme sırasında bir uyarıyla ana menüye döner.
 - Hayvan sistemini değiştiren modlar (Enhanced Animal System, RealisticLivestock) şu anda hayvan pazarını devre dışı bırakır.
 - Object Storage Visuals ile uyumludur: balya ve palet depolarına alım yapılırken onun dinamik depolama alanı kullanılır.
-- Hâlâ fermente olan silaj balyaları ancak fermantasyon bittikten sonra alınıp satılabilir.]]></tr>
+- Hâlâ fermente olan silaj balyaları ancak fermantasyon bittikten sonra alınıp satılabilir.
+- ModHub gereksinimleri nedeniyle, özel sunucularda çevrimiçi özellikleri varsayılan olarak yalnızca adminler etkinleştirebilir; adminler ayarlardan tüm oyunculara izin verebilir.]]></tr>
         <uk><![CDATA[Купуйте та продавайте врожай, рідини, тюки, піддони, вживану техніку й тварин на динамічному Глобальному ринку – в одиночній грі, у мультиплеєрі та на виділених серверах.
 
 Глобальний ринок додає власну сторінку в меню ESC (за замовчуванням: лівий Alt + M) і працює безпосередньо з вашими силосами, складами виробництв, а також складами тюків і піддонів.
@@ -694,7 +710,8 @@ Notlar:
 - Не можна використовувати разом із «FS25 AgrarMarkt»: якщо активні обидва моди, гра під час завантаження повертається до головного меню з повідомленням.
 - Моди, що змінюють систему тварин (Enhanced Animal System, RealisticLivestock), наразі вимикають ринок тварин.
 - Сумісний з Object Storage Visuals: під час купівлі на склади тюків і піддонів використовується його динамічне місце зберігання.
-- Тюками силосу, які ще бродять, можна торгувати лише після завершення бродіння.]]></uk>
+- Тюками силосу, які ще бродять, можна торгувати лише після завершення бродіння.
+- Через вимоги ModHub лише адміни можуть за замовчуванням вмикати онлайн-функції на виділених серверах; адміни можуть дозволити це всім гравцям у налаштуваннях.]]></uk>
         <ea><![CDATA[Compra y vende cosechas, líquidos, pacas, palés, vehículos usados y animales en un Mercado Global dinámico, en un jugador, en multijugador y en servidores dedicados.
 
 Mercado Global añade su propia página al menú ESC (predeterminado: Alt Izq + M) y trabaja directamente con tus silos, almacenes de producción y almacenes de pacas y palés.
@@ -733,7 +750,8 @@ Notas:
 - No se puede usar junto con «FS25 AgrarMarkt»: si ambos mods están activos, el juego vuelve al menú principal con un aviso al cargar.
 - Los mods de sistema de animales (Enhanced Animal System, RealisticLivestock) desactivan por ahora el mercado de animales.
 - Compatible con Object Storage Visuals: al comprar para almacenes de pacas y palés se tiene en cuenta su espacio de almacenamiento dinámico.
-- Las pacas de ensilado que aún están fermentando solo se pueden comerciar cuando termina la fermentación.]]></ea>
+- Las pacas de ensilado que aún están fermentando solo se pueden comerciar cuando termina la fermentación.
+- Debido a los requisitos de ModHub, en servidores dedicados solo los administradores pueden activar las funciones online por defecto; los administradores pueden permitirlo a todos los jugadores en los ajustes.]]></ea>
         <fc><![CDATA[Achetez et vendez récoltes, liquides, balles, palettes, véhicules d'occasion et animaux sur un Marché Global dynamique, en solo, en multijoueur et sur serveurs dédiés.
 
 Le Marché Global ajoute sa propre page au menu ESC (par défaut : Alt Gauche + M) et fonctionne directement avec vos silos, stockages de production et entrepôts de balles et de palettes.
@@ -772,7 +790,8 @@ Remarques :
 - Ne peut pas être utilisé avec « FS25 AgrarMarkt » : si les deux mods sont actifs, le jeu retourne au menu principal avec un avertissement au chargement.
 - Les mods de système d'animaux (Enhanced Animal System, RealisticLivestock) désactivent pour l'instant le marché aux animaux.
 - Compatible avec Object Storage Visuals : lors des achats vers les entrepôts de balles et de palettes, son espace de stockage dynamique est pris en compte.
-- Les balles d'ensilage encore en fermentation ne peuvent être échangées qu'une fois la fermentation terminée.]]></fc>
+- Les balles d'ensilage encore en fermentation ne peuvent être échangées qu'une fois la fermentation terminée.
+- En raison des exigences de ModHub, seuls les admins peuvent activer les fonctionnalités en ligne sur les serveurs dédiés par défaut ; les admins peuvent l'autoriser pour tous les joueurs dans les paramètres.]]></fc>
         <fi><![CDATA[Osta ja myy satoa, nesteitä, paaleja, lavoja, käytettyjä ajoneuvoja ja eläimiä dynaamisella Globaalilla Markkinalla – yksinpelissä, moninpelissä ja omistetuilla palvelimilla.
 
 Globaali Markkina lisää oman sivun ESC-valikkoon (oletus: vasen Alt + M) ja toimii suoraan siilojesi, tuotantolaitosten varastojen sekä paali- ja lavavarastojen kanssa.
@@ -811,7 +830,8 @@ Huomautukset:
 - Ei voi käyttää yhdessä ”FS25 AgrarMarkt” -modin kanssa: jos molemmat modit ovat käytössä, peli palaa latauksen aikana päävalikkoon ilmoituksen kera.
 - Eläinjärjestelmää muuttavat modit (Enhanced Animal System, RealisticLivestock) poistavat tällä hetkellä eläinmarkkinan käytöstä.
 - Yhteensopiva Object Storage Visualsin kanssa: paali- ja lavavarastoihin ostettaessa käytetään sen dynaamista varastotilaa.
-- Vielä käymisvaiheessa olevilla säilörehupaaleilla voi käydä kauppaa vasta käymisen päätyttyä.]]></fi>
+- Vielä käymisvaiheessa olevilla säilörehupaaleilla voi käydä kauppaa vasta käymisen päätyttyä.
+- ModHub-vaatimusten vuoksi vain ylläpitäjät voivat oletusarvoisesti ottaa käyttöön online-toiminnot dedikoiduilla palvelimilla; ylläpitäjät voivat sallia tämän kaikille pelaajille asetuksista.]]></fi>
         <no><![CDATA[Kjøp og selg avlinger, væsker, baller, paller, brukte kjøretøy og dyr på et dynamisk Globalt Marked – i enspiller, flerspiller og på dedikerte servere.
 
 Globalt Marked legger til en egen side i ESC-menyen (standard: venstre Alt + M) og jobber direkte med siloene dine, produksjonslagrene og ball- og pallelagrene.
@@ -850,7 +870,8 @@ Merknader:
 - Kan ikke brukes sammen med «FS25 AgrarMarkt»: hvis begge modsene er aktive, går spillet under lasting tilbake til hovedmenyen med en melding.
 - Mods for dyresystemet (Enhanced Animal System, RealisticLivestock) slår for øyeblikket av dyremarkedet.
 - Kompatibel med Object Storage Visuals: ved kjøp til ball- og pallelagre brukes dens dynamiske lagringsplass.
-- Silopakker som fortsatt gjærer, kan først handles når gjæringen er ferdig.]]></no>
+- Silopakker som fortsatt gjærer, kan først handles når gjæringen er ferdig.
+- På grunn av ModHub-krav kan kun administratorer som standard aktivere online-funksjoner på dedikerte servere; administratorer kan tillate alle spillere i innstillingene.]]></no>
         <jp><![CDATA[ダイナミックなグローバルマーケットで、作物、液体、ベール、パレット、中古車両、家畜を売買しましょう。シングルプレイ、マルチプレイ、専用サーバーに対応しています。
 
 グローバルマーケットはESCメニューに専用ページを追加し（初期設定：左Alt + M）、サイロ、生産施設の倉庫、ベール倉庫、パレット倉庫と直接連携します。
@@ -889,7 +910,8 @@ Merknader:
 - 「FS25 AgrarMarkt」と同時には使用できません。両方のMODが有効な場合、読み込み中に通知が表示され、メインメニューに戻ります。
 - 動物システムを変更するMOD（Enhanced Animal System、RealisticLivestock）は、現在家畜マーケットを無効にします。
 - Object Storage Visualsに対応：ベール倉庫やパレット倉庫への購入時には、その動的な保管スペースが使われます。
-- 発酵中のサイレージベールは、発酵が終わってから取引できます。]]></jp>
+- 発酵中のサイレージベールは、発酵が終わってから取引できます。
+- ModHubの要件により、デフォルトでは管理者のみが専用サーバーでオンライン機能を有効にできます。管理者は設定で全プレイヤーに許可することができます。]]></jp>
         <kr><![CDATA[역동적인 글로벌 마켓에서 작물, 액체, 베일, 팔레트, 중고 차량, 가축을 사고파세요. 싱글플레이, 멀티플레이, 전용 서버를 지원합니다.
 
 글로벌 마켓은 ESC 메뉴에 자체 페이지를 추가하며(기본값: 왼쪽 Alt + M), 사일로, 생산 시설 창고, 베일 및 팔레트 창고와 직접 연동됩니다.
@@ -928,7 +950,8 @@ Merknader:
 - "FS25 AgrarMarkt"와 함께 사용할 수 없습니다. 두 모드가 모두 활성화되어 있으면 로딩 중 안내와 함께 메인 메뉴로 돌아갑니다.
 - 동물 시스템 모드(Enhanced Animal System, RealisticLivestock)는 현재 가축 시장을 비활성화합니다.
 - Object Storage Visuals와 호환됩니다: 베일 및 팔레트 창고로 구매할 때 해당 모드의 동적 보관 공간을 사용합니다.
-- 아직 발효 중인 사일리지 베일은 발효가 끝난 후에만 거래할 수 있습니다.]]></kr>
+- 아직 발효 중인 사일리지 베일은 발효가 끝난 후에만 거래할 수 있습니다.
+- ModHub 요구 사항으로 인해 기본적으로 관리자만 전용 서버에서 온라인 기능을 활성화할 수 있습니다. 관리자는 설정에서 모든 플레이어에게 허용할 수 있습니다.]]></kr>
         <cs><![CDATA[在动态的全球市场中买卖作物、液体、草捆、托盘、二手车辆和牲畜——支持单人游戏、多人游戏和专用服务器。
 
 全球市场会在 ESC 菜单中添加一个独立页面（默认：左 Alt + M），并直接与你的筒仓、生产设施仓库以及草捆和托盘仓库协同工作。
@@ -967,7 +990,8 @@ Merknader:
 - 不能与“FS25 AgrarMarkt”同时使用：如果两个模组都已启用，游戏会在加载时显示提示并返回主菜单。
 - 修改动物系统的模组（Enhanced Animal System、RealisticLivestock）目前会禁用牲畜市场。
 - 兼容 Object Storage Visuals：向草捆和托盘仓库购买时，会使用其动态存储空间。
-- 仍在发酵中的青贮草捆需在发酵完成后才能交易。]]></cs>
+- 仍在发酵中的青贮草捆需在发酵完成后才能交易。
+- 由于 ModHub 的要求，专用服务器上默认只有管理员可以启用在线功能；管理员可以在设置中允许所有玩家使用。]]></cs>
         <ct><![CDATA[在動態的全球市場中買賣作物、液體、草捆、棧板、二手車輛和牲畜——支援單人遊戲、多人遊戲和專用伺服器。
 
 全球市場會在 ESC 選單中新增一個獨立頁面（預設：左 Alt + M），並直接與你的筒倉、生產設施倉庫以及草捆和棧板倉庫協同運作。
@@ -1006,7 +1030,8 @@ Merknader:
 - 不能與「FS25 AgrarMarkt」同時使用：如果兩個模組都已啟用，遊戲會在載入時顯示提示並返回主選單。
 - 修改動物系統的模組（Enhanced Animal System、RealisticLivestock）目前會停用牲畜市場。
 - 相容 Object Storage Visuals：向草捆和棧板倉庫購買時，會使用其動態儲存空間。
-- 仍在發酵中的青貯草捆需在發酵完成後才能交易。]]></ct>
+- 仍在發酵中的青貯草捆需在發酵完成後才能交易。
+- 由於 ModHub 的要求，專用伺服器上預設只有管理員可以啟用線上功能；管理員可以在設定中允許所有玩家使用。]]></ct>
         <id><![CDATA[Beli dan jual hasil panen, cairan, bal, palet, kendaraan bekas, dan ternak di Pasar Global yang dinamis – dalam mode pemain tunggal, multipemain, dan di server khusus.
 
 Pasar Global menambahkan halaman sendiri ke menu ESC (bawaan: Alt kiri + M) dan bekerja langsung dengan silo, gudang produksi, serta gudang bal dan palet milikmu.
@@ -1045,7 +1070,8 @@ Catatan:
 - Tidak dapat digunakan bersama “FS25 AgrarMarkt”: jika kedua mod aktif, game kembali ke menu utama dengan pemberitahuan saat memuat.
 - Mod sistem hewan (Enhanced Animal System, RealisticLivestock) saat ini menonaktifkan pasar ternak.
 - Kompatibel dengan Object Storage Visuals: saat membeli ke gudang bal dan palet, ruang penyimpanan dinamisnya digunakan.
-- Bal silase yang masih berfermentasi baru dapat diperdagangkan setelah fermentasi selesai.]]></id>
+- Bal silase yang masih berfermentasi baru dapat diperdagangkan setelah fermentasi selesai.
+- Karena persyaratan ModHub, hanya admin yang dapat mengaktifkan fitur online di server khusus secara default; admin dapat mengizinkan semua pemain di pengaturan.]]></id>
         <vi><![CDATA[Mua bán nông sản, chất lỏng, kiện rơm, pallet, xe đã qua sử dụng và vật nuôi trên một Thị trường Toàn cầu năng động – trong chế độ chơi đơn, nhiều người chơi và trên máy chủ riêng.
 
 Thị trường Toàn cầu thêm một trang riêng vào menu ESC (mặc định: Alt trái + M) và làm việc trực tiếp với silo, kho của cơ sở sản xuất cũng như kho kiện rơm và pallet của bạn.
@@ -1084,7 +1110,8 @@ Lưu ý:
 - Không thể dùng cùng “FS25 AgrarMarkt”: nếu cả hai mod đều được bật, game sẽ quay về menu chính kèm thông báo khi đang tải.
 - Các mod hệ thống động vật (Enhanced Animal System, RealisticLivestock) hiện đang tắt chợ vật nuôi.
 - Tương thích với Object Storage Visuals: khi mua vào kho kiện rơm và pallet, không gian lưu trữ động của mod này sẽ được sử dụng.
-- Kiện ủ chua còn đang lên men chỉ có thể giao dịch sau khi quá trình lên men kết thúc.]]></vi>
+- Kiện ủ chua còn đang lên men chỉ có thể giao dịch sau khi quá trình lên men kết thúc.
+- Do yêu cầu của ModHub, mặc định chỉ có quản trị viên mới có thể bật các tính năng trực tuyến trên máy chủ chuyên dụng; quản trị viên có thể cho phép tất cả người chơi trong phần cài đặt.]]></vi>
     </description>
     <iconFilename>icon_GM.dds</iconFilename>
     <l10n filenamePrefix="translations/l10n"/>

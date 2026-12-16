@@ -364,6 +364,9 @@ function GlobalMarket:loadMap(name)
 
         -- Clean up farm-keyed GM data when a farm is deleted in MP (farm IDs get reused)
         g_messageCenter:subscribe(MessageType.FARM_DELETED, self.onFarmDeleted, self)
+
+        -- An admin login can change who may be the online Data-Host
+        g_messageCenter:subscribe(MessageType.MASTERUSER_ADDED, self.onGmMasterUserAdded, self)
     end
 
     -- =========================================================

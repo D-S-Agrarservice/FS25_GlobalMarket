@@ -236,6 +236,18 @@ function GlobalMarket:findOwnOnlineAnimalListing(settlement)
     return nil
 end
 
+---Returns a settlement price factor limited to the online animal range (auction start minimum to buy-now maximum)
+---@param factor number|nil
+---@param fallback number Used for a missing or non-positive factor
+---@return number
+function GlobalMarket.getOnlineAnimalFactor(factor, fallback)
+    local cfg = GlobalMarketAuction.CONFIG
+    if (tonumber(factor) or 0) <= 0 then
+        factor = fallback
+    end
+    return GlobalMarket.clampOnlineNumber(factor, cfg.START_FACTOR_MIN, cfg.BUY_NOW_FACTOR_MAX, 1)
+end
+
 ---LISTING_SOLD: pays the seller priceFactor x the dealer value at listing time and closes the listing
 ---@param settlement table
 function GlobalMarket:applyAnimalSoldSettlement(settlement)
@@ -243,7 +255,7 @@ function GlobalMarket:applyAnimalSoldSettlement(settlement)
     if listing == nil then
         return
     end
-    local factor = (settlement.priceFactor or 0) > 0 and settlement.priceFactor or (listing.priceFactor or 1)
+    local factor = GlobalMarket.getOnlineAnimalFactor(settlement.priceFactor, listing.priceFactor or 1)
     local value = listing.listedValue or 0
     if value <= 0 then
         value = GlobalMarketAnimalListings.getDealerValue(listing.snapshot) or 0
@@ -335,7 +347,7 @@ function GlobalMarket:applyAnimalBoughtSettlement(settlement)
     local D = GlobalMarket.ANIMAL_DELIVERY
     local N = GlobalMarket.ANIMAL_NOTICE
     local deliveryMode = (request.deliveryMode == D.PICKUP and GlobalMarket.getHasAnimalDealer()) and D.PICKUP or D.BARN
-    local factor = (settlement.priceFactor or 0) > 0 and settlement.priceFactor or 1
+    local factor = GlobalMarket.getOnlineAnimalFactor(settlement.priceFactor, 1)
     local numAnimals = GlobalMarketAnimalListings.getNumAnimals(snapshot)
     local price = math.floor((GlobalMarketAnimalListings.getDealerValue(snapshot) or 0) * factor + 0.5)
     local fee = (deliveryMode == D.BARN) and math.floor(GlobalMarketAnimalListings.getTransportFee(snapshot) + 0.5) or 0

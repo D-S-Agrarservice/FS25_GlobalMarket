@@ -288,6 +288,132 @@ function GlobalMarket:isClientEligibleForSessionMarket(state)
     return true
 end
 
+---Server: true if a connection may hold the Data-Host role: the hosting server itself, an admin,
+---or any player when the Data-Host setting allows every player with the client
+---@param connection any "LOCAL_HOST" or MP connection
+---@return boolean
+function GlobalMarket:getIsTrustedDataHostConnection(connection)
+    if connection == "LOCAL_HOST" or GlobalMarket.DATA_HOST_ALL_PLAYERS == true then
+        return true
+    end
+    local userManager = (g_currentMission ~= nil) and g_currentMission.userManager or nil
+    if userManager == nil or type(connection) ~= "table" then
+        return false
+    end
+    local user = userManager:getUserByConnection(connection)
+    return user ~= nil and user:getIsMasterUser()
+end
+
+---Server: true if a connection is ready for the session market and may hold the Data-Host role
+---@param connection any "LOCAL_HOST" or MP connection
+---@param state table|nil Entry from self.clientExeStates
+---@return boolean
+function GlobalMarket:getIsDataHostCandidate(connection, state)
+    return state ~= nil and self:isClientEligibleForSessionMarket(state) and self:getIsTrustedDataHostConnection(connection)
+end
+
+---Server: re-runs the Data-Host choice after admin rights or the Data-Host setting changed
+function GlobalMarket:refreshDataHostCandidates()
+    if g_currentMission == nil or not g_currentMission:getIsServer() or self.clientExeStates == nil then
+        return
+    end
+    for conn, state in pairs(self.clientExeStates) do
+        if self:getIsDataHostCandidate(conn, state) then
+            if state.readySeq == nil then
+                self.nextExeReadySeq = (self.nextExeReadySeq or 0) + 1
+                state.readySeq = self.nextExeReadySeq
+            end
+        else
+            state.readySeq = nil
+        end
+    end
+
+    local current = self.dataHostConnection
+    local currentLost = current ~= nil and not self:getIsDataHostCandidate(current, self.clientExeStates[current])
+    local hostWaiting = current ~= "LOCAL_HOST" and self:getIsDataHostCandidate("LOCAL_HOST", self.clientExeStates["LOCAL_HOST"])
+    local newCandidate = current == nil and self:selectNextDataHostConnection() ~= nil
+    if currentLost or hostWaiting or newCandidate then
+        self:assignNextDataHost()
+    end
+end
+
+---Called when the Data-Host setting changed (server and clients)
+function GlobalMarket:onDataHostModeChanged()
+    self:refreshDataHostCandidates()
+    self:updateHudIconState()
+end
+
+---MessageCenter MASTERUSER_ADDED: a player logged in as admin (server and clients)
+---@param user table
+function GlobalMarket:onGmMasterUserAdded(user)
+    if user ~= nil and g_currentMission ~= nil and user:getId() == g_currentMission.playerUserId then
+        self.isLocalMasterUser = true
+    end
+    self:refreshDataHostCandidates()
+    self:updateHudIconState()
+end
+
+---Client: true if the local client is ignored because only admins may be the Data-Host and this player is none
+---@return boolean
+function GlobalMarket:getIsLocalDataHostBlocked()
+    local mission = g_currentMission
+    if mission == nil or mission:getIsServer() or GlobalMarket.DATA_HOST_ALL_PLAYERS == true then
+        return false
+    end
+    return not (mission.isMasterUser == true or self.isLocalMasterUser == true)
+end
+
+---Client: tells the player once per session that only an admin connects this server to the online market
+function GlobalMarket:showDataHostBlockedNotice()
+    if self.dataHostBlockedNoticeShown == true or g_currentMission == nil or g_currentMission.addIngameNotification == nil then
+        return
+    end
+    self.dataHostBlockedNoticeShown = true
+    g_currentMission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_INFO, g_i18n:getText("ui_gm_notification_dataHostAdminOnly"))
+end
+
+-- Plausible ranges for market values received from the Data-Host
+GlobalMarket.ONLINE_ITEM_LIMITS = {
+    STATUS = { APPROVED = true, PENDING = true, REJECTED = true },
+    TREND_MIN = 0.5,
+    TREND_MAX = 2.0,
+    GREAT_DEMAND_BONUS_MAX = 1.0
+}
+
+---Returns value clamped to [minValue, maxValue], or fallback if it is no number (nil, NaN)
+---@param value any
+---@param minValue number
+---@param maxValue number
+---@param fallback number
+---@return number
+function GlobalMarket.clampOnlineNumber(value, minValue, maxValue, fallback)
+    value = tonumber(value)
+    if value == nil or value ~= value then
+        return fallback
+    end
+    return math.max(minValue, math.min(maxValue, value))
+end
+
+---Server: clamps one market item of a Data-Host packet to plausible values
+---@param item table Parsed item (status, fillLevel, trend, greatDemandBonus, greatDemandRemainingLiters)
+---@param capacity number Market capacity in liters
+function GlobalMarket.sanitizeOnlineMarketItem(item, capacity)
+    local limits = GlobalMarket.ONLINE_ITEM_LIMITS
+    if item.status ~= nil and not limits.STATUS[item.status] then
+        item.status = "PENDING"
+    end
+    item.fillLevel = GlobalMarket.clampOnlineNumber(item.fillLevel, 0, capacity, 0)
+    if item.trend ~= nil then
+        item.trend = GlobalMarket.clampOnlineNumber(item.trend, limits.TREND_MIN, limits.TREND_MAX, nil)
+    end
+    if item.greatDemandBonus ~= nil then
+        item.greatDemandBonus = GlobalMarket.clampOnlineNumber(item.greatDemandBonus, 0, limits.GREAT_DEMAND_BONUS_MAX, nil)
+    end
+    if item.greatDemandRemainingLiters ~= nil then
+        item.greatDemandRemainingLiters = GlobalMarket.clampOnlineNumber(item.greatDemandRemainingLiters, 0, capacity, nil)
+    end
+end
+
 ---Selects the next Data-Host connection, preferring earliest standby clients on the same active market
 ---@return any|nil
 function GlobalMarket:selectNextDataHostConnection()
@@ -304,9 +430,13 @@ function GlobalMarket:selectNextDataHostConnection()
         for conn, state in pairs(self.clientExeStates) do
             local matches = (not matchSameMarketOnly)
                 or GlobalMarketBranding.statesMatchMarket(state, targetName, targetIsPrivate)
-            if matches and self:isClientEligibleForSessionMarket(state) then
+            if matches and self:getIsDataHostCandidate(conn, state) then
+                -- The hosting server always comes first
+                if conn == "LOCAL_HOST" then
+                    return conn
+                end
                 local seq = state.readySeq or math.huge
-                if bestConn == nil or seq < bestSeq or (seq == bestSeq and conn == "LOCAL_HOST") then
+                if bestConn == nil or seq < bestSeq then
                     bestConn = conn
                     bestSeq = seq
                 end
@@ -342,7 +472,7 @@ function GlobalMarket:handleClientExeStatus(connection, isExeRunning, hasBackend
         animalAuctionsSupported = (animalAuctionsSupported == true),
         readySeq = (prevState ~= nil) and prevState.readySeq or nil
     }
-    local eligible = (self.isClientEligibleForSessionMarket == nil) or self:isClientEligibleForSessionMarket(state)
+    local eligible = self:getIsDataHostCandidate(connection, state)
     if eligible then
         if state.readySeq == nil then
             self.nextExeReadySeq = (self.nextExeReadySeq or 0) + 1
@@ -354,7 +484,7 @@ function GlobalMarket:handleClientExeStatus(connection, isExeRunning, hasBackend
     self.clientExeStates[connection] = state
 
     if eligible then
-        if self.dataHostConnection == nil then
+        if self.dataHostConnection == nil or (connection == "LOCAL_HOST" and self.dataHostConnection ~= "LOCAL_HOST") then
             self:assignNextDataHost()
         elseif self.dataHostConnection == connection and self.updateActiveDataHostBranding ~= nil then
             self:updateActiveDataHostBranding(connection)

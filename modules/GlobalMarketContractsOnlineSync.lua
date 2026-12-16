@@ -411,9 +411,12 @@ function GlobalMarket:applyOnlineContractSyncPacket(packet)
                         if idx ~= nil then table.remove(self.contracts, idx) end
                     elseif st == "OFFER_SOLD" then
                         local idx, o = GlobalMarketContracts.findOnlineEntry(self.directOffers, nil, s.remoteId)
-                        local delta = (o ~= nil and o.priceDeltaPct) or s.priceDeltaPct or 0
+                        -- Only an own offer of the paid farm is paid, for at most the liters still on offer
+                        local isOwnOffer = o ~= nil and self:isOwnOnlineServer(o.sellerServerId) and o.sellerFarmId == s.targetFarmId
+                        local soldLiters = isOwnOffer and math.max(0, math.min(s.liters or 0, o.remainingLiters or 0)) or 0
+                        local delta = isOwnOffer and (o.priceDeltaPct or 0) or 0
                         local effPer1k = self:getCurrentMarketPricePer1000(s.fillType) * (1 + (delta / 100))
-                        local payout = math.floor(((s.liters / 1000) * effPer1k) + 0.5)
+                        local payout = math.floor(((soldLiters / 1000) * effPer1k) + 0.5)
                         if payout > 0 and s.targetFarmId > 0 then
                             local fillDesc = g_fillTypeManager:getFillTypeByName(s.fillType)
                             local sellerMoneyType = (fillDesc ~= nil and GlobalMarketFinance ~= nil)
@@ -421,8 +424,8 @@ function GlobalMarket:applyOnlineContractSyncPacket(packet)
                                 or MoneyType.GM_SELL_BULK
                             g_currentMission:addMoney(payout, s.targetFarmId, sellerMoneyType, true, true)
                         end
-                        if o ~= nil then
-                            o.remainingLiters = math.max(0, (o.remainingLiters or 0) - s.liters)
+                        if isOwnOffer then
+                            o.remainingLiters = math.max(0, (o.remainingLiters or 0) - soldLiters)
                             if o.remainingLiters <= 0.5 then table.remove(self.directOffers, idx) end
                         end
                     elseif st == "OFFER_RETURNED" then
