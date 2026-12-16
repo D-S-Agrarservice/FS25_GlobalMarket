@@ -473,11 +473,11 @@ function GlobalMarketAccess.init()
                         if level > 0.01 then numFillTypes = numFillTypes + 1 end
                     end
 
-                    streamWriteUIntN(streamId, numFillTypes, 8)
+                    streamWriteUIntN(streamId, numFillTypes, FillTypeManager.SEND_NUM_BITS)
 
                     for fillTypeIndex, level in pairs(fillLevels) do
                         if level > 0.01 then
-                            streamWriteUIntN(streamId, fillTypeIndex, 10) -- 10 bits allows up to 1024 fillTypes
+                            streamWriteUIntN(streamId, fillTypeIndex, FillTypeManager.SEND_NUM_BITS)
                             streamWriteFloat32(streamId, level)
                         end
                     end
@@ -501,9 +501,9 @@ function GlobalMarketAccess.init()
                 local farmId = streamReadUIntN(streamId, FarmManager.FARM_ID_SEND_NUM_BITS)
                 self.gmFarmFillLevels[farmId] = {}
 
-                local numFillTypes = streamReadUIntN(streamId, 8)
+                local numFillTypes = streamReadUIntN(streamId, FillTypeManager.SEND_NUM_BITS)
                 for j = 1, numFillTypes do
-                    local fillTypeIndex = streamReadUIntN(streamId, 10)
+                    local fillTypeIndex = streamReadUIntN(streamId, FillTypeManager.SEND_NUM_BITS)
                     local level = streamReadFloat32(streamId)
 
                     self.gmFarmFillLevels[farmId][fillTypeIndex] = level
